@@ -10,6 +10,7 @@ public record AuthTokenResponse
     string UserId,
     string UId,
     string RoleFlag,
+    string RoleName,
     string fname,
     string AccessToken,
     DateTime ExpiresAt

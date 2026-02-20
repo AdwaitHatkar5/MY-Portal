@@ -39,6 +39,7 @@ public class AuthService(IUnitOfWork unitOfWork, IConfiguration config) : IAuthS
             result.UserId.ToString(),
             result.UniqueId!,
             result.RoleId.ToString(),
+            result.RoleName.ToString(),
             result.fname.ToString(),
             accessToken.Token,
             accessToken.ExpiresAt
