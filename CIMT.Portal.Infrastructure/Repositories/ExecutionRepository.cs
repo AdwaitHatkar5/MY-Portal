@@ -54,7 +54,7 @@ public class ExecutionRepository(ISqlDataAccess _db) : IExecutionRepository
         parameters.Add("@VillageCode", command.VillageCode);
 
         var result = await _db
-            .QueryAsync<ReallocationPlanDTO>(StoredProcedures.SupervisorRepo.stp_GetSupervisorExecutedPlan, parameters);
+            .QueryAsync<ReallocationPlanDTO>(StoredProcedures.ExecutionRepo.stp_GetPasterReworkPlan, parameters);
 
         return result;
     }
