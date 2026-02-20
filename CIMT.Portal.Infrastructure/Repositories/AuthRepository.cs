@@ -23,8 +23,7 @@ public class AuthRepository(ISqlDataAccess _db) : IAuthRepository
         parameters.Add("@UId", obj.UId);
         parameters.Add("@flag", "SignIn");
 
-        var result = await _db
-            .QueryFirstAsync<AuthDto?>(StoredProcedures.AuthRepo.stp_Auth_API, parameters);
+        var result = await _db.QueryFirstAsync<AuthDto?>(StoredProcedures.AuthRepo.stp_Auth_API, parameters);
 
         return result ?? new();
     }
