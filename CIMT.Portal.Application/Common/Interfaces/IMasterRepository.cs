@@ -1,0 +1,16 @@
+﻿using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.DTO.Master;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CIMT.Portal.Application.Common.Interfaces;
+public interface IMasterRepository
+{
+    Task<IEnumerable<ArtworkDTO>> GetArtworkDetailsAsync(ArtworkCommand command);
+    Task<IEnumerable<PostReccaRemarkDTO>> GetPostReccaRemarkAsync(PostReccaRemarkCommand command);
+    Task<IEnumerable<UserProjectDTO>> GetUserProjectsAsync();
+    Task<IEnumerable<DevModeDTO>> GetDevModeAsync(DevModeCommand command);
+}

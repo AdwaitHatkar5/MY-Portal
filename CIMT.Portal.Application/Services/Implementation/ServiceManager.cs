@@ -1,0 +1,27 @@
+﻿using CIMT.Portal.Application.Common.Interfaces;
+using CIMT.Portal.Application.Services.Interface;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CIMT.Portal.Application.Services.Implementation;
+public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : IServiceManager
+{
+    private readonly Lazy<IAuthService> _lazyAuthService = new Lazy<IAuthService>(() => new AuthService(unitOfWork, config));
+    private readonly Lazy<IUserService> _lazyUserService = new Lazy<IUserService>(() => new UserService(unitOfWork, config));
+    private readonly Lazy<IExecutionService> _lazyExecutionService = new Lazy<IExecutionService>(() => new ExecutionService(unitOfWork, config));
+    private readonly Lazy<ISupervisorService> _lazySupervisorService = new Lazy<ISupervisorService>(() => new SupervisorService(unitOfWork, config));
+    private readonly Lazy<IMasterService> _lazyMasterService = new Lazy<IMasterService>(() => new MasterService(unitOfWork));
+    private readonly Lazy<IDashboardService> _lazyDashboardService = new Lazy<IDashboardService>(() => new DashboardService(unitOfWork));
+
+    public IAuthService AuthService => _lazyAuthService.Value;
+    public IUserService UserService => _lazyUserService.Value;
+    public IExecutionService ExecutionService => _lazyExecutionService.Value;
+    public ISupervisorService SupervisorService => _lazySupervisorService.Value;
+    public IMasterService MasterService => _lazyMasterService.Value;
+    public IDashboardService DashboardService => _lazyDashboardService.Value;
+}

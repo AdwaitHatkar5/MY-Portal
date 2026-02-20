@@ -1,0 +1,6 @@
+@CIMT.Portal.API_HostAddress = http://localhost:5147
+
+GET {{CIMT.Portal.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

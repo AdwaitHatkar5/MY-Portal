@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CIMT.Portal.Application.Common.Utility;
+public static class StoredProcedures
+{
+    public static class AuthRepo
+    {
+        //SignIn
+        public const string stp_Auth_API = "stp_Auth_API";
+    }
+
+    public static class UserRepo
+    {
+        //User
+        public const string stp_User_Phone_API = "stp_User_Phone_API";
+    }
+
+    public static class MasterRepo
+    {
+        //Master
+        public const string stp_ExecutionArtworkDetails = "stp_ExecutionArtworkDetails";
+        public const string stp_MasterMobile_API = "stp_MasterMobile_API";
+        public const string stp_GetUserProjects = "stp_GetUserProjects";
+        public const string stp_DevLogs = "stp_DevLogs";
+    }
+
+    public static class ExecutionRepo
+    {
+        //Execution
+        public const string stp_checkclient = "stp_checkclient";
+        public const string stp_GetPastersPendingPlan = "stp_GetPastersPendingPlan";
+        public const string stp_PostExecutionPrintsUpload = "stp_PostExecutionPrintsUpload";
+        public const string stp_ResendPostExecutionPrintsUpload = "stp_ResendPostExecutionPrintsUpload";
+    }
+
+    public static class SupervisorRepo
+    {
+        //Supervisor
+        public const string stp_checkclientforSupervisor = "stp_checkclientforSupervisor";
+        public const string stp_GetSupervisorExecutedPlan = "stp_GetSupervisorExecutedPlan";
+        public const string stp_SupervisorPostReccaPrintsUpload = "stp_SupervisorPostReccaPrintsUpload";
+    }
+
+    public static class DashboardRepo
+    {
+        //Execution
+        public const string stp_GetExecutionDashboardSummary = "stp_GetExecutionDashboardSummary";
+        public const string stp_GetExecutionDashboardDetails = "stp_GetExecutionDashboardDetails";
+    }
+}

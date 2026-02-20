@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CIMT.Portal.API", "CIMT.Portal.API.csproj", "{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1E93FDF8-7914-4B87-89B9-1578A319F61F}
+	EndGlobalSection
+EndGlobal

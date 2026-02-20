@@ -1,0 +1,36 @@
+﻿using CIMT.Portal.Application.Common.Commands.Execution;
+using CIMT.Portal.Application.Common.Commands.Reallocation;
+using CIMT.Portal.Application.Common.Utility;
+using CIMT.Portal.Application.Services.Interface;
+using CIMT.Portal.Domain.Common;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace CIMT.Portal.API.Controllers;
+
+[Authorize(Roles = UserRoles.Paster)]
+public class ExecutionController(IServiceManager serviceManager,
+    IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
+{
+    private readonly IServiceManager _serviceManager = serviceManager;
+
+    [HttpGet("plans/pending-plan")]
+    public Task<IActionResult> GetPendingPlansAsync([FromQuery] PendingPlanCommand command)
+        => ValidateAndExecuteAsync(command, 
+            _serviceManager.ExecutionService.GetPendingPlansAsync);
+
+    [HttpPost("plans/upload-prints")]
+    public Task<IActionResult> PostExecutionPrintsUpload([FromForm] ExecutionPrintsUploadCommand command)
+        => ValidateAndExecuteAsync(command, 
+            _serviceManager.ExecutionService.PostExecutionPrintsUpload);
+
+    [HttpPost("plans/resend-upload-prints")]
+    public Task<IActionResult> ResendPostExecutionPrintsUpload([FromForm] ExecutionPrintsUploadCommand command)
+        => ValidateAndExecuteAsync(command,
+            _serviceManager.ExecutionService.ResendPostExecutionPrintsUpload);
+    [HttpPost("plans/Rework-plan")]
+    public Task<IActionResult> GetReworkPlans([FromQuery] ReworkPlanCommand command)
+         => ValidateAndExecuteAsync(command,
+             _serviceManager.ExecutionService.GetReworkPlan);
+
+}
