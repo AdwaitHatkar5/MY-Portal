@@ -37,7 +37,8 @@ public record ExecutionPrintsUploadCommand
     IFormFile NewImage7,
     string New7_Latitude,
     string New7_Longitude,
-    string NetworkStatus
+    string NetworkStatus,
+    string? PrintId
 );
 
 public record ExecutionPrintsUploadCommandDTOWithPaths
@@ -69,5 +70,6 @@ public record ExecutionPrintsUploadCommandDTOWithPaths
     string NewImage7Path,
     string New7_Latitude,
     string New7_Longitude,
-    string NetworkStatus
+    string NetworkStatus,
+    string? PrintId
 );

@@ -47,7 +47,7 @@ public class ExecutionService(IUnitOfWork unitOfWork, IConfiguration configurati
 
         if (!result.Any())
         {
-            return Result<IEnumerable<ReallocationPlanDTO>>.Failure("No pending plans found.");
+            return Result<IEnumerable<ReallocationPlanDTO>>.Failure("No Rework plans found.");
         }
 
         return Result<IEnumerable<ReallocationPlanDTO>>.Success(result);
@@ -58,6 +58,9 @@ public class ExecutionService(IUnitOfWork unitOfWork, IConfiguration configurati
 
     public async Task<Result<ExecutionPrintsUploadDTO>> ResendPostExecutionPrintsUpload(ExecutionPrintsUploadCommand command)
         => await HandlePrintsUpload(command, _unitOfWork.ExecutionRepository.ResendPostExecutionPrintsUpload);
+    //Used to send the prints of rework
+    public async Task<Result<ExecutionPrintsUploadDTO>> ReworkExecutionPrintsUpload(ExecutionPrintsUploadCommand command)
+        => await HandlePrintsUpload(command, _unitOfWork.ExecutionRepository.ReworkExecutionPrintsUpload);
 
     private async Task<Result<ExecutionPrintsUploadDTO>> HandlePrintsUpload(
         ExecutionPrintsUploadCommand command,

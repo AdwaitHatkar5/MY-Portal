@@ -18,5 +18,6 @@ public interface IExecutionRepository
     Task<ExecutionPrintsUploadDTO> ResendPostExecutionPrintsUpload(ExecutionPrintsUploadCommandDTOWithPaths command);
     Task<CheckClientExecutionDTO> CheckClientExecutionAsync(int ServerPlanId);
     Task<IEnumerable<ReallocationPlanDTO>> GetReworkPlan(ReworkPlanCommand command);
+    Task<ExecutionPrintsUploadDTO> ReworkExecutionPrintsUpload(ExecutionPrintsUploadCommandDTOWithPaths command);
 
 }

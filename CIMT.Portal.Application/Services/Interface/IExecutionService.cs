@@ -18,4 +18,5 @@ public interface IExecutionService
     Task<Result<ExecutionPrintsUploadDTO>> PostExecutionPrintsUpload(ExecutionPrintsUploadCommand command);
     Task<Result<ExecutionPrintsUploadDTO>> ResendPostExecutionPrintsUpload(ExecutionPrintsUploadCommand command);
     Task<Result<IEnumerable<ReallocationPlanDTO>>> GetReworkPlan(ReworkPlanCommand command);
+    Task<Result<ExecutionPrintsUploadDTO>> ReworkExecutionPrintsUpload(ExecutionPrintsUploadCommand command);
 }

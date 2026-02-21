@@ -29,9 +29,12 @@ public class ExecutionController(IServiceManager serviceManager,
         => ValidateAndExecuteAsync(command,
             _serviceManager.ExecutionService.ResendPostExecutionPrintsUpload);
 
-    [HttpPost("plans/Rework-plan")]
+    [HttpGet("plans/rework-plan")]
     public Task<IActionResult> GetReworkPlans([FromQuery] ReworkPlanCommand command)
-         => ValidateAndExecuteAsync(command,
-             _serviceManager.ExecutionService.GetReworkPlan);
+         => ValidateAndExecuteAsync(command, _serviceManager.ExecutionService.GetReworkPlan);
 
+    [HttpPost("plans/rework-upload-prints")]
+    public Task<IActionResult> ReworkExecutionPrintsUpload([FromForm] ExecutionPrintsUploadCommand command)
+        => ValidateAndExecuteAsync(command,
+            _serviceManager.ExecutionService.ReworkExecutionPrintsUpload);
 }
