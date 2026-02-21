@@ -148,7 +148,8 @@ public class ExecutionService(IUnitOfWork unitOfWork, IConfiguration configurati
             paths.GetValueOrDefault(nameof(command.FarImage)), command.Far_Latitude, command.Far_Longitude,
             paths.GetValueOrDefault(nameof(command.NewImage6)), command.New6_Latitude, command.New6_Longitude,
             paths.GetValueOrDefault(nameof(command.NewImage7)), command.New7_Latitude, command.New7_Longitude,
-            command.NetworkStatus
+            command.NetworkStatus,
+            command.PrintId
         );
     }
 
