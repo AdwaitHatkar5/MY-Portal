@@ -71,7 +71,7 @@ public class ExecutionRepository(ISqlDataAccess _db) : IExecutionRepository
 
     public async Task<ExecutionPrintsUploadDTO> ReworkExecutionPrintsUpload(ExecutionPrintsUploadCommandDTOWithPaths command)
     {
-        return await ExecutePrintsUpload(command, StoredProcedures.ExecutionRepo.stp_ResendPostExecutionPrintsUpload);
+        return await ExecutePrintsUpload(command, StoredProcedures.ExecutionRepo.stp_ReworkExecutionPrintsUpload);
     }
 
     private async Task<ExecutionPrintsUploadDTO> ExecutePrintsUpload(
