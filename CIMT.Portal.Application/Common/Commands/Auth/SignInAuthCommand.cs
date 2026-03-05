@@ -9,5 +9,10 @@ public record SignInAuthCommand
 (
     string LoginId,
     string Password,
-    string UId
+    string? UId
+);
+public record LoginInAuthCommand
+(
+    string LoginId,
+    string Password
 );

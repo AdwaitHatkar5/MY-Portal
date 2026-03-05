@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
@@ -61,5 +62,80 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return result;
     }
+    public async Task<string> UploadProjectExcel(DataTable dt)
+    {
+        foreach (DataRow row in dt.Rows)
+        {
+            var parameters = new DynamicParameters();
 
+            parameters.Add("@ProjectId", row["ProjectId"]?.ToString());
+            parameters.Add("@ProjectName", row["ProjectName"]?.ToString());
+            parameters.Add("@stateCode", row["stateCode"]?.ToString());
+            parameters.Add("@stateName", row["stateName"]?.ToString());
+            parameters.Add("@DistrictCode", row["DistrictCode"]?.ToString());
+            parameters.Add("@DistrictName", row["DistrictName"]?.ToString());
+            parameters.Add("@CddCode", row["TehsilCode"]?.ToString());
+            parameters.Add("@Tehsil", row["TehsilName"]?.ToString());
+            parameters.Add("@VillageCode", row["VillageCode"]?.ToString());
+            parameters.Add("@VillageName", row["VillageName"]?.ToString());
+            parameters.Add("@artworkId", row["artworkId"]?.ToString());
+            parameters.Add("@NoOfPrints", row["NoOfPrints"]?.ToString());
+            parameters.Add("@PlanType", row["PlanType"]?.ToString());
+
+            DateTime startDate;
+            if (DateTime.TryParse(row["PlanStartDate"]?.ToString(), out startDate))
+                parameters.Add("@StartDate", startDate);
+            else
+                parameters.Add("@StartDate", null);
+
+            DateTime endDate;
+            if (DateTime.TryParse(row["PlanEndDate"]?.ToString(), out endDate))
+                parameters.Add("@EndDate", endDate);
+            else
+                parameters.Add("@EndDate", null);
+
+            parameters.Add("@AgencyId", row["AgencyId"]?.ToString());
+            parameters.Add("@Latitude", row["Latitude"]?.ToString());
+            parameters.Add("@Longitude", row["Longitude"]?.ToString());
+            parameters.Add("@AdditionalInfo", row["AdditionalInfo"]?.ToString());
+
+            parameters.Add("@Flag", "2");
+
+            var result = await _db
+            .QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+        }
+
+        return "Data ready for summary Successfully";
+    }
+    public async Task ConfirmUpload(int flag)
+    {
+        var parameters = new DynamicParameters();
+        if (flag == 3)
+        {
+            parameters.Add("@Flag", "3");
+        }
+        else
+        {
+            parameters.Add("@Flag", "1");
+        }
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+    }
+    public async Task UploadHulPrints(DataTable dt)
+    {
+        var parameters = new DynamicParameters();
+
+        parameters.Add("@PrintsData", dt.AsTableValuedParameter("dbo.HUL_PrintsType"));
+
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
+
+    }
+
+    public async Task HULConfirmUpload(int flag)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("@Flag", flag);
+
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
+
+    }
 }

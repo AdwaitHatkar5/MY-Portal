@@ -11,6 +11,7 @@ public static class StoredProcedures
     {
         //SignIn
         public const string stp_Auth_API = "stp_Auth_API";
+        public const string stp_User_API = "stp_User_API";
     }
 
     public static class UserRepo
@@ -26,6 +27,9 @@ public static class StoredProcedures
         public const string stp_MasterMobile_API = "stp_MasterMobile_API";
         public const string stp_GetUserProjects = "stp_GetUserProjects";
         public const string stp_DevLogs = "stp_DevLogs";
+        public const string stp_ProjectDataUpload = "stp_ProjectDataUpload";
+        public const string Insert_HUL_Prints = "Insert_HUL_Prints";
+
     }
 
     public static class ExecutionRepo

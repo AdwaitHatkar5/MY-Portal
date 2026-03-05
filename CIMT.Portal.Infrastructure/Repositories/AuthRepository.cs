@@ -17,15 +17,27 @@ public class AuthRepository(ISqlDataAccess _db) : IAuthRepository
     public async Task<AuthDto?> SignInAsync(SignInAuthCommand obj)
     {
         var parameters = new DynamicParameters();
-        parameters.Add("@PhoneNumber", obj.LoginId);
+
         parameters.Add("@Password", obj.Password);
         //parameters.Add("@UserId",obj.UserId);
-        parameters.Add("@UId", obj.UId);
-        parameters.Add("@flag", "SignIn");
+        if (obj.UId == null || obj.UId == "" || obj.UId == "string")
+        {
+            parameters.Add("@username", obj.LoginId);
+            parameters.Add("@UId", "");
+            parameters.Add("@flag", "SignIn");
+            var result = await _db.QueryFirstAsync<AuthDto?>(StoredProcedures.AuthRepo.stp_User_API, parameters);
+            return result ?? new();
+        }
+        else
+        {
+            parameters.Add("@PhoneNumber", obj.LoginId);
+            parameters.Add("@UId", obj.UId);
+            parameters.Add("@flag", "SignIn");
+            var result = await _db.QueryFirstAsync<AuthDto?>(StoredProcedures.AuthRepo.stp_Auth_API, parameters);
+            return result ?? new();
+        }
 
-        var result = await _db.QueryFirstAsync<AuthDto?>(StoredProcedures.AuthRepo.stp_Auth_API, parameters);
 
-        return result ?? new();
     }
 
     public async Task<int?> UpdateRefreshTokenAsync(UpdateRefreshTokenCommand obj)

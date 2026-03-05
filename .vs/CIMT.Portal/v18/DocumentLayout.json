@@ -1,7 +1,20 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\services\\implementation\\masterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\services\\implementation\\masterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\services\\interface\\imasterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\services\\interface\\imasterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\controllers\\mastercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|solutionrelative:cimt.portal.api\\controllers\\mastercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +22,50 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MasterService.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
+              "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAkwDUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T06:16:42.909Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IMasterService.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
+              "RelativeToolTip": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T06:14:43.391Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MasterController.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\MasterController.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.API\\Controllers\\MasterController.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\MasterController.cs",
+              "RelativeToolTip": "CIMT.Portal.API\\Controllers\\MasterController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAowCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T06:13:27.086Z",
+              "EditorCaption": ""
             }
           ]
         }

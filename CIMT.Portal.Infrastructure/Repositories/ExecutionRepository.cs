@@ -116,7 +116,7 @@ public class ExecutionRepository(ISqlDataAccess _db) : IExecutionRepository
         parameters.Add("@ExecutionFlag", 6);
         parameters.Add("@UId", UserContextAccessor.UId);
         parameters.Add("@NETWORK", command.NetworkStatus);
-        parameters.Add("@RefCanId", command.RefCanId);
+        parameters.Add("@RefCanId", command.PrintId);
         return parameters;
     }
 }

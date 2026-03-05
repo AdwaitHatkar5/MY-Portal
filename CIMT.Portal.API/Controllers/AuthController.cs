@@ -12,4 +12,7 @@ public class AuthController(IServiceManager serviceManager,
     [HttpPost("sign-in")]
     public Task<IActionResult> SignInAsync([FromBody] SignInAuthCommand command)
         => ValidateAndExecuteAsync(command, _serviceManager.AuthService.SignInAsync);
+    [HttpPost("Login")]
+    public Task<IActionResult> SignInWebAsync([FromBody] SignInAuthCommand command)
+        => ValidateAndExecuteAsync(command, _serviceManager.AuthService.SignInAsync);
 }

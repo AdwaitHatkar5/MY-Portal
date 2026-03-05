@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace CIMT.Portal.Application.Common.Interfaces;
 public interface IMasterRepository
@@ -13,4 +14,8 @@ public interface IMasterRepository
     Task<IEnumerable<PostReccaRemarkDTO>> GetPostReccaRemarkAsync(PostReccaRemarkCommand command);
     Task<IEnumerable<UserProjectDTO>> GetUserProjectsAsync();
     Task<IEnumerable<DevModeDTO>> GetDevModeAsync(DevModeCommand command);
+    Task<string> UploadProjectExcel(DataTable dt);
+    Task ConfirmUpload(int flag);
+    Task UploadHulPrints(DataTable dt);
+    Task HULConfirmUpload(int flag);
 }

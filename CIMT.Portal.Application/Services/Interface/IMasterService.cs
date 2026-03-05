@@ -3,6 +3,7 @@ using CIMT.Portal.Application.Common.DTO.Master;
 using CIMT.Portal.Domain.Common;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -14,4 +15,8 @@ public interface IMasterService
     Task<Result<IEnumerable<PostReccaRemarkDTO>>> GetPostReccaRemarksAsync(PostReccaRemarkCommand command);
     Task<Result<IEnumerable<UserProjectDTO>>> GetUserProjectsAsync();
     Task<Result<IEnumerable<DevModeDTO>>> GetDevModeAsync(DevModeCommand command);
+    Task<string> UploadProjectExcel(DataTable dt);
+    Task ConfirmUpload(int flag);
+    Task UploadHulPrints(DataTable dt);
+    Task HULConfirmUpload(int flag);
 }

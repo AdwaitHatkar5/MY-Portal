@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Data;
 
 namespace CIMT.Portal.Application.Services.Implementation;
 public class MasterService(IUnitOfWork unitOfWork) : IMasterService
@@ -59,5 +60,22 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
         }
 
         return Result<IEnumerable<DevModeDTO>>.Success(result);
+    }
+    public async Task<string> UploadProjectExcel(DataTable dt)
+    {
+        return await _unitOfWork.MasterRepository.UploadProjectExcel(dt);
+    }
+    public async Task ConfirmUpload(int flag)
+    {
+        await _unitOfWork.MasterRepository.ConfirmUpload(flag);
+    }
+    public async Task UploadHulPrints(DataTable dt)
+    {
+        await _unitOfWork.MasterRepository.UploadHulPrints(dt);
+    }
+
+    public async Task HULConfirmUpload(int flag)
+    {
+        await _unitOfWork.MasterRepository.HULConfirmUpload(flag);
     }
 }
