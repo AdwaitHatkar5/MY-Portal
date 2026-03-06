@@ -9,9 +9,17 @@ namespace CIMT.Portal.Application.Common.Commands.Master;
 public record PlanAllocationCommand
 {
     public string? PlanID { get; set; }
-    public string? UserId { get; set; }
-    public string? RoleType { get; set; }
-    public string? CreateDate { get; set; }
+    public int? UserId { get; set; }
+    public string? UserType { get; set; }
     public string? CreateBy { get; set; }
-    
+    public string? Flag { get; set; }
+
+}
+
+public record GetDataAllocationCommand
+{
+    public string? PlanID { get; set; }
+    public int? ProjectID { get; set; }
+    public string? Flag { get; set; }
+
 }

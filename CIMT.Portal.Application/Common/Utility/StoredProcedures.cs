@@ -60,7 +60,7 @@ public static class StoredProcedures
     }
     public static class AllocationRepo
     {
-        public const string stp_PlanAllocation = "stp_PlanAllocation";
+        public const string stp_UserAllocation = "stp_UserAllocation";
 
     }
 }

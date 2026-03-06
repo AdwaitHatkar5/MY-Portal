@@ -17,11 +17,26 @@ public class AllocationController(IServiceManager serviceManager,
     private readonly IServiceManager _serviceManager = serviceManager;
 
     [HttpPost("UserAllocation")]
-    public async Task<object> UserAllocation([FromQuery] PlanAllocationCommand command)
+    public async Task<object> UserAllocation([FromBody] List<PlanAllocationCommand> command)
     {
         try
         {
             var result = await _serviceManager.AllocationService.UserAllocation(command);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("GetDataAllocation")]
+    public async Task<object> GetDataAllocation([FromBody] GetDataAllocationCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetDataAllocation(command);
+
             return result;
         }
         catch (Exception ex)

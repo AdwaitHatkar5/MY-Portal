@@ -15,10 +15,23 @@ namespace CIMT.Portal.Application.Services.Implementation;
 public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
-    public async Task<Result<UserAllocationDTO>> UserAllocation(PlanAllocationCommand command)
+    public async Task<Result<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command)
     {
 
         var result = (await _unitOfWork.AllocationRepository.UserAllocation(command))
+             .FirstOrDefault();
+
+        if (result is null)
+        {
+            return Result<UserAllocationDTO>.Failure("No Summary found.");
+        }
+
+        return Result<UserAllocationDTO>.Success(result);
+    }
+    public async Task<Result<UserAllocationDTO>> GetDataAllocation(GetDataAllocationCommand command)
+    {
+
+        var result = (await _unitOfWork.AllocationRepository.GetDataAllocation(command))
              .FirstOrDefault();
 
         if (result is null)
