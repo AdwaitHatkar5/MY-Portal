@@ -13,4 +13,5 @@ public interface IUnitOfWork
     ISupervisorRepository SupervisorRepository { get; }
     IMasterRepository MasterRepository { get; }
     IDashboardRepository DashboardRepository { get; }
+    IAllocationRepository AllocationRepository { get; }
 }

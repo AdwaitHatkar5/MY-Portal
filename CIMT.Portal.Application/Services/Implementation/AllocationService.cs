@@ -1,0 +1,31 @@
+using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.DTO.Master;
+using CIMT.Portal.Application.Common.Interfaces;
+using CIMT.Portal.Application.Services.Interface;
+using CIMT.Portal.Domain.Common;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+
+namespace CIMT.Portal.Application.Services.Implementation;
+
+public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
+{
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    public async Task<Result<UserAllocationDTO>> UserAllocation(PlanAllocationCommand command)
+    {
+
+        var result = (await _unitOfWork.AllocationRepository.UserAllocation(command))
+             .FirstOrDefault();
+
+        if (result is null)
+        {
+            return Result<UserAllocationDTO>.Failure("No Summary found.");
+        }
+
+        return Result<UserAllocationDTO>.Success(result);
+    }
+}   

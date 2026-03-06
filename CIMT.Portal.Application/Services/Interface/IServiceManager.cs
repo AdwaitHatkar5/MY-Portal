@@ -13,5 +13,6 @@ public interface IServiceManager
     ISupervisorService SupervisorService { get; }
     IMasterService MasterService { get; }
     IDashboardService DashboardService { get; }
-    
+    IAllocationService AllocationService { get; }
+
 }

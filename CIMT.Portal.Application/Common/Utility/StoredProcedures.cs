@@ -58,4 +58,9 @@ public static class StoredProcedures
         public const string stp_GetExecutionDashboardSummary = "stp_GetExecutionDashboardSummary";
         public const string stp_GetExecutionDashboardDetails = "stp_GetExecutionDashboardDetails";
     }
+    public static class AllocationRepo
+    {
+        public const string stp_PlanAllocation = "stp_PlanAllocation";
+
+    }
 }

@@ -17,6 +17,7 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     private readonly Lazy<ISupervisorService> _lazySupervisorService = new Lazy<ISupervisorService>(() => new SupervisorService(unitOfWork, config));
     private readonly Lazy<IMasterService> _lazyMasterService = new Lazy<IMasterService>(() => new MasterService(unitOfWork));
     private readonly Lazy<IDashboardService> _lazyDashboardService = new Lazy<IDashboardService>(() => new DashboardService(unitOfWork));
+    private readonly Lazy<IAllocationService> _lazyAllocationService = new Lazy<IAllocationService>(() => new AllocationService(unitOfWork));
 
     public IAuthService AuthService => _lazyAuthService.Value;
     public IUserService UserService => _lazyUserService.Value;
@@ -24,4 +25,5 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     public ISupervisorService SupervisorService => _lazySupervisorService.Value;
     public IMasterService MasterService => _lazyMasterService.Value;
     public IDashboardService DashboardService => _lazyDashboardService.Value;
+    public IAllocationService AllocationService => _lazyAllocationService.Value;
 }

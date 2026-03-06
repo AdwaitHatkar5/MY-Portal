@@ -1,0 +1,32 @@
+using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Services.Implementation;
+using CIMT.Portal.Application.Services.Interface;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using ExcelDataReader;
+using System.Data;
+using System.Text;
+using CIMT.Portal.Domain.Common;
+
+namespace CIMT.Portal.API.Controllers;
+
+[Authorize]
+public class AllocationController(IServiceManager serviceManager,
+    IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
+{
+    private readonly IServiceManager _serviceManager = serviceManager;
+
+    [HttpPost("UserAllocation")]
+    public async Task<object> UserAllocation([FromQuery] PlanAllocationCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.UserAllocation(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+}
