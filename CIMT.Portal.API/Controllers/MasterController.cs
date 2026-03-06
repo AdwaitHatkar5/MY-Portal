@@ -7,6 +7,7 @@ using ExcelDataReader;
 using Microsoft.AspNetCore.Mvc;
 using System.Data;
 using System.Text;
+using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.API.Controllers;
 
@@ -172,20 +173,13 @@ public class MasterController(IServiceManager serviceManager,
         }
     }
 
-    [HttpPost("HULConfirmUpload")]
-    public async Task<IActionResult> HULConfirmUpload([FromQuery] int flag)
+    [HttpPost("SummaryDataShow")]
+    public async Task<object> SummaryDataShow([FromQuery] int flag)
     {
         try
         {
-            await _serviceManager.MasterService.HULConfirmUpload(flag);
-
-            if (flag == 3)
-                return Ok("Captured Data is saved in database");
-
-            if (flag == 1)
-                return Ok("Captured Data is not saved in database");
-
-            return Ok("Operation completed");
+            var result = await _serviceManager.MasterService.SummaryDataShow(flag);
+            return result;
         }
         catch (Exception ex)
         {

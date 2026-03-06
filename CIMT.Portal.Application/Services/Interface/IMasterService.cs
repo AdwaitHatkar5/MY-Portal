@@ -18,5 +18,5 @@ public interface IMasterService
     Task<string> UploadProjectExcel(DataTable dt);
     Task ConfirmUpload(int flag);
     Task UploadHulPrints(DataTable dt);
-    Task HULConfirmUpload(int flag);
+    Task<object> SummaryDataShow(int flag);
 }

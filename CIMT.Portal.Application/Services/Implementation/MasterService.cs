@@ -74,8 +74,10 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
         await _unitOfWork.MasterRepository.UploadHulPrints(dt);
     }
 
-    public async Task HULConfirmUpload(int flag)
+    public async Task<object> SummaryDataShow(int flag)
     {
-        await _unitOfWork.MasterRepository.HULConfirmUpload(flag);
+        var result = await _unitOfWork.MasterRepository.SummaryDataShow(flag);
+
+        return result;
     }
 }

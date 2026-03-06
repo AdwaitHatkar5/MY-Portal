@@ -22,8 +22,12 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -32,7 +36,7 @@
               "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAkwDUAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAD8AAAAAAAAAAAA7wDsAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T06:16:42.909Z",
               "EditorCaption": ""
@@ -47,12 +51,7 @@
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:14:43.391Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+              "WhenOpened": "2026-03-05T06:14:43.391Z"
             },
             {
               "$type": "Document",

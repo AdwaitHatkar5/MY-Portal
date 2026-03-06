@@ -130,12 +130,12 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
     }
 
-    public async Task HULConfirmUpload(int flag)
+    public async Task<object> SummaryDataShow(int flag)
     {
         var parameters = new DynamicParameters();
         parameters.Add("@Flag", flag);
 
-        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
-
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_Summary_Details, parameters);
+        return result;
     }
 }
