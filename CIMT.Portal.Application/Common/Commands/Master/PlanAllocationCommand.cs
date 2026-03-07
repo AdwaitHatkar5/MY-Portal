@@ -18,8 +18,8 @@ public record PlanAllocationCommand
 
 public record GetDataAllocationCommand
 {
-    public string? PlanID { get; set; }
-    public int? ProjectID { get; set; }
-    public string? Flag { get; set; }
 
+    public int? ProjectId { get; set; }
+    public string? Flag { get; set; }
+    public string? ProjectName { get; set; }
 }

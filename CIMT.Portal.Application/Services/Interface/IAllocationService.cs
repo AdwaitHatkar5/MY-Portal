@@ -13,6 +13,6 @@ namespace CIMT.Portal.Application.Services.Interface;
 public interface IAllocationService
 {
     Task<Result<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command);
-    Task<Result<UserAllocationDTO>> GetDataAllocation(GetDataAllocationCommand command);
+    Task<object> GetDataAllocation(GetDataAllocationCommand command);
 
 }

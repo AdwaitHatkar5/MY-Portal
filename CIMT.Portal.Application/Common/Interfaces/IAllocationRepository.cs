@@ -12,6 +12,6 @@ namespace CIMT.Portal.Application.Common.Interfaces;
 public interface IAllocationRepository
 {
     Task<IEnumerable<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command);
-    Task<IEnumerable<UserAllocationDTO>> GetDataAllocation(GetDataAllocationCommand command);
+    Task<object> GetDataAllocation(GetDataAllocationCommand command);
 
 }

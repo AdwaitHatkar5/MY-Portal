@@ -32,14 +32,13 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         return result;
     }
 
-    public async Task<IEnumerable<UserAllocationDTO>> GetDataAllocation(GetDataAllocationCommand command)
+    public async Task<object> GetDataAllocation(GetDataAllocationCommand command)
     {
         var parameters = new DynamicParameters();
-        parameters.Add("@PlanId", command.PlanID);
-        parameters.Add("@ProjectId", command.ProjectID);
-        parameters.Add("@Flag", command.Flag);
-        parameters.Add("@Createby", UserContextAccessor.UserId);
-        var result = await _db.QueryAsync<UserAllocationDTO>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
+        parameters.Add("@ProjectId", command.ProjectId ?? (object)string.Empty);
+        parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+        parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
+        var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
 
         return result;
     }

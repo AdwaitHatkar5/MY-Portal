@@ -28,17 +28,16 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<UserAllocationDTO>.Success(result);
     }
-    public async Task<Result<UserAllocationDTO>> GetDataAllocation(GetDataAllocationCommand command)
+    public async Task<object> GetDataAllocation(GetDataAllocationCommand command)
     {
 
-        var result = (await _unitOfWork.AllocationRepository.GetDataAllocation(command))
-             .FirstOrDefault();
+        var result = await _unitOfWork.AllocationRepository.GetDataAllocation(command);
 
         if (result is null)
         {
-            return Result<UserAllocationDTO>.Failure("No Summary found.");
+            return Result<object>.Failure("No Summary found.");
         }
 
-        return Result<UserAllocationDTO>.Success(result);
+        return Result<object>.Success(result);
     }
 }   
