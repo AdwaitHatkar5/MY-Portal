@@ -28,6 +28,7 @@ public static class StoredProcedures
         public const string stp_GetUserProjects = "stp_GetUserProjects";
         public const string stp_DevLogs = "stp_DevLogs";
         public const string stp_ProjectDataUpload = "stp_ProjectDataUpload";
+        public const string Insert_HUL_Prints_Temp = "Insert_HUL_Prints_Temp";
         public const string Insert_HUL_Prints = "Insert_HUL_Prints";
         public const string stp_Summary_Details = "stp_Summary_Details";
 

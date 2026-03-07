@@ -113,12 +113,18 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         if (flag == 3)
         {
             parameters.Add("@Flag", "3");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
         }
-        else
+        else if (flag == 1)
         {
             parameters.Add("@Flag", "1");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
         }
-        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+        else if (flag == 2)
+        {
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
+        }
+
     }
     public async Task UploadHulPrints(DataTable dt)
     {
@@ -126,7 +132,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         parameters.Add("@PrintsData", dt.AsTableValuedParameter("dbo.HUL_PrintsType"));
 
-        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints_Temp, parameters);
 
     }
 
