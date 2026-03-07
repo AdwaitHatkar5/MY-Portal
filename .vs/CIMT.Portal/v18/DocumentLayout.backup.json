@@ -36,7 +36,7 @@
               "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
-              "ViewState": "AgIAAD8AAAAAAAAAAAA7wDsAAAAJAAAAAAAAAA==",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAkwDsAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T06:16:42.909Z",
               "EditorCaption": ""
@@ -63,8 +63,7 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\MasterController.cs",
               "ViewState": "AgIAACcAAAAAAAAAAAAowCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:13:27.086Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-05T06:13:27.086Z"
             }
           ]
         }
