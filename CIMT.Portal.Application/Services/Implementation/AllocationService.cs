@@ -23,7 +23,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<UserAllocationDTO>.Failure("No Summary found.");
+            return Result<UserAllocationDTO>.Failure("No Data found for User Allocation API.");
         }
 
         return Result<UserAllocationDTO>.Success(result);
@@ -35,7 +35,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Summary found.");
+            return Result<object>.Failure("No Data found for Data Allocation API");
         }
 
         return Result<object>.Success(result);
@@ -47,7 +47,19 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Summary found.");
+            return Result<object>.Failure("No Data found for GetPrintsData API");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> GetPrintsListData(GetPrintsDataCommand command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetPrintsListData(command);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for GetPrintsData API.");
         }
 
         return Result<object>.Success(result);

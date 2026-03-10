@@ -64,12 +64,11 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         {
             var parameters = new DynamicParameters();
             parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
-            parameters.Add("@id", UserContextAccessor.UserId);
+            parameters.Add("@id", command.id ?? (object)DBNull.Value);
             parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_View_Prints_DAT, parameters);
-            Console.WriteLine(result);
             return result;
         }
         catch (Exception ex)
@@ -77,4 +76,34 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    public async Task<object> GetPrintsListData(GetPrintsDataCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var result = new object();
+            parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
+            parameters.Add("@id", command.id ?? (object)DBNull.Value);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@artworkName", command.artworkname ?? (object)DBNull.Value);
+
+            if (command.artworkname != "string" || command.artworkname != null || command.artworkname != "")
+            {
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.Stp_ChangeArtworkForViewCompletedPlans, parameters);
+            }
+            else if (command.artworkname == "string" || command.artworkname == null || command.artworkname == "")
+            {
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_GetRemarks, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+
 }

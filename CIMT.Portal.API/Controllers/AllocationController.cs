@@ -43,12 +43,25 @@ public class AllocationController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    [HttpPost("GetPrintsData")]
+    [HttpGet("GetPrintsData")]
     public async Task<object> GetPrintsData([FromBody] GetPrintsDataCommand command)
     {
         try
         {
             var result = await _serviceManager.AllocationService.GetPrintsData(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpGet("GetPrintsListData")]
+    public async Task<object> GetPrintsListData([FromBody] GetPrintsDataCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetPrintsListData(command);
             return result;
         }
         catch (Exception ex)
