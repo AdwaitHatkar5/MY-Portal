@@ -40,4 +40,16 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
+    public async Task<object> GetPrintsData(GetPrintsDataCommand command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetPrintsData(command);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Summary found.");
+        }
+
+        return Result<object>.Success(result);
+    }
 }   

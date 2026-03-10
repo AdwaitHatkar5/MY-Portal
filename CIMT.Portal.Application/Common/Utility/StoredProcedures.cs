@@ -63,5 +63,7 @@ public static class StoredProcedures
     {
         public const string stp_UserAllocation = "stp_UserAllocation";
 
+        public const string stp_View_Prints_DAT = "stp_View_Prints_DAT";
+
     }
 }

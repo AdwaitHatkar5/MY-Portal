@@ -14,5 +14,6 @@ public interface IAllocationService
 {
     Task<Result<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command);
     Task<object> GetDataAllocation(GetDataAllocationCommand command);
+    Task<object> GetPrintsData(GetPrintsDataCommand command);
 
 }

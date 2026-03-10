@@ -13,5 +13,6 @@ public interface IAllocationRepository
 {
     Task<IEnumerable<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command);
     Task<object> GetDataAllocation(GetDataAllocationCommand command);
+    Task<object> GetPrintsData(GetPrintsDataCommand command);
 
 }

@@ -18,8 +18,17 @@ public record PlanAllocationCommand
 
 public record GetDataAllocationCommand
 {
-
     public int? ProjectId { get; set; }
     public string? Flag { get; set; }
     public string? ProjectName { get; set; }
+
+}
+public record GetPrintsDataCommand
+{
+    public int? ProjectId { get; set; }
+    public string? Flag { get; set; }
+    public string? PlanCode { get; set; }
+    public string? id { get; set; }
+    public string? VillageCode { get; set; }
+
 }
