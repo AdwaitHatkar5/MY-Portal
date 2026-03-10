@@ -10,36 +10,71 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
 {
     public async Task<IEnumerable<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command)
     {
-        var result = new List<UserAllocationDTO>();
-        foreach (var item in command)
+        try
         {
-            var parameters = new DynamicParameters();
-            parameters.Add("@PlanId", item.PlanID);
-            parameters.Add("@UserType", item.UserType);
-            parameters.Add("@UserId", item.UserId);
-            parameters.Add("@Flag", item.Flag);
-            parameters.Add("@Createby", UserContextAccessor.UserId);
-            var data = await _db.QueryAsync<UserAllocationDTO>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
+            var result = new List<UserAllocationDTO>();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@PlanId", item.PlanID);
+                parameters.Add("@UserType", item.UserType);
+                parameters.Add("@UserId", item.UserId);
+                parameters.Add("@Flag", item.Flag);
+                parameters.Add("@Createby", UserContextAccessor.UserId);
+                var data = await _db.QueryAsync<UserAllocationDTO>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
 
-            result.AddRange(data);
+                result.AddRange(data);
+            }
+            return result;
         }
-        return result;
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+            return null;
+        }
     }
 
     public async Task<object> GetDataAllocation(GetDataAllocationCommand command)
     {
-        var parameters = new DynamicParameters();
-        parameters.Add("@ProjectId", command.ProjectId ?? (object)string.Empty);
-        parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-        parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
-        var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
-
-        return result;
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectId", command.ProjectId ?? (object)string.Empty);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> GetPrintsData(GetPrintsDataCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
+            parameters.Add("@id", UserContextAccessor.UserId);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_View_Prints_DAT, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
     }
 }
