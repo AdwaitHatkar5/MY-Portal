@@ -65,7 +65,7 @@ public static class StoredProcedures
 
         public const string stp_View_Prints_DAT = "stp_View_Prints_DAT";
         public const string stp_GetRemarks = "stp_GetRemarks";
-        public const string Stp_ChangeArtworkForViewCompletedPlans = "Stp_ChangeArtworkForViewCompletedPlans";
+        public const string stp_Artwork_Load = "stp_Artwork_Load";
 
     }
 }

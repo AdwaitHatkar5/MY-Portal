@@ -81,24 +81,26 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         try
         {
             var parameters = new DynamicParameters();
-            var result = new object();
-            parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
-            parameters.Add("@id", command.id ?? (object)DBNull.Value);
-            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
-            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
-            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
-            parameters.Add("@artworkName", command.artworkname ?? (object)DBNull.Value);
 
-            if (command.artworkname != "string" || command.artworkname != null || command.artworkname != "")
+            if (command.Flag == "Artwork")
             {
-                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.Stp_ChangeArtworkForViewCompletedPlans, parameters);
+                parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
+                parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
+                var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_Artwork_Load, parameters);
+                return result;
             }
-            else if (command.artworkname == "string" || command.artworkname == null || command.artworkname == "")
+            else if (command.Flag == "Remarks")
             {
-                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_GetRemarks, parameters);
+
+                parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
+                var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_GetRemarks, parameters);
+                return result;
             }
-            return result;
+            else
+            {
+                return null;
+            }
+
         }
         catch (Exception ex)
         {
