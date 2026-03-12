@@ -24,6 +24,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             {
                 var parameters = new DynamicParameters();
                 parameters.Add("@PlanId", item.PlanID);
+                parameters.Add("@AllocationType", item.AllocationType);
                 parameters.Add("@UserType", item.UserType);
                 parameters.Add("@UserId", item.UserId);
                 parameters.Add("@Flag", item.Flag);

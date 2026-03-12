@@ -11,6 +11,7 @@ public record PlanAllocationCommand
     public string? PlanID { get; set; }
     public int? UserId { get; set; }
     public string? UserType { get; set; }
+    public string? AllocationType { get; set; }
     public string? CreateBy { get; set; }
     public string? Flag { get; set; }
 }
