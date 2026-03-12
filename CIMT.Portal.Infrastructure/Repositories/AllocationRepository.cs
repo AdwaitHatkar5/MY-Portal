@@ -82,7 +82,6 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         try
         {
             var parameters = new DynamicParameters();
-
             if (command.Flag == "Artwork")
             {
                 parameters.Add("@ProjectCode", command.ProjectId ?? (object)string.Empty);
