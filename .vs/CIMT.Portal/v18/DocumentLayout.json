@@ -54,8 +54,7 @@
               "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
               "ViewState": "AgIAAFgAAAAAAAAAAAAkwGkAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-12T12:00:31.688Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-12T12:00:31.688Z"
             },
             {
               "$type": "Document",
@@ -67,7 +66,8 @@
               "RelativeToolTip": "CIMT.Portal.Application\\CIMT.Portal.Application.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-12T12:00:12.1Z"
+              "WhenOpened": "2026-03-12T12:00:12.1Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",

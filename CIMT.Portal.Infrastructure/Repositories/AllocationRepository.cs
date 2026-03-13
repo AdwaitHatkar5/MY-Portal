@@ -116,5 +116,44 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    public async Task<object> GetHULDataAllocation(GetHulDataCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@PlanId", command.PlanCode ?? (object)string.Empty);
+            parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserHULAllocation, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> GetPrintsArtwork(GetArtworkCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)string.Empty);
+            parameters.Add("@ProjectName", command.ProjectCode ?? (object)DBNull.Value);
+            parameters.Add("@villagecode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
+            parameters.Add("@artworkname", command.artworkname ?? (object)DBNull.Value);
+            parameters.Add("@id", command.id ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserHULAllocation, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
 
 }

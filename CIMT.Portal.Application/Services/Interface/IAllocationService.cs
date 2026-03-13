@@ -16,5 +16,7 @@ public interface IAllocationService
     Task<object> GetDataAllocation(GetDataAllocationCommand command);
     Task<object> GetPrintsData(GetPrintsDataCommand command);
     Task<object> GetPrintsListData(GetPrintsDataCommand command);
+    Task<object> GetHULDataAllocation(GetHulDataCommand command);
+    Task<object> GetPrintsArtwork(GetArtworkCommand command);
 
 }
