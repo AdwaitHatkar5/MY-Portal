@@ -125,7 +125,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserHULAllocation, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
             Console.WriteLine(result);
             return result;
         }
@@ -145,8 +145,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
             parameters.Add("@artworkname", command.artworkname ?? (object)DBNull.Value);
             parameters.Add("@id", command.id ?? (object)DBNull.Value);
-            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_UserHULAllocation, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.Stp_UpdateArtwork, parameters);
             Console.WriteLine(result);
             return result;
         }

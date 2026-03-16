@@ -62,10 +62,12 @@ public static class StoredProcedures
     public static class AllocationRepo
     {
         public const string stp_UserAllocation = "stp_UserAllocation";
-        public const string stp_UserHULAllocation = "stp_UserHULAllocation";
+        public const string stp_HULUserAllocation = "stp_HULUserAllocation";
         public const string stp_View_Prints_DAT = "stp_View_Prints_DAT";
         public const string stp_GetRemarks = "stp_GetRemarks";
         public const string stp_Artwork_Load = "stp_Artwork_Load";
+
+        public const string Stp_UpdateArtwork = "Stp_UpdateArtwork";
 
     }
 }
