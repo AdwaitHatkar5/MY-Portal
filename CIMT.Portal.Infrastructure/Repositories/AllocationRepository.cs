@@ -69,6 +69,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@Canid", command.Canid ?? (object)DBNull.Value);
+            parameters.Add("@REMARKVENDOR", command.RemarksNew ?? (object)DBNull.Value);
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_View_Prints_DAT, parameters);
             return result;
         }

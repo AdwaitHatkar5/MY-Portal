@@ -30,6 +30,9 @@ public record GetPrintsDataCommand
     public string? id { get; set; }
     public string? VillageCode { get; set; }
     public string? artworkname { get; set; }
+    public string? Canid { get; set; }
+    public string? RemarksNew { get; set; }
+
 }
 public record GetHulDataCommand
 {
