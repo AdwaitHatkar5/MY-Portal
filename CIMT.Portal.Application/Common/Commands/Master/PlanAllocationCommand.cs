@@ -30,6 +30,16 @@ public record GetPrintsDataCommand
     public string? id { get; set; }
     public string? VillageCode { get; set; }
     public string? artworkname { get; set; }
+
+}
+public record PostPrintsDataCommand
+{
+    public int? ProjectId { get; set; }
+    public string? Flag { get; set; }
+    public string? PlanCode { get; set; }
+    public string? id { get; set; }
+    public string? VillageCode { get; set; }
+    public string? artworkname { get; set; }
     public string? Canid { get; set; }
     public string? RemarksNew { get; set; }
 

@@ -69,9 +69,31 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            parameters.Add("@Canid", command.Canid ?? (object)DBNull.Value);
-            parameters.Add("@REMARKVENDOR", command.RemarksNew ?? (object)DBNull.Value);
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_View_Prints_DAT, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> PostPrintsData(List<PostPrintsDataCommand> command)
+    {
+        try
+        {
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@ProjectCode", item.ProjectId ?? (object)string.Empty);
+                parameters.Add("@id", item.id ?? (object)DBNull.Value);
+                parameters.Add("@PlanCode", item.PlanCode ?? (object)DBNull.Value);
+                parameters.Add("@VillageCode", item.VillageCode ?? (object)DBNull.Value);
+                parameters.Add("@Flag", item.Flag ?? (object)DBNull.Value);
+                parameters.Add("@Canid", item.Canid ?? (object)DBNull.Value);
+                parameters.Add("@REMARKVENDOR", item.RemarksNew ?? (object)DBNull.Value);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_View_Prints_DAT, parameters);
+            }
             return result;
         }
         catch (Exception ex)
@@ -136,19 +158,23 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
-    public async Task<object> GetPrintsArtwork(GetArtworkCommand command)
+    public async Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command)
     {
         try
         {
-            var parameters = new DynamicParameters();
-            parameters.Add("@PlanCode", command.PlanCode ?? (object)string.Empty);
-            parameters.Add("@ProjectName", command.ProjectCode ?? (object)DBNull.Value);
-            parameters.Add("@villagecode", command.VillageCode ?? (object)DBNull.Value);
-            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
-            parameters.Add("@artworkname", command.artworkname ?? (object)DBNull.Value);
-            parameters.Add("@id", command.id ?? (object)DBNull.Value);
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.Stp_UpdateArtwork, parameters);
-            Console.WriteLine(result);
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@PlanCode", item.PlanCode ?? (object)string.Empty);
+                parameters.Add("@ProjectName", item.ProjectCode ?? (object)DBNull.Value);
+                parameters.Add("@villagecode", item.VillageCode ?? (object)DBNull.Value);
+                parameters.Add("@PlanCode", item.PlanCode ?? (object)DBNull.Value);
+                parameters.Add("@artworkname", item.artworkname ?? (object)DBNull.Value);
+                parameters.Add("@id", item.id ?? (object)DBNull.Value);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.Stp_UpdateArtwork, parameters);
+                Console.WriteLine(result);
+            }
             return result;
         }
         catch (Exception ex)
