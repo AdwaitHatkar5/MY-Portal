@@ -29,6 +29,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@UserId", item.UserId);
                 parameters.Add("@Flag", item.Flag);
                 parameters.Add("@Createby", UserContextAccessor.UserId);
+                parameters.Add("@ProjectId", item.ProjectId);
                 var data = await _db.QueryAsync<UserAllocationDTO>(StoredProcedures.AllocationRepo.stp_UserAllocation, parameters);
 
                 result.AddRange(data);

@@ -14,6 +14,7 @@ public record PlanAllocationCommand
     public string? AllocationType { get; set; }
     public string? CreateBy { get; set; }
     public string? Flag { get; set; }
+    public int? ProjectId { get; set; }
 }
 
 public record GetDataAllocationCommand

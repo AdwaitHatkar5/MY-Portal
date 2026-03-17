@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data;
+using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
@@ -107,6 +108,82 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return "Data ready for summary Successfully";
     }
+    public async Task<object> UploadHulPlan(DataTable dt)
+    {
+        foreach (DataRow row in dt.Rows)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@stateCode", row["State Code"]?.ToString());
+            parameters.Add("@stateName", row["State Name"]?.ToString());
+            parameters.Add("@DistrictCode", row["District Code"]?.ToString());
+            parameters.Add("@DistrictName", row["District Name"]?.ToString());
+            parameters.Add("@CddCode", row["Tehsil Code"]?.ToString());
+            parameters.Add("@Tehsil", row["Tehsil Name"]?.ToString());
+            parameters.Add("@VillageCode", row["Village Code"]?.ToString());
+            parameters.Add("@VillageName", row["Village Name"]?.ToString());
+            parameters.Add("@NoOfPrints", row["No.Of WP"]?.ToString());
+            parameters.Add("@VRI", row["VRI"]?.ToString());
+            parameters.Add("@WCC", row["WCC"]?.ToString());
+            parameters.Add("@PlanType", row["PlanType"]?.ToString());
+            parameters.Add("@Latitude", row["Latitude"]?.ToString());
+            parameters.Add("@Longitude", row["Longitude"]?.ToString());
+            parameters.Add("@AdditionalInfo", row["AdditionalInfo"]?.ToString());
+            parameters.Add("@TypeOfProject", row["Type of Project"]?.ToString());
+            parameters.Add("@DO_Number", row["DO Number"]?.ToString());
+            parameters.Add("@ProjectName", row["Project Code"]?.ToString());
+            parameters.Add("@Vendor", row["Vendor"]?.ToString());
+            parameters.Add("@Imei", row["Imei"]?.ToString());
+            parameters.Add("@ogAddType", row["OG-Add Type"]?.ToString());
+
+            DateTime startDate;
+            if (DateTime.TryParse(row["Start Date"]?.ToString(), out startDate))
+                parameters.Add("@StartDate", startDate);
+            else
+                parameters.Add("@StartDate", null);
+
+            DateTime endDate;
+            if (DateTime.TryParse(row["End Date"]?.ToString(), out endDate))
+                parameters.Add("@EndDate", endDate);
+            else
+                parameters.Add("@EndDate", null);
+
+            parameters.Add("@GPCode", row["GPCode"]?.ToString());
+            parameters.Add("@VillageType", row["VillageType"]?.ToString());
+            parameters.Add("@artworkId", row["artworkId"]?.ToString());
+            parameters.Add("@Flag", "HULTEMP");
+
+            var result = await _db
+            .QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+
+            return result;
+        }
+        var obj = "Data is not inserted properly";
+        return obj;
+
+    }
+    public async Task<object> UploadArtwork(DataTable dt)
+    {
+        foreach (DataRow row in dt.Rows)
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@ID", row["ID"]?.ToString());
+            parameters.Add("@Artwork", row["Artwork"]?.ToString());
+            parameters.Add("@Size_H", row["Size_H"]?.ToString());
+            parameters.Add("@Size_W", row["Size_W"]?.ToString());
+            parameters.Add("@Sq_Ft", row["Sq_Ft"]?.ToString());
+            parameters.Add("@Language", row["Language"]?.ToString());
+            parameters.Add("@Url", row["File"]?.ToString());
+            parameters.Add("@Flag", "1");
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+
+            return result;
+        }
+        var obj = "Data is not inserted properly";
+        return obj;
+    }
+
+
     public async Task ConfirmUpload(int flag)
     {
         var parameters = new DynamicParameters();
@@ -123,6 +200,11 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         else if (flag == 2)
         {
             await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
+        }
+        else if (flag == 4)
+        {
+            parameters.Add("@Flag", "HULPLAN");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
         }
 
     }

@@ -13,7 +13,7 @@ namespace CIMT.Portal.API.Controllers;
 
 [Authorize]
 public class MasterController(IServiceManager serviceManager,
-    IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
+    IServiceProvider serviceProvider, IConfiguration configuration) : BaseApiController(serviceProvider)
 {
     private readonly IServiceManager _serviceManager = serviceManager;
 
@@ -172,6 +172,91 @@ public class MasterController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("UploadHulPlan")]
+    public async Task<IActionResult> UploadHulPlan(IFormFile file)
+    {
+        try
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("File not uploaded.");
+
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+            DataTable dt;
+
+            using (var stream = file.OpenReadStream())
+            using (var reader = ExcelReaderFactory.CreateReader(stream))
+            {
+                var result = reader.AsDataSet(new ExcelDataSetConfiguration
+                {
+                    ConfigureDataTable = _ => new ExcelDataTableConfiguration
+                    {
+                        UseHeaderRow = true
+                    }
+                });
+
+                dt = result.Tables[0];
+            }
+
+            // Convert object columns to string
+            foreach (DataColumn col in dt.Columns.Cast<DataColumn>().ToList())
+            {
+                if (col.DataType == typeof(object))
+                {
+                    string tempColName = col.ColumnName + "_temp";
+                    DataColumn newCol = new DataColumn(tempColName, typeof(string));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                        row[newCol] = row[col] != DBNull.Value ? row[col].ToString() : null;
+
+                    int ordinal = col.Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(col);
+                    newCol.ColumnName = col.ColumnName;
+                }
+            }
+
+            string[] stringColumns = { "State Code", "State Name", "District Code", "District Name" };
+
+            foreach (string colName in stringColumns)
+            {
+                if (dt.Columns.Contains(colName))
+                {
+                    DataColumn col = dt.Columns[colName];
+
+                    DataColumn newCol = new DataColumn(colName + "_temp", typeof(string));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        if (row[col] != DBNull.Value)
+                        {
+                            double dblValue;
+                            if (double.TryParse(row[col].ToString(), out dblValue))
+                                row[newCol] = dblValue.ToString("0");
+                        }
+                    }
+
+                    int ordinal = col.Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(col);
+                    newCol.ColumnName = colName;
+                }
+            }
+
+            if (!dt.Columns.Contains("State Code"))
+                return BadRequest("Fields mismatch in Excel file.");
+
+            await _serviceManager.MasterService.UploadHulPlan(dt);
+
+            return Ok("Captured Data is saved successfully!");
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 
     [HttpPost("SummaryDataShow")]
     public async Task<object> SummaryDataShow([FromQuery] int flag)
@@ -185,5 +270,129 @@ public class MasterController(IServiceManager serviceManager,
         {
             return StatusCode(500, ex.Message);
         }
+    }
+
+    [HttpPost("UploadArtwork")]
+    public async Task<IActionResult> UploadArtwork(IFormFile file)
+    {
+        try
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("File not uploaded.");
+
+            Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+
+            DataTable dt;
+
+            using (var stream = file.OpenReadStream())
+            using (var reader = ExcelReaderFactory.CreateReader(stream))
+            {
+                var result = reader.AsDataSet(new ExcelDataSetConfiguration
+                {
+                    ConfigureDataTable = _ => new ExcelDataTableConfiguration
+                    {
+                        UseHeaderRow = true
+                    }
+                });
+
+                dt = result.Tables[0];
+            }
+
+            // Convert object columns to string
+            foreach (DataColumn col in dt.Columns.Cast<DataColumn>().ToList())
+            {
+                if (col.DataType == typeof(object))
+                {
+                    string tempColName = col.ColumnName + "_temp";
+                    DataColumn newCol = new DataColumn(tempColName, typeof(string));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                        row[newCol] = row[col] != DBNull.Value ? row[col].ToString() : null;
+
+                    int ordinal = col.Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(col);
+                    newCol.ColumnName = col.ColumnName;
+                }
+            }
+
+            string[] stringColumns = { "ID", "Artwork", "Size_H", "Size_W", "Sq_Ft", "Language", "File" };
+
+            foreach (string colName in stringColumns)
+            {
+                if (dt.Columns.Contains(colName))
+                {
+                    DataColumn col = dt.Columns[colName];
+
+                    DataColumn newCol = new DataColumn(colName + "_temp", typeof(string));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        if (row[col] != DBNull.Value)
+                        {
+                            double dblValue;
+                            if (double.TryParse(row[col].ToString(), out dblValue))
+                                row[newCol] = dblValue.ToString("0");
+                        }
+                    }
+
+                    int ordinal = col.Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(col);
+                    newCol.ColumnName = colName;
+                }
+            }
+
+            if (!dt.Columns.Contains("ID"))
+                return BadRequest("Fields mismatch in Excel file.");
+
+            await _serviceManager.MasterService.UploadArtwork(dt);
+
+            return Ok("Captured Data is saved successfully!");
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+
+    private readonly string? _imageStoragePath = configuration["ImageConfig:ArtworkPath"];
+    [HttpPost("upload")]
+    [RequestSizeLimit(104857600)] // 100 MB (adjust as needed)
+    public async Task<IActionResult> UploadFiles(List<IFormFile> files)
+    {
+        if (files == null || files.Count == 0)
+            return BadRequest("No files uploaded");
+
+        var uploadPath = _imageStoragePath;
+
+        if (!Directory.Exists(uploadPath))
+            Directory.CreateDirectory(uploadPath);
+
+        var uploadedFiles = new List<string>();
+
+        foreach (var file in files)
+        {
+            if (file.Length > 0)
+            {
+                var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+                var filePath = Path.Combine(uploadPath, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+
+                uploadedFiles.Add(fileName);
+            }
+        }
+
+        return Ok(new
+        {
+            Message = "Files uploaded successfully",
+            Files = uploadedFiles
+        });
     }
 }

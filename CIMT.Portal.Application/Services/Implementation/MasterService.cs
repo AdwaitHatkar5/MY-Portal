@@ -80,4 +80,16 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 
         return result;
     }
+    public async Task<object> UploadHulPlan(DataTable dt)
+    {
+        var result = await _unitOfWork.MasterRepository.UploadHulPlan(dt);
+
+        return result;
+    }
+    public async Task<object> UploadArtwork(DataTable dt)
+    {
+        var result = await _unitOfWork.MasterRepository.UploadArtwork(dt);
+
+        return result;
+    }
 }
