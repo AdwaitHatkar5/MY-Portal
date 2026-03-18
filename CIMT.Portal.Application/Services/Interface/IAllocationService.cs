@@ -1,6 +1,7 @@
 using CIMT.Portal.Application.Common.Commands.Master;
 using CIMT.Portal.Application.Common.DTO.Master;
 using CIMT.Portal.Domain.Common;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -19,5 +20,5 @@ public interface IAllocationService
     Task<object> GetHULDataAllocation(GetHulDataCommand command);
     Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command);
     Task<object> PostPrintsData(List<PostPrintsDataCommand> command);
-
+    Task<object> UploadHulRemarks(DataTable dt);
 }

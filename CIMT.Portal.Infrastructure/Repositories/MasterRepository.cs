@@ -113,6 +113,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         foreach (DataRow row in dt.Rows)
         {
             var parameters = new DynamicParameters();
+            /* -- This HUL Plan File we receive from Team --
             parameters.Add("@stateCode", row["State Code"]?.ToString());
             parameters.Add("@stateName", row["State Name"]?.ToString());
             parameters.Add("@DistrictCode", row["District Code"]?.ToString());
@@ -150,6 +151,32 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@GPCode", row["GPCode"]?.ToString());
             parameters.Add("@VillageType", row["VillageType"]?.ToString());
             parameters.Add("@artworkId", row["artworkId"]?.ToString());
+            */
+            parameters.Add("@Planned", row["Planned"]?.ToString());
+            parameters.Add("@GISCode", row["GIS Code"]?.ToString());
+            parameters.Add("@AdvertisementType", row["Advertisement Type"]?.ToString());
+            parameters.Add("@PlannedArea", row["Planned Area"]?.ToString());
+            parameters.Add("@BrandName", row["Brand Name"]?.ToString());
+            parameters.Add("@SubBrandName", row["SubBrand Name"]?.ToString());
+            parameters.Add("@Name", row["Name"]?.ToString());
+            parameters.Add("@NoOfWP", row["No.Of WP"]?.ToString());
+            parameters.Add("@NoOfPrints", row["No of Prints"]?.ToString());
+            parameters.Add("@PlanDate", row["Plan Date"]?.ToString());
+            parameters.Add("@IMEI", row["IMEI"]?.ToString());
+            parameters.Add("@DONumber", row["DO Number"]?.ToString());
+            parameters.Add("@PlanType", row["Plan Type"]?.ToString());
+            parameters.Add("@EndDate", row["End Date"]?.ToString());
+            parameters.Add("@HULPerson", row["HUL Person"]?.ToString());
+            parameters.Add("@Status", row["Status"]?.ToString());
+            parameters.Add("@StateName", row["State Name"]?.ToString());
+            parameters.Add("@StateCode", row["State Code"]?.ToString());
+            parameters.Add("@DistrictName", row["District Name"]?.ToString());
+            parameters.Add("@DistrictCode", row["District Code"]?.ToString());
+            parameters.Add("@TehsilName", row["Tehsil Name"]?.ToString());
+            parameters.Add("@TehsilCode", row["Tehsil Code"]?.ToString());
+            parameters.Add("@VillageName", row["Village Name"]?.ToString());
+            parameters.Add("@VillageCode", row["Village Code"]?.ToString());
+            parameters.Add("@VillagePopulation", row["Village Population"]?.ToString());
             parameters.Add("@Flag", "HULTEMP");
 
             var result = await _db

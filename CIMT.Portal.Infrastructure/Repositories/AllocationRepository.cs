@@ -13,6 +13,7 @@ using System.Data;
 using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
+
 public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
 {
     public async Task<IEnumerable<UserAllocationDTO>> UserAllocation(List<PlanAllocationCommand> command)
@@ -184,4 +185,33 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
 
+    ///**HUl Related Data functions are mentioned Below**///
+    /// 
+    /// 
+    public async Task<object> UploadHulRemarks(DataTable dt)
+    {
+        try
+        {
+            foreach (DataRow row in dt.Rows)
+            {
+                var parameters = new DynamicParameters();
+
+                parameters.Add("@Remarks", row["Remarks_Name"]?.ToString());
+                parameters.Add("@Type", row["RemarkType"]?.ToString());
+                parameters.Add("@ProjectCode", row["ProjectCode"]?.ToString());
+                parameters.Add("@loginID", UserContextAccessor.UserId);
+                parameters.Add("@Flag", "11");
+
+                var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints_Temp, parameters);
+                return result;
+            }
+            var obj = "Data is not inserted properly";
+            return obj;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+            return null;
+        }
+    }
 }

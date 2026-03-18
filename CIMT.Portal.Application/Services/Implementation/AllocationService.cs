@@ -102,4 +102,17 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
+
+    public async Task<object> UploadHulRemarks(DataTable dt)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.UploadHulRemarks(dt);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for PostPrintData API.");
+        }
+
+        return Result<object>.Success(result);
+    }
 }   

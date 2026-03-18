@@ -18,5 +18,6 @@ public interface IAllocationRepository
     Task<object> GetHULDataAllocation(GetHulDataCommand command);
     Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command);
     Task<object> PostPrintsData(List<PostPrintsDataCommand> command);
+    Task<object> UploadHulRemarks(DataTable dt);
 
 }
