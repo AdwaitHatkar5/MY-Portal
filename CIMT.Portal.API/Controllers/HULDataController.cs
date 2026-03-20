@@ -15,7 +15,7 @@ public class HulDataController(IServiceManager serviceManager,
     IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
 {
     private readonly IServiceManager _serviceManager = serviceManager;
-    
+
     [HttpPost("UploadHulRemarks")]
     public async Task<object> UploadHulRemarks(IFormFile file)
     {
@@ -70,6 +70,20 @@ public class HulDataController(IServiceManager serviceManager,
         {
             return StatusCode(500, ex.Message);
         }
-        
+
     }
+    [HttpPost("ManageHulRemarks")]
+    public async Task<object> ManageHulRemarks([FromBody] GetRemarksCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.ManageHulRemarks(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+
 }

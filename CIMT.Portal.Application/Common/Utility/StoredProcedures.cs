@@ -69,4 +69,8 @@ public static class StoredProcedures
         public const string Stp_UpdateArtwork = "Stp_UpdateArtwork";
 
     }
+    public static class HULDataRepo
+    {
+        public const string stp_HulRemarks = "stp_HulRemarks";
+    }
 }

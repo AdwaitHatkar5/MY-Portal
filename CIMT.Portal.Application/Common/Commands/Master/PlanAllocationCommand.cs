@@ -63,3 +63,13 @@ public record GetArtworkCommand
     public string? VillageCode { get; set; }
     public string? artworkname { get; set; }
 }
+public record GetRemarksCommand
+{
+    public string? ProjectCode { get; set; }
+    public string? Flag { get; set; }
+    public string? Remarks { get; set; }
+    public string? Type { get; set; }
+    public string? RemarkID { get; set; }
+    public string? MSG { get; set; }
+    public string? loginID { get; set; }
+}

@@ -147,8 +147,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@PlanId", command.PlanCode ?? (object)string.Empty);
-            parameters.Add("@ProjectName", command.ProjectName ?? (object)DBNull.Value);
+            parameters.Add("@ProjectCode", command.ProjectName ?? (object)DBNull.Value);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)string.Empty);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
@@ -202,11 +202,31 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@loginID", UserContextAccessor.UserId);
                 parameters.Add("@Flag", "11");
 
-                var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints_Temp, parameters);
+                var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
                 return result;
             }
             var obj = "Data is not inserted properly";
             return obj;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex);
+            return null;
+        }
+    }
+    public async Task<object> ManageHulRemarks(GetRemarksCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectCode ?? (object)string.Empty);
+            parameters.Add("@Remarks", command.Remarks ?? (object)DBNull.Value);
+            parameters.Add("@Type", command.Type ?? (object)DBNull.Value);
+            parameters.Add("@ID", command.RemarkID ?? (object)DBNull.Value);
+            parameters.Add("@MSG", command.MSG ?? (object)DBNull.Value);
+            parameters.Add("@Flag", "8"); //Update the Remarks
+            var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
+            return result;
         }
         catch (Exception ex)
         {

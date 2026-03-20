@@ -21,4 +21,5 @@ public interface IAllocationService
     Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command);
     Task<object> PostPrintsData(List<PostPrintsDataCommand> command);
     Task<object> UploadHulRemarks(DataTable dt);
+    Task<object> ManageHulRemarks(GetRemarksCommand command);
 }

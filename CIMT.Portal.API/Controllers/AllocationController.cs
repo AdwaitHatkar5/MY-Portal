@@ -49,8 +49,14 @@ public class AllocationController(IServiceManager serviceManager,
     {
         try
         {
-            var result = await _serviceManager.AllocationService.GetDataAllocation(command);
-            return result;
+            if (command.Flag == "CIMT")
+            {
+                var result = await _serviceManager.AllocationService.GetDataAllocation(command);
+
+                return result;
+            }
+            var obj = "Incorrect Input to fetch the data.";
+            return obj;
         }
         catch (Exception ex)
         {
