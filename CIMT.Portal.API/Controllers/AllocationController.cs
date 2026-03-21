@@ -89,19 +89,7 @@ public class AllocationController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    [HttpPost("GetHULDataAllocation")]
-    public async Task<object> GetHULDataAllocation([FromBody] GetHulDataCommand command)
-    {
-        try
-        {
-            var result = await _serviceManager.AllocationService.GetHULDataAllocation(command);
-            return result;
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
-    }
+
     [HttpPost("UpdatePrintsArtwork")]
     public async Task<object> UpdatePrintsArtwork([FromBody] List<GetArtworkCommand> command)
     {

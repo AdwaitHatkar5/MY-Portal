@@ -53,6 +53,13 @@ public record GetHulDataCommand
     public string? id { get; set; }
     public string? VillageCode { get; set; }
     public string? artworkname { get; set; }
+    public string? VendorCode { get; set; }
+    public string? DistrictCode { get; set; }
+    public string? TehsilCode { get; set; }
+    public string? StateCode { get; set; }
+    public string? DONumber { get; set; }
+    public string? IMEINumber { get; set; }
+
 }
 public record GetArtworkCommand
 {

@@ -3,24 +3,44 @@
   "WorkspaceRootPath": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.infrastructure\\repositories\\allocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|solutionrelative:cimt.portal.infrastructure\\repositories\\allocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.infrastructure\\repositories\\executionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|solutionrelative:cimt.portal.infrastructure\\repositories\\executionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\cimt.portal.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
-      "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\cimt.portal.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+      "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\services\\implementation\\executionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\services\\implementation\\executionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\controllers\\executioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|solutionrelative:cimt.portal.api\\controllers\\executioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\controllers\\allocationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|solutionrelative:cimt.portal.api\\controllers\\allocationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.infrastructure\\repositories\\masterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|solutionrelative:cimt.portal.infrastructure\\repositories\\masterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\services\\implementation\\masterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\services\\implementation\\masterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.infrastructure\\repositories\\allocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4CDAB0A2-C184-45A2-B0EA-957E339756EE}|CIMT.Portal.Infrastructure\\CIMT.Portal.Infrastructure.csproj|solutionrelative:cimt.portal.infrastructure\\repositories\\allocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\common\\interfaces\\iallocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\common\\interfaces\\iallocationrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.application\\services\\interface\\imasterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{E74E93B7-EE49-4509-BB9A-417E2B8053E6}|CIMT.Portal.Application\\CIMT.Portal.Application.csproj|solutionrelative:cimt.portal.application\\services\\interface\\imasterservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\controllers\\huldatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|solutionrelative:cimt.portal.api\\controllers\\huldatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FED5FA8B-A2D4-41BF-AC91-CAF936B08532}|CIMT.Portal.API\\CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\controllers\\mastercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -43,67 +63,131 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AllocationRepository.cs",
-              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
-              "RelativeDocumentMoniker": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
-              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
-              "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
-              "ViewState": "AgIAAIcAAAAAAAAAAAAowHYAAAANAAAAAAAAAA==",
+              "Title": "ExecutionRepository.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\ExecutionRepository.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Infrastructure\\Repositories\\ExecutionRepository.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\ExecutionRepository.cs",
+              "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\ExecutionRepository.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAASwDgAAABjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-12T12:00:31.688Z",
+              "WhenOpened": "2026-03-21T05:54:29.695Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "CIMT.Portal.Application.csproj",
-              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\CIMT.Portal.Application.csproj",
-              "RelativeDocumentMoniker": "CIMT.Portal.Application\\CIMT.Portal.Application.csproj",
-              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\CIMT.Portal.Application.csproj",
-              "RelativeToolTip": "CIMT.Portal.Application\\CIMT.Portal.Application.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-03-12T12:00:12.1Z"
+              "Title": "ExecutionService.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\ExecutionService.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Implementation\\ExecutionService.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\ExecutionService.cs",
+              "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\ExecutionService.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAIA1wC0AAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T05:54:19.571Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "ExecutionController.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\ExecutionController.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.API\\Controllers\\ExecutionController.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\ExecutionController.cs",
+              "RelativeToolTip": "CIMT.Portal.API\\Controllers\\ExecutionController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwCEAAABbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-21T05:54:00.091Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MasterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
+              "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAswKgAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T05:10:58.873Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IAllocationRepository.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Common\\Interfaces\\IAllocationRepository.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Application\\Common\\Interfaces\\IAllocationRepository.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Common\\Interfaces\\IAllocationRepository.cs",
+              "RelativeToolTip": "CIMT.Portal.Application\\Common\\Interfaces\\IAllocationRepository.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAhwBQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T04:23:09.854Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "HULDataController.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\HULDataController.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.API\\Controllers\\HULDataController.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\HULDataController.cs",
+              "RelativeToolTip": "CIMT.Portal.API\\Controllers\\HULDataController.cs",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAcwFAAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-20T04:22:13.129Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AllocationRepository.cs",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
+              "RelativeDocumentMoniker": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
+              "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
+              "ViewState": "AgIAAMgAAAAAAAAAAAAuwOEAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-12T12:00:31.688Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "AllocationController.cs",
               "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\AllocationController.cs",
               "RelativeDocumentMoniker": "CIMT.Portal.API\\Controllers\\AllocationController.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\AllocationController.cs",
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\AllocationController.cs",
-              "ViewState": "AgIAAC8AAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAC8AAAAAAAAAAAA3wAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-12T12:00:06.197Z"
+              "WhenOpened": "2026-03-12T12:00:06.197Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "MasterService.cs",
               "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA6AAAAAAAAAA==",
+              "ViewState": "AgIAADQAAAAAAAAAAAA5wBYAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T06:16:42.909Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "IMasterService.cs",
               "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
               "RelativeDocumentMoniker": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-05T06:14:43.391Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "MasterController.cs",
               "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\Controllers\\MasterController.cs",
               "RelativeDocumentMoniker": "CIMT.Portal.API\\Controllers\\MasterController.cs",

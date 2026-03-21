@@ -160,7 +160,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@SubBrandName", row["SubBrand Name"]?.ToString());
             parameters.Add("@Name", row["Name"]?.ToString());
             parameters.Add("@NoOfWP", row["No.Of WP"]?.ToString());
-            parameters.Add("@NoOfPrints", row["No of Prints"]?.ToString());
+            //parameters.Add("@NoOfPrints", row["No of Prints"]?.ToString());
             parameters.Add("@PlanDate", row["Plan Date"]?.ToString());
             parameters.Add("@IMEI", row["IMEI"]?.ToString());
             parameters.Add("@DONumber", row["DO Number"]?.ToString());
@@ -177,12 +177,10 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@VillageName", row["Village Name"]?.ToString());
             parameters.Add("@VillageCode", row["Village Code"]?.ToString());
             parameters.Add("@VillagePopulation", row["Village Population"]?.ToString());
+            parameters.Add("@UserID", UserContextAccessor.UserId);
             parameters.Add("@Flag", "HULTEMP");
-
             var result = await _db
             .QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
-
-            return result;
         }
         var obj = "Data is not inserted properly";
         return obj;
@@ -214,12 +212,8 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
     public async Task ConfirmUpload(int flag)
     {
         var parameters = new DynamicParameters();
-        if (flag == 3)
-        {
-            parameters.Add("@Flag", "3");
-            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
-        }
-        else if (flag == 1)
+
+        if (flag == 1)
         {
             parameters.Add("@Flag", "1");
             await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
@@ -228,9 +222,24 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         {
             await _db.QueryAsync<object>(StoredProcedures.MasterRepo.Insert_HUL_Prints, parameters);
         }
+        else if (flag == 3)
+        {
+            parameters.Add("@Flag", "3");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+        }
         else if (flag == 4)
         {
             parameters.Add("@Flag", "HULPLAN");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+        }
+        else if (flag == 5)
+        {
+            parameters.Add("@Flag", "RMVHULPR");
+            await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+        }
+        else if (flag == 6)
+        {
+            parameters.Add("@Flag", "RMVHULPL");
             await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
         }
 

@@ -142,24 +142,6 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
-    public async Task<object> GetHULDataAllocation(GetHulDataCommand command)
-    {
-        try
-        {
-            var parameters = new DynamicParameters();
-            parameters.Add("@ProjectCode", command.ProjectName ?? (object)DBNull.Value);
-            parameters.Add("@PlanCode", command.PlanCode ?? (object)string.Empty);
-            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
-            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
-            Console.WriteLine(result);
-            return result;
-        }
-        catch (Exception ex)
-        {
-            return ex;
-        }
-    }
     public async Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command)
     {
         try
@@ -231,7 +213,68 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             Console.WriteLine(ex);
-            return null;
+            return ex;
         }
+    }
+    /// <summary>
+    /// This function gets the data based on inputs of flags.
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    public async Task<object> GetHULDataAllocation(GetHulDataCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectName ?? (object)DBNull.Value);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)string.Empty);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@VendorCode", command.VendorCode ?? (object)DBNull.Value);
+            parameters.Add("@DistrictCode", command.DistrictCode ?? (object)DBNull.Value);
+            parameters.Add("@StateCode", command.StateCode ?? (object)DBNull.Value);
+            parameters.Add("@TehsilCode", command.TehsilCode ?? (object)DBNull.Value);
+            parameters.Add("@DONumber", command.DONumber ?? (object)DBNull.Value);
+            parameters.Add("@IMEINumber", command.IMEINumber ?? (object)DBNull.Value);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    ///***HUL Vendor and Paster Allocation
+    /// 
+
+    public async Task<object> HULVendorAllocation(List<GetHulDataCommand> command)
+    {
+        try
+        {
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@ProjectCode", item.ProjectName ?? (object)DBNull.Value);
+                parameters.Add("@PlanCode", item.PlanCode ?? (object)string.Empty);
+                parameters.Add("@VillageCode", item.VillageCode ?? (object)DBNull.Value);
+                parameters.Add("@Flag", item.Flag ?? (object)DBNull.Value);
+                parameters.Add("@VendorCode", item.VendorCode ?? (object)DBNull.Value);
+                parameters.Add("@DistrictCode", item.DistrictCode ?? (object)DBNull.Value);
+                parameters.Add("@StateCode", item.StateCode ?? (object)DBNull.Value);
+                parameters.Add("@TehsilCode", item.TehsilCode ?? (object)DBNull.Value);
+                parameters.Add("@DONumber", item.DONumber ?? (object)DBNull.Value);
+                parameters.Add("@IMEINumber", item.IMEINumber ?? (object)DBNull.Value);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+
     }
 }
