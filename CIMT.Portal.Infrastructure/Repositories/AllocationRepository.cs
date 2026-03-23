@@ -237,7 +237,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@DONumber", command.DONumber ?? (object)DBNull.Value);
             parameters.Add("@IMEINumber", command.IMEINumber ?? (object)DBNull.Value);
 
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULPlanAllocation, parameters);
             Console.WriteLine(result);
             return result;
         }
@@ -249,7 +249,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     ///***HUL Vendor and Paster Allocation
     /// 
 
-    public async Task<object> HULVendorAllocation(List<GetHulDataCommand> command)
+    public async Task<object> HULPlanAllocation(List<GetHulDataCommand> command)
     {
         try
         {
@@ -267,7 +267,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@TehsilCode", item.TehsilCode ?? (object)DBNull.Value);
                 parameters.Add("@DONumber", item.DONumber ?? (object)DBNull.Value);
                 parameters.Add("@IMEINumber", item.IMEINumber ?? (object)DBNull.Value);
-                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULPlanAllocation, parameters);
             }
             return result;
         }

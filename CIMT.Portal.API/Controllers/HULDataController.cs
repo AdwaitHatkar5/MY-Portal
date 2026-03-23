@@ -85,12 +85,12 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    [HttpPost("HULVendorAllocation")]
-    public async Task<object> HULVendorAllocation([FromBody] List<GetHulDataCommand> command)
+    [HttpPost("HULPlanAllocation")]
+    public async Task<object> HULPlanAllocation([FromBody] List<GetHulDataCommand> command)
     {
         try
         {
-            var result = await _serviceManager.AllocationService.HULVendorAllocation(command);
+            var result = await _serviceManager.AllocationService.HULPlanAllocation(command);
             return result;
         }
         catch (Exception ex)

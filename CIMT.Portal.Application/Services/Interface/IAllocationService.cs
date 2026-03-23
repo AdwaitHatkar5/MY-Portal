@@ -22,5 +22,5 @@ public interface IAllocationService
     Task<object> PostPrintsData(List<PostPrintsDataCommand> command);
     Task<object> UploadHulRemarks(DataTable dt);
     Task<object> ManageHulRemarks(GetRemarksCommand command);
-    Task<object> HULVendorAllocation(List<GetHulDataCommand> command);
+    Task<object> HULPlanAllocation(List<GetHulDataCommand> command);
 }

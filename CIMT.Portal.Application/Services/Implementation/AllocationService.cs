@@ -127,10 +127,10 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
-    public async Task<object> HULVendorAllocation(List<GetHulDataCommand> command)
+    public async Task<object> HULPlanAllocation(List<GetHulDataCommand> command)
     {
 
-        var result = await _unitOfWork.AllocationRepository.HULVendorAllocation(command);
+        var result = await _unitOfWork.AllocationRepository.HULPlanAllocation(command);
 
         if (result is null)
         {
