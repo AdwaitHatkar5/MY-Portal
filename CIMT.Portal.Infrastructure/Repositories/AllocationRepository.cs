@@ -261,7 +261,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@PlanCode", item.PlanCode ?? (object)string.Empty);
                 parameters.Add("@VillageCode", item.VillageCode ?? (object)DBNull.Value);
                 parameters.Add("@Flag", item.Flag ?? (object)DBNull.Value);
-                parameters.Add("@VendorCode", item.VendorCode ?? (object)DBNull.Value);
+                parameters.Add("@VendorName", item.VendorCode ?? (object)DBNull.Value);
                 parameters.Add("@DistrictCode", item.DistrictCode ?? (object)DBNull.Value);
                 parameters.Add("@StateCode", item.StateCode ?? (object)DBNull.Value);
                 parameters.Add("@TehsilCode", item.TehsilCode ?? (object)DBNull.Value);
