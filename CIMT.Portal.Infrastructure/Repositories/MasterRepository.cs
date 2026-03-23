@@ -172,7 +172,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@StateCode", row["State Code"]?.ToString());
             parameters.Add("@DistrictName", row["District Name"]?.ToString());
             parameters.Add("@DistrictCode", row["District Code"]?.ToString());
-            parameters.Add("@TehsilName", row["Tehsil Name"]?.ToString());
+            parameters.Add("@Tehsil", row["Tehsil Name"]?.ToString());
             parameters.Add("@TehsilCode", row["Tehsil Code"]?.ToString());
             parameters.Add("@VillageName", row["Village Name"]?.ToString());
             parameters.Add("@VillageCode", row["Village Code"]?.ToString());
