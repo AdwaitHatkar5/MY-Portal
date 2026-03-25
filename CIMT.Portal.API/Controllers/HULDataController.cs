@@ -111,4 +111,18 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+
+    [HttpPost("GetHULUserAllocation")]
+    public async Task<object> GetHULUserAllocation([FromBody] GetHulDataCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetHULUserAllocation(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

@@ -277,4 +277,25 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
 
     }
+    public async Task<object> GetHULUserAllocation(GetHulDataCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@UserId", command.VendorCode ?? (object)DBNull.Value);
+            parameters.Add("@Createby", command.DistrictCode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.StateCode ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.TehsilCode ?? (object)DBNull.Value);
+            parameters.Add("@UserIds", command.DONumber ?? (object)DBNull.Value);
+            parameters.Add("@RecordID", command.IMEINumber ?? (object)DBNull.Value);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULPlanAllocation, parameters);
+            Console.WriteLine(result);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
 }

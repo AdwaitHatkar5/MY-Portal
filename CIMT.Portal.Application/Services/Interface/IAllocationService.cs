@@ -23,4 +23,5 @@ public interface IAllocationService
     Task<object> UploadHulRemarks(DataTable dt);
     Task<object> ManageHulRemarks(GetRemarksCommand command);
     Task<object> HULPlanAllocation(List<GetHulDataCommand> command);
+    Task<object> GetHULUserAllocation(GetHulDataCommand command);
 }
