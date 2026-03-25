@@ -277,19 +277,19 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
 
     }
-    public async Task<object> GetHULUserAllocation(GetHulDataCommand command)
+    public async Task<object> GetHULUserAllocation(GetHulUserDataCommand command)
     {
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@UserId", command.VendorCode ?? (object)DBNull.Value);
-            parameters.Add("@Createby", command.DistrictCode ?? (object)DBNull.Value);
-            parameters.Add("@Flag", command.StateCode ?? (object)DBNull.Value);
-            parameters.Add("@VillageCode", command.TehsilCode ?? (object)DBNull.Value);
-            parameters.Add("@UserIds", command.DONumber ?? (object)DBNull.Value);
-            parameters.Add("@RecordID", command.IMEINumber ?? (object)DBNull.Value);
+            parameters.Add("@UserId", command.ShowUserId ?? (object)DBNull.Value);
+            parameters.Add("@Createby", UserContextAccessor.UserId ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@UserIds", command.Userids ?? (object)DBNull.Value);
+            parameters.Add("@RecordID", command.Recordids ?? (object)DBNull.Value);
 
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULPlanAllocation, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
             Console.WriteLine(result);
             return result;
         }

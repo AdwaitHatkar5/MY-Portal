@@ -50,7 +50,7 @@ public record GetHulDataCommand
     public string? ProjectName { get; set; }
     public string? Flag { get; set; }
     public string? PlanCode { get; set; }
-    public string? id { get; set; }
+    public string? Userid { get; set; }
     public string? VillageCode { get; set; }
     public string? artworkname { get; set; }
     public string? VendorCode { get; set; }
@@ -59,8 +59,16 @@ public record GetHulDataCommand
     public string? StateCode { get; set; }
     public string? DONumber { get; set; }
     public string? IMEINumber { get; set; }
-
 }
+public record GetHulUserDataCommand
+{
+    public string? Flag { get; set; }
+    public string? ShowUserId { get; set; }
+    public string? VillageCode { get; set; }
+    public string? Userids { get; set; }
+    public string? Recordids { get; set; }
+}
+
 public record GetArtworkCommand
 {
     public string? ProjectCode { get; set; }

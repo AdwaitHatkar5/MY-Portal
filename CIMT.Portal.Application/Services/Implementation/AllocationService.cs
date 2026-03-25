@@ -139,7 +139,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
-    public async Task<object> GetHULUserAllocation(GetHulDataCommand command)
+    public async Task<object> GetHULUserAllocation(GetHulUserDataCommand command)
     {
 
         var result = await _unitOfWork.AllocationRepository.GetHULUserAllocation(command);

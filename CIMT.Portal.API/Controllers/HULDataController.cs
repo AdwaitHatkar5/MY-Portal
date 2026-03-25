@@ -113,7 +113,7 @@ public class HulDataController(IServiceManager serviceManager,
     }
 
     [HttpPost("GetHULUserAllocation")]
-    public async Task<object> GetHULUserAllocation([FromBody] GetHulDataCommand command)
+    public async Task<object> GetHULUserAllocation([FromBody] GetHulUserDataCommand command)
     {
         try
         {
