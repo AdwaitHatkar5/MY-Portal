@@ -295,7 +295,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
         catch (Exception ex)
         {
-            return ex;
+            var data = ex.Message?.ToString();
+            return data ?? null;
         }
     }
 }

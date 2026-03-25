@@ -110,7 +110,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Data found for PostPrintData API.");
+            return Result<object>.Failure("No Data found for UploadHulRemarks API.");
         }
 
         return Result<object>.Success(result);
@@ -122,7 +122,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Data found for PostPrintData API.");
+            return Result<object>.Failure("No Data found for ManageHulRemarks API.");
         }
 
         return Result<object>.Success(result);
@@ -134,7 +134,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Data found for PostPrintData API.");
+            return Result<object>.Failure("No Data found for HULPlanAllocation API.");
         }
 
         return Result<object>.Success(result);
@@ -146,9 +146,9 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         if (result is null)
         {
-            return Result<object>.Failure("No Data found for PostPrintData API.");
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
         }
 
         return Result<object>.Success(result);
-    }
+        
 }   
