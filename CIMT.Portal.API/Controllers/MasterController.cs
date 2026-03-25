@@ -289,6 +289,20 @@ public class MasterController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("HULSuccessPlan_Dump")]
+    public async Task<object> HULSuccessPlan_Dump()
+    {
+        try
+        {
+            var result = await _serviceManager.MasterService.HULSuccessPlan_Dump();
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    //Task<DataTable> HULSuccessPlan_Dump()
 
     [HttpPost("UploadArtwork")]
     public async Task<IActionResult> UploadArtwork(IFormFile file)

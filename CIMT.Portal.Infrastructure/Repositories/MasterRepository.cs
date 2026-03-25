@@ -262,4 +262,37 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_Summary_Details, parameters);
         return result;
     }
+
+    public async Task<DataTable> HULSuccessPlan_Dump()
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("@Flag", "HULPLAN");
+
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump_HUL, parameters);
+        DataTable dt = ConvertToDataTable(result);
+        return dt;
+    }
+    private DataTable ConvertToDataTable(IEnumerable<dynamic> data)
+    {
+        var dt = new DataTable();
+        var list = data.ToList();
+
+        if (!list.Any()) return dt;
+
+        // Add columns from first row
+        foreach (var key in ((IDictionary<string, object>)list[0]).Keys)
+            dt.Columns.Add(key);
+
+        // Add rows
+        foreach (var item in list)
+        {
+            var row = dt.NewRow();
+            foreach (var kvp in (IDictionary<string, object>)item)
+                row[kvp.Key] = kvp.Value ?? DBNull.Value;
+            dt.Rows.Add(row);
+        }
+
+        return dt;
+    }
+
 }
