@@ -290,7 +290,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@RecordID", command.Recordids ?? (object)DBNull.Value);
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HULUserAllocation, parameters);
-            Console.WriteLine(result);
+
             return result;
         }
         catch (Exception ex)
