@@ -177,12 +177,11 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             foreach (DataRow row in dt.Rows)
             {
                 var parameters = new DynamicParameters();
-
                 parameters.Add("@Remarks", row["Remarks_Name"]?.ToString());
                 parameters.Add("@Type", row["RemarkType"]?.ToString());
                 parameters.Add("@ProjectCode", row["ProjectCode"]?.ToString());
                 parameters.Add("@loginID", UserContextAccessor.UserId);
-                parameters.Add("@Flag", "11");
+                parameters.Add("@Flag", "11");//Create new Remarks
 
                 var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
                 return result;
@@ -201,12 +200,13 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@ProjectCode", command.ProjectCode ?? (object)string.Empty);
+            parameters.Add("@ProjectCode", command.PageCode ?? (object)string.Empty);
             parameters.Add("@Remarks", command.Remarks ?? (object)DBNull.Value);
             parameters.Add("@Type", command.Type ?? (object)DBNull.Value);
             parameters.Add("@ID", command.RemarkID ?? (object)DBNull.Value);
-            parameters.Add("@MSG", command.MSG ?? (object)DBNull.Value);
+            parameters.Add("@MSG", string.Empty);
             parameters.Add("@Flag", command.Flag);//Update the Remarks
+            parameters.Add("@LoginID", UserContextAccessor.UserId);
             var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
             return result;
         }
