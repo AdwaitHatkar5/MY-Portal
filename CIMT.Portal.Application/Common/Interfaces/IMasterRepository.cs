@@ -20,5 +20,5 @@ public interface IMasterRepository
     Task<object> SummaryDataShow(int flag);
     Task<object> UploadHulPlan(DataTable dt);
     Task<object> UploadArtwork(DataTable dt);
-    Task<DataTable> HULSuccessPlan_Dump();
+    Task<byte[]> HULSuccessPlan_Dump();
 }

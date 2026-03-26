@@ -92,7 +92,7 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 
         return result;
     }
-    public async Task<DataTable> HULSuccessPlan_Dump()
+    public async Task<byte[]> HULSuccessPlan_Dump()
     {
         var result = await _unitOfWork.MasterRepository.HULSuccessPlan_Dump();
 

@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using CIMT.Portal.Domain.Common;
+using Closed.Excel;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
@@ -263,14 +264,14 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         return result;
     }
 
-    public async Task<DataTable> HULSuccessPlan_Dump()
+    public async Task<byte[]> HULSuccessPlan_Dump()
     {
         var parameters = new DynamicParameters();
         parameters.Add("@Flag", "HULPLAN");
 
         var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump_HUL, parameters);
         DataTable dt = ConvertToDataTable(result);
-        return dt;
+        return ConvertDataTableToExcel(dt);
     }
     private DataTable ConvertToDataTable(IEnumerable<dynamic> data)
     {
@@ -294,5 +295,39 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return dt;
     }
+    private byte[] ConvertDataTableToExcel(DataTable dt)
+    {
+        using var workbook = new XLWorkbook();
+        var worksheet = workbook.Worksheets.Add("HUL Success Plan");
+
+        // ✅ Add Headers
+        for (int col = 0; col < dt.Columns.Count; col++)
+        {
+            var cell = worksheet.Cell(1, col + 1);
+            cell.Value = dt.Columns[col].ColumnName;
+            cell.Style.Font.Bold = true;
+            cell.Style.Fill.BackgroundColor = XLColor.LightBlue;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        }
+
+        // ✅ Add Rows
+        for (int row = 0; row < dt.Rows.Count; row++)
+        {
+            for (int col = 0; col < dt.Columns.Count; col++)
+            {
+                worksheet.Cell(row + 2, col + 1).Value =
+                    dt.Rows[row][col] == DBNull.Value ? "" : dt.Rows[row][col]?.ToString();
+            }
+        }
+
+        // ✅ Auto fit columns
+        worksheet.Columns().AdjustToContents();
+
+        // ✅ Return as byte array
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+        return stream.ToArray();
+    }
+
 
 }
