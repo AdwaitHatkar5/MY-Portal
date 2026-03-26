@@ -292,15 +292,9 @@ public class MasterController(IServiceManager serviceManager,
     [HttpPost("HULSuccessPlan_Dump")]
     public async Task<object> HULSuccessPlan_Dump()
     {
-        try
-        {
-            var result = await _serviceManager.MasterService.HULSuccessPlan_Dump();
-            return result;
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
+        var result = await _serviceManager.MasterService.HULSuccessPlan_Dump();
+        return result;
+
     }
     //Task<DataTable> HULSuccessPlan_Dump()
 
