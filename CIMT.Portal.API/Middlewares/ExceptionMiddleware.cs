@@ -55,19 +55,22 @@ namespace CIMT.Portal.API.Middlewares
             try
             {
                 await _next(context);
-            }/*
-            catch (AppException ex)
-            {
-                await HandleExceptionAsync(context, ex, ex.StatusCode);
-            }*/
+            }
             catch (Exception ex)
             {
-                await HandleExceptionAsync(context, ex, (int)HttpStatusCode.InternalServerError);
+                // ✅ Check if response already started before writing
+                if (context.Response.HasStarted)
+                {
+                    _logger.Error(ex, "Response already started. Cannot modify headers.");
+                    throw; // Let it propagate, can't write to closed stream
+                }
+
+                await HandleExceptionAsync(context, ex);
             }
         }
 
 
-        private Task HandleExceptionAsync(HttpContext context, Exception exception, int data)
+        private async Task HandleExceptionAsync(HttpContext context, Exception exception)
         {
             var routeData = context.GetRouteData();
             var controllerName = routeData.Values["controller"] ?? "UnknownController";
@@ -77,7 +80,6 @@ namespace CIMT.Portal.API.Middlewares
                 "Unhandled exception in {ControllerName}:{ActionName}. Message: {Message}",
                 controllerName, actionName, exception.Message);
 
-            // ✅ No AppException, no new class — just build response directly
             var result = new
             {
                 success = false,
@@ -85,16 +87,21 @@ namespace CIMT.Portal.API.Middlewares
                 message = exception.Message
             };
 
-            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-            context.Response.ContentType = "application/json";
-
             var options = new JsonSerializerOptions
             {
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase
             };
 
-            return context.Response.WriteAsync(JsonSerializer.Serialize(result, options));
+            var json = JsonSerializer.Serialize(result, options);
+
+            // ✅ Clear any partial response before writing
+            context.Response.Clear();
+            context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            context.Response.ContentType = "application/json";
+
+            await context.Response.WriteAsync(json);
         }
+
     }
 
 }
