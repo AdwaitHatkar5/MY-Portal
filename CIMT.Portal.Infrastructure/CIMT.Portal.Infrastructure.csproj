@@ -13,9 +13,12 @@
 	<ItemGroup>
 	  <PackageReference Include="Dapper" Version="2.1.66" />
 	  <PackageReference Include="Microsoft.Data.SqlClient" Version="6.0.2" />
+	    <PackageReference Include="ClosedXML" Version="0.105.0" />
+		
 	</ItemGroup>
 
 	<ItemGroup>
 	  <ProjectReference Include="..\CIMT.Portal.Application\CIMT.Portal.Application.csproj" />
+	      <PackageReference Include="ClosedXML" Version="0.105.0" />
 	</ItemGroup>
 </Project>

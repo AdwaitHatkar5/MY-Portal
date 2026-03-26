@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using CIMT.Portal.Domain.Common;
-using Closed.Excel;
+using ClosedXML.Excel;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository

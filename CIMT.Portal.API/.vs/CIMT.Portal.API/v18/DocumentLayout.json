@@ -1,7 +1,12 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT.Portal\\CIMT.Portal.API\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}|CIMT.Portal.API.csproj|c:\\users\\adwait.hatkar\\source\\repos\\cimt-app-api\\cimt-app-api\\cimt.portal.api\\cimt.portal.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{D3A20FD3-5906-30F5-ADAC-053C3C74D35D}|CIMT.Portal.API.csproj|solutionrelative:cimt.portal.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +14,24 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CIMT.Portal.API",
+              "DocumentMoniker": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\CIMT.Portal.API.csproj",
+              "RelativeDocumentMoniker": "CIMT.Portal.API.csproj",
+              "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.API\\CIMT.Portal.API.csproj",
+              "RelativeToolTip": "CIMT.Portal.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-03-26T05:57:17.573Z",
+              "EditorCaption": ""
             }
           ]
         }
