@@ -66,9 +66,9 @@ public class HulDataController(IServiceManager serviceManager,
             var result = await _serviceManager.AllocationService.UploadHulRemarks(dt);
             return result;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            return StatusCode(500, ex.Message);
+            throw;
         }
 
     }
