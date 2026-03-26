@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Data;
 using CIMT.Portal.Domain.Common;
 using ClosedXML.Excel;
+using System.IO.Compression;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
@@ -271,7 +272,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump_HUL, parameters);
         DataTable dt = ConvertToDataTable(result);
-        return ConvertDataTableToExcel(dt);
+        return ConvertDataTableToZip(dt);
     }
     private DataTable ConvertToDataTable(IEnumerable<dynamic> data)
     {
@@ -295,6 +296,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return dt;
     }
+    /*
     private byte[] ConvertDataTableToExcel(DataTable dt)
     {
         using var workbook = new XLWorkbook();
@@ -328,6 +330,86 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         workbook.SaveAs(stream);
         return stream.ToArray();
     }
+    */
 
+    private byte[] ConvertDataTableToZip(DataTable dt)
+    {
+        const int rowsPerFile = 900;
+        int totalRows = dt.Rows.Count;
+        int totalFiles = (int)Math.Ceiling((double)totalRows / rowsPerFile);
+
+        using var zipStream = new MemoryStream();
+        using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create, true))
+        {
+            for (int fileIndex = 0; fileIndex < totalFiles; fileIndex++)
+            {
+                int startRow = fileIndex * rowsPerFile;
+                int endRow = Math.Min(startRow + rowsPerFile, totalRows);
+
+                // ✅ Get chunk of 900 rows
+                DataTable chunk = GetDataTableChunk(dt, startRow, endRow);
+
+                // ✅ Convert chunk to Excel bytes
+                byte[] excelBytes = ConvertChunkToExcel(chunk, fileIndex + 1, totalFiles);
+
+                // ✅ Add Excel file to ZIP
+                var fileName = $"HUL_SuccessPlan_Part_" +
+                               $"Rows{startRow + 1}to{endRow}_{DateTime.Now:ddMMMyyyy_HHmmss}_{fileIndex + 1}" + ".xlsx";
+
+                var zipEntry = archive.CreateEntry(fileName, CompressionLevel.Fastest);
+                using var entryStream = zipEntry.Open();
+                entryStream.Write(excelBytes, 0, excelBytes.Length);
+            }
+        }
+
+        return zipStream.ToArray();
+    }
+
+    private DataTable GetDataTableChunk(DataTable dt, int startRow, int endRow)
+    {
+        DataTable chunk = dt.Clone(); // ✅ Clone structure/columns
+
+        for (int i = startRow; i < endRow; i++)
+            chunk.ImportRow(dt.Rows[i]);
+
+        return chunk;
+    }
+
+    private byte[] ConvertChunkToExcel(DataTable dt, int partNumber, int totalParts)
+    {
+        using var workbook = new XLWorkbook();
+        var worksheet = workbook.Worksheets.Add($"Part {partNumber} of {totalParts}");
+
+        // ✅ Add Headers
+        for (int col = 0; col < dt.Columns.Count; col++)
+        {
+            var cell = worksheet.Cell(1, col + 1);
+            cell.Value = dt.Columns[col].ColumnName;
+            cell.Style.Font.Bold = true;
+            cell.Style.Fill.BackgroundColor = XLColor.LightBlue;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        }
+
+        // ✅ Add Rows
+        for (int row = 0; row < dt.Rows.Count; row++)
+        {
+            for (int col = 0; col < dt.Columns.Count; col++)
+            {
+                worksheet.Cell(row + 2, col + 1).Value =
+                    dt.Rows[row][col] == DBNull.Value ? "" : dt.Rows[row][col]?.ToString();
+            }
+        }
+
+        // ✅ Add summary row at bottom
+        int summaryRow = dt.Rows.Count + 2;
+        worksheet.Cell(summaryRow, 1).Value = $"Total Records: {dt.Rows.Count}";
+        worksheet.Cell(summaryRow, 1).Style.Font.Bold = true;
+
+        worksheet.Columns().AdjustToContents();
+
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+        return stream.ToArray();
+    }
 
 }

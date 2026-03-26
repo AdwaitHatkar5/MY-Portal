@@ -294,8 +294,9 @@ public class MasterController(IServiceManager serviceManager,
     {
         try
         {
-            var result = await _serviceManager.MasterService.HULSuccessPlan_Dump();
-            return result;
+            var fileBytes = await _serviceManager.MasterService.HULSuccessPlan_Dump();
+            var fileName = $"HUL_SuccessPlan_{DateTime.Now:ddMMMyyyy_HHmmss}.zip";
+            return File(fileBytes, "application/zip", fileName);
         }
         catch (Exception)
         {
