@@ -299,4 +299,35 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return data ?? null;
         }
     }
+    public async Task<object> GetHULDataPrints(GetHULPrints command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag);
+            parameters.Add("@ProjectCode", command.ProjectCode);
+            parameters.Add("@IMEI", command.IMEI);
+            parameters.Add("@Vendorcode", command.VendorCode);
+            parameters.Add("@LotNo", command.LotNo);
+            parameters.Add("@RecordID", command.RecordID);
+            parameters.Add("@SET", command.SET);
+            parameters.Add("@REMARK1", command.Remark1);
+            parameters.Add("@REMARK2", command.Remark2);
+            parameters.Add("@REMARK3", command.Remark3);
+            parameters.Add("@REMARK4", command.Remark4);
+            parameters.Add("@PENALTY", command.Penalty);
+            parameters.Add("@USERID", command.UserId);
+            parameters.Add("@Status", command.Status);
+            parameters.Add("@VillageCode", command.VillageCode);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_Approved_Page, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
 }

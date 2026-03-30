@@ -155,4 +155,17 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+    public async Task<object> GetHULDataPrints(GetHULPrints command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetHULDataPrints(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
 }

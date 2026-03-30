@@ -68,7 +68,24 @@ public record GetHulUserDataCommand
     public string? Userids { get; set; }
     public string? Recordids { get; set; }
 }
-
+public record GetHULPrints
+{
+    public string? Flag { get; set; }
+    public string? ProjectCode { get; set; }
+    public string? IMEI { get; set; }
+    public string? VendorCode { get; set; }
+    public string? LotNo { get; set; }
+    public string? RecordID { get; set; }
+    public string? SET { get; set; }
+    public string? Remark1 { get; set; }
+    public string? Remark2 { get; set; }
+    public string? Remark3 { get; set; }
+    public string? Remark4 { get; set; }
+    public string? Penalty { get; set; }
+    public string? UserId { get; set; }
+    public string? Status { get; set; }
+    public string? VillageCode { get; set; }
+}
 public record GetArtworkCommand
 {
     public string? ProjectCode { get; set; }

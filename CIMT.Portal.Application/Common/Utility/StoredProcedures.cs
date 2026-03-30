@@ -69,6 +69,7 @@ public static class StoredProcedures
         public const string stp_Artwork_Load = "stp_Artwork_Load";
         public const string Stp_UpdateArtwork = "Stp_UpdateArtwork";
         public const string stp_HULUserAllocation = "stp_HULUserAllocation";
+        public const string stp_HUL_Approved_Page = "stp_HUL_Approved_Page";
 
     }
     public static class HULDataRepo

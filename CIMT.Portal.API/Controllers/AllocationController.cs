@@ -64,7 +64,7 @@ public class AllocationController(IServiceManager serviceManager,
         }
     }
     [HttpPost("GetPrintsData")]
-    public async Task<object> GetPrintsData([FromBody] GetPrintsDataCommand command)
+    public async Task<object> GetPrintsData_CIMT([FromBody] GetPrintsDataCommand command)
     {
         try
         {

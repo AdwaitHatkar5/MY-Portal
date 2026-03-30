@@ -22,5 +22,6 @@ public interface IAllocationRepository
     Task<object> ManageHulRemarks(GetRemarksCommand command);
     Task<object> HULPlanAllocation(List<GetHulDataCommand> command);
     Task<object> GetHULUserAllocation(GetHulUserDataCommand command);
+    Task<object> GetHULDataPrints(GetHULPrints command);
 
 }
