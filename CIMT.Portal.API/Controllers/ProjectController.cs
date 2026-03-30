@@ -49,8 +49,8 @@ namespace CIMT.Portal.API.Controllers
                 }
 
                 var result = await _serviceManager
-    .ProjectService
-    .updateProject(command);
+                    .ProjectService
+                    .updateProject(command);
 
                 return Ok(result);
             }
@@ -68,12 +68,12 @@ namespace CIMT.Portal.API.Controllers
             {
                 if (request == null || request.roleId == null || request.loginId == null)
                 {
-                    return BadRequest("Role ID aand login Id is required");
+                    return BadRequest("Role ID and login Id is required");
                 }
 
                 var result = await _serviceManager
-    .ProjectService
-    .GetAllProjectData(request.roleId, request.loginId);
+                .ProjectService
+                .GetAllProjectData(request.roleId, request.loginId);
                 return Ok(result);
             }
             catch (Exception ex)
