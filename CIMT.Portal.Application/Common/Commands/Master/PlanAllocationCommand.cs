@@ -103,4 +103,5 @@ public record GetRemarksCommand
     public string? Type { get; set; }
     public string? RemarkID { get; set; }
     public string? loginID { get; set; }
+    public string? MSG { get; set; }
 }
