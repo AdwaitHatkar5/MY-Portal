@@ -30,11 +30,14 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@BM_ID", command.BM_ID);
         parameters.Add("@DO_Number", command.DO_Number);
         parameters.Add("@ProjectType", command.ProjectType);
-        parameters.Add("@EndDate", command.EndDate);
+        //parameters.Add("@EndDate", command.EndDate);
         parameters.Add("@EntryType", "ADD");
         parameters.Add("@isactive", command.IsActive);
         parameters.Add("@isdisable", command.IsDisabled);
         parameters.Add("@ActiveStatus", command.ActiveStatus);
+        parameters.Add("@Creativedate", command.creativedate);
+        parameters.Add("@Receivedate", command.DO_Receivedate);
+        parameters.Add("@Days", command.Days);
 
         parameters.Add("@user", UserContextAccessor.UserId);
 
@@ -58,13 +61,16 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@BM_ID", command.BM_ID);
         parameters.Add("@DO_Number", command.DO_Number);
         parameters.Add("@ProjectType", command.ProjectType);
-        parameters.Add("@EndDate", command.EndDate);
+
         parameters.Add("@EntryType", "Update");
         parameters.Add("@isactive", command.IsActive);
         parameters.Add("@isdisable", command.IsDisabled);
         parameters.Add("@ActiveStatus", command.ActiveStatus);
         parameters.Add("@ID", command.ID);
         parameters.Add("@user", UserContextAccessor.UserId);
+        parameters.Add("@Creativedate", command.creativedate);
+        parameters.Add("@Receivedate", command.DO_Receivedate);
+        parameters.Add("@Days", command.Days);
 
         var result = await _db.QueryAsync<string>(
             "stp_Add_newProject",
@@ -73,7 +79,6 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
 
         return result.FirstOrDefault();
     }
-
 
     public async Task<object> GetAllProjectData(int roleId, int loginId)
     {

@@ -9,7 +9,7 @@ public class ProjectCommand
     public int? BM_ID { get; set; }
     public string? DO_Number { get; set; }
     public string? ProjectType { get; set; }
-    public DateTime? EndDate { get; set; }
+    //public DateTime? EndDate { get; set; }
 
     public bool? IsActive { get; set; }
     public bool? IsDisabled { get; set; }
@@ -20,4 +20,7 @@ public class ProjectCommand
     public int roleId { get; set; }
 
     public int loginId { get; set; }
+    public DateTime? creativedate { get; set; }
+    public DateTime? DO_Receivedate { get; set; }
+    public int? Days { get; set; }
 }

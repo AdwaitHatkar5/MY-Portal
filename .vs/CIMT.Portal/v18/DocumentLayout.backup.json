@@ -70,8 +70,7 @@
               "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\ExecutionRepository.cs",
               "ViewState": "AgIAAD4AAAAAAAAAAAAgwE4AAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-21T05:54:29.695Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-21T05:54:29.695Z"
             },
             {
               "$type": "Document",
@@ -83,8 +82,7 @@
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\ExecutionService.cs",
               "ViewState": "AgIAAC8AAAAAAAAAAAASwD4AAABoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-21T05:54:19.571Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-21T05:54:19.571Z"
             },
             {
               "$type": "Document",
@@ -96,8 +94,7 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\ExecutionController.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAAwCYAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-21T05:54:00.091Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-21T05:54:00.091Z"
             },
             {
               "$type": "Document",
@@ -107,7 +104,7 @@
               "RelativeDocumentMoniker": "CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
               "ToolTip": "C:\\Users\\adwait.hatkar\\source\\repos\\CIMT-APP-API\\CIMT-APP-API\\CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
               "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\MasterRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-20T05:10:58.873Z",
               "EditorCaption": ""
@@ -122,8 +119,7 @@
               "RelativeToolTip": "CIMT.Portal.Application\\Common\\Interfaces\\IAllocationRepository.cs",
               "ViewState": "AgIAAAQAAAAAAAAAAAAhwBQAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-20T04:23:09.854Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-20T04:23:09.854Z"
             },
             {
               "$type": "Document",
@@ -135,8 +131,7 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\HULDataController.cs",
               "ViewState": "AgIAAEQAAAAAAAAAAAAcwFAAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-20T04:22:13.129Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-20T04:22:13.129Z"
             },
             {
               "$type": "Document",
@@ -148,8 +143,7 @@
               "RelativeToolTip": "CIMT.Portal.Infrastructure\\Repositories\\AllocationRepository.cs",
               "ViewState": "AgIAAMgAAAAAAAAAAAAuwOEAAAALAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-12T12:00:31.688Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-12T12:00:31.688Z"
             },
             {
               "$type": "Document",
@@ -161,8 +155,7 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\AllocationController.cs",
               "ViewState": "AgIAADAAAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-12T12:00:06.197Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-12T12:00:06.197Z"
             },
             {
               "$type": "Document",
@@ -174,8 +167,7 @@
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Implementation\\MasterService.cs",
               "ViewState": "AgIAADUAAAAAAAAAAAAgwBYAAABAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:16:42.909Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-05T06:16:42.909Z"
             },
             {
               "$type": "Document",
@@ -187,8 +179,7 @@
               "RelativeToolTip": "CIMT.Portal.Application\\Services\\Interface\\IMasterService.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:14:43.391Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-05T06:14:43.391Z"
             },
             {
               "$type": "Document",
@@ -200,8 +191,7 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\MasterController.cs",
               "ViewState": "AgIAAB0AAAAAAAAAAAAgwCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:13:27.086Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-05T06:13:27.086Z"
             }
           ]
         }
