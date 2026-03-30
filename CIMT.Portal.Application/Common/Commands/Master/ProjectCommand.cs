@@ -20,7 +20,7 @@ public class ProjectCommand
     public int roleId { get; set; }
 
     public int loginId { get; set; }
-    public DateTime? creativedate { get; set; }
-    public DateTime? DO_Receivedate { get; set; }
+    public string? creativedate { get; set; }
+    public string? DO_Receivedate { get; set; }
     public int? Days { get; set; }
 }
