@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace CIMT.Portal.Application.Common.Utility;
+
 public static class StoredProcedures
 {
     public static class AuthRepo
@@ -32,6 +33,8 @@ public static class StoredProcedures
         public const string Insert_HUL_Prints = "Insert_HUL_Prints";
         public const string stp_Summary_Details = "stp_Summary_Details";
         public const string stp_AuditDump_HUL = "stp_AuditDump_HUL";
+
+        public const string stp_GetDropdownData = "stp_GetDropdownData";
 
     }
 

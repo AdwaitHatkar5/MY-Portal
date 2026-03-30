@@ -16,6 +16,7 @@ public class MasterController(IServiceManager serviceManager,
 {
     private readonly IServiceManager _serviceManager = serviceManager;
 
+
     [HttpGet("artworks")]
     public Task<IActionResult> GetArtworkDetails([FromQuery] ArtworkCommand command)
         => ValidateAndExecuteAsync(command, _serviceManager.MasterService.GetArtworkDetailsAsync);
@@ -429,4 +430,28 @@ public class MasterController(IServiceManager serviceManager,
             Files = uploadedFiles
         });
     }
+
+
+    [HttpPost("GetDropdown")]
+    public async Task<IActionResult> GetDropdown([FromBody] DropdownRequest request)
+    {
+        try
+        {
+            if (request == null || string.IsNullOrEmpty(request.Type))
+            {
+                return BadRequest("Type is required");
+            }
+
+            var result = await _serviceManager.MasterService.GetDropdownData(request.Type);
+
+            return Ok(result);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+
+
+
 }

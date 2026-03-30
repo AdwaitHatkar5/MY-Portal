@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Data;
 
 namespace CIMT.Portal.Application.Services.Implementation;
+
 public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
@@ -95,6 +96,13 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
     public async Task<byte[]> HULSuccessPlan_Dump()
     {
         var result = await _unitOfWork.MasterRepository.HULSuccessPlan_Dump();
+
+        return result;
+    }
+
+    public async Task<object> GetDropdownData(string type)
+    {
+        var result = await _unitOfWork.MasterRepository.GetDropdownData(type);
 
         return result;
     }
