@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace CIMT.Portal.Application.Services.Interface;
+
 public interface IServiceManager
 {
     IAuthService AuthService { get; }
@@ -14,5 +15,7 @@ public interface IServiceManager
     IMasterService MasterService { get; }
     IDashboardService DashboardService { get; }
     IAllocationService AllocationService { get; }
+
+    IProjectService ProjectService { get; }
 
 }

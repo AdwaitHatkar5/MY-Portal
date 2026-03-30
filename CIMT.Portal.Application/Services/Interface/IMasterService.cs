@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace CIMT.Portal.Application.Services.Interface;
+
 public interface IMasterService
 {
     Task<Result<IEnumerable<ArtworkDTO>>> GetArtworkDetailsAsync(ArtworkCommand command);
@@ -22,4 +23,7 @@ public interface IMasterService
     Task<object> UploadHulPlan(DataTable dt);
     Task<object> UploadArtwork(DataTable dt);
     Task<DataTable> HULSuccessPlan_Dump();
+    Task<object> GetDropdownData(string type);
+
+
 }

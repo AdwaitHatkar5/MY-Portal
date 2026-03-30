@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using System.Data;
 
 namespace CIMT.Portal.Application.Common.Interfaces;
+
 public interface IMasterRepository
 {
     Task<IEnumerable<ArtworkDTO>> GetArtworkDetailsAsync(ArtworkCommand command);
@@ -21,4 +22,5 @@ public interface IMasterRepository
     Task<object> UploadHulPlan(DataTable dt);
     Task<object> UploadArtwork(DataTable dt);
     Task<DataTable> HULSuccessPlan_Dump();
+    Task<IEnumerable<object>> GetDropdownData(string type);
 }

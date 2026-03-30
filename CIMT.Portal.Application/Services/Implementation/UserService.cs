@@ -13,6 +13,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace CIMT.Portal.Application.Services.Implementation;
+
 public class UserService(IUnitOfWork unitOfWork, IConfiguration configuration) : IUserService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
@@ -32,15 +33,15 @@ public class UserService(IUnitOfWork unitOfWork, IConfiguration configuration) :
             //  Save image if provided
             if (command.UserImage != null)
             {
-                string savedImagePath = await SaveImageAsync(command.UserImage,command.FirstName,command.LastName,result.UserId);
-                   // You add this property to command
+                string savedImagePath = await SaveImageAsync(command.UserImage, command.FirstName, command.LastName, result.UserId);
+                // You add this property to command
                 await _unitOfWork.UserRepository.ImagePathUpdate(savedImagePath, result.UserId);
             }
         }
         return Result<UserResponse>.Success(result, result.Message);
     }
 
-    private async Task<string> SaveImageAsync(IFormFile file,string? fname,string? lname,int? userid)
+    private async Task<string> SaveImageAsync(IFormFile file, string? fname, string? lname, int? userid)
     {
         if (file == null || file.Length == 0)
             return null;
@@ -49,7 +50,7 @@ public class UserService(IUnitOfWork unitOfWork, IConfiguration configuration) :
         var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
         var fullPath = Path.Combine(_imageStoragePath, fileName);
         */
-        var fileName = fname+"_"+lname+"_"+userid+Path.GetExtension(file.FileName);
+        var fileName = fname + "_" + lname + "_" + userid + Path.GetExtension(file.FileName);
 
         var fullPath = Path.Combine(_imageStoragePath, fileName);
 

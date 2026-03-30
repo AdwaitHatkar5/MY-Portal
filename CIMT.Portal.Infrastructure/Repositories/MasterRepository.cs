@@ -13,6 +13,7 @@ using System.Data;
 using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
+
 public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 {
     public async Task<IEnumerable<ArtworkDTO>> GetArtworkDetailsAsync(ArtworkCommand command)
@@ -295,4 +296,13 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         return dt;
     }
 
+    public async Task<IEnumerable<object>> GetDropdownData(string type)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("@Type", type);
+
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_GetDropdownData, parameters);
+
+        return result;
+    }
 }

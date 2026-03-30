@@ -205,7 +205,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@Remarks", command.Remarks ?? (object)DBNull.Value);
             parameters.Add("@Type", command.Type ?? (object)DBNull.Value);
             parameters.Add("@ID", command.RemarkID ?? (object)DBNull.Value);
-            parameters.Add("@MSG", command.MSG ?? (object)DBNull.Value);
+            //  parameters.Add("@MSG", (object?)command.MSG ?? DBNull.Value);
             parameters.Add("@Flag", command.Flag);//Update the Remarks
             var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
             return result;

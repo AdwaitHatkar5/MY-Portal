@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace CIMT.Portal.Application.Services.Implementation;
+
 public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : IServiceManager
 {
     private readonly Lazy<IAuthService> _lazyAuthService = new Lazy<IAuthService>(() => new AuthService(unitOfWork, config));
@@ -18,6 +19,8 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     private readonly Lazy<IMasterService> _lazyMasterService = new Lazy<IMasterService>(() => new MasterService(unitOfWork));
     private readonly Lazy<IDashboardService> _lazyDashboardService = new Lazy<IDashboardService>(() => new DashboardService(unitOfWork));
     private readonly Lazy<IAllocationService> _lazyAllocationService = new Lazy<IAllocationService>(() => new AllocationService(unitOfWork));
+    private readonly Lazy<IProjectService> _lazyProjectService =
+    new Lazy<IProjectService>(() => new ProjectService(unitOfWork));
 
     public IAuthService AuthService => _lazyAuthService.Value;
     public IUserService UserService => _lazyUserService.Value;
@@ -26,4 +29,5 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     public IMasterService MasterService => _lazyMasterService.Value;
     public IDashboardService DashboardService => _lazyDashboardService.Value;
     public IAllocationService AllocationService => _lazyAllocationService.Value;
+    public IProjectService ProjectService => _lazyProjectService.Value;
 }

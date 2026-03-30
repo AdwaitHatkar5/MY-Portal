@@ -1,0 +1,92 @@
+using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.DTO.Master;
+using CIMT.Portal.Application.Common.Interfaces;
+using CIMT.Portal.Application.Common.Utility;
+using CIMT.Portal.Infrastructure.DataAccess;
+using Dapper;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using CIMT.Portal.Domain.Common;
+
+namespace CIMT.Portal.Infrastructure.Repositories;
+
+
+public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
+{
+    public async Task<string> CreateProject(ProjectCommand command)
+    {
+        var parameters = new DynamicParameters();
+
+        parameters.Add("@Pname", command.Pname);
+        parameters.Add("@clientName", command.ClientName);
+        parameters.Add("@planType", command.PlanType);
+        parameters.Add("@planTypeValue", command.PlanTypeValue);
+        parameters.Add("@GoDiff", command.GoDiff);
+        parameters.Add("@Range", command.Range);
+        parameters.Add("@BM_ID", command.BM_ID);
+        parameters.Add("@DO_Number", command.DO_Number);
+        parameters.Add("@ProjectType", command.ProjectType);
+        parameters.Add("@EndDate", command.EndDate);
+        parameters.Add("@EntryType", "ADD");
+        parameters.Add("@isactive", command.IsActive);
+        parameters.Add("@isdisable", command.IsDisabled);
+        parameters.Add("@ActiveStatus", command.ActiveStatus);
+
+        parameters.Add("@user", UserContextAccessor.UserId);
+
+        var result = await _db.QueryAsync<string>(
+            "stp_Add_newProject",
+            parameters
+        );
+
+        return result.FirstOrDefault();
+    }
+    public async Task<string> updateProject(ProjectCommand command)
+    {
+        var parameters = new DynamicParameters();
+
+        parameters.Add("@Pname", command.Pname);
+        parameters.Add("@clientName", command.ClientName);
+        parameters.Add("@planType", command.PlanType);
+        parameters.Add("@planTypeValue", command.PlanTypeValue);
+        parameters.Add("@GoDiff", command.GoDiff);
+        parameters.Add("@Range", command.Range);
+        parameters.Add("@BM_ID", command.BM_ID);
+        parameters.Add("@DO_Number", command.DO_Number);
+        parameters.Add("@ProjectType", command.ProjectType);
+        parameters.Add("@EndDate", command.EndDate);
+        parameters.Add("@EntryType", "Update");
+        parameters.Add("@isactive", command.IsActive);
+        parameters.Add("@isdisable", command.IsDisabled);
+        parameters.Add("@ActiveStatus", command.ActiveStatus);
+        parameters.Add("@ID", command.ID);
+        parameters.Add("@user", UserContextAccessor.UserId);
+
+        var result = await _db.QueryAsync<string>(
+            "stp_Add_newProject",
+            parameters
+        );
+
+        return result.FirstOrDefault();
+    }
+
+
+    public async Task<object> GetAllProjectData(int roleId, int loginId)
+    {
+        var parameters = new DynamicParameters();
+
+        parameters.Add("@RoleId", roleId);
+        parameters.Add("@loginId", loginId);
+
+        var result = await _db.QueryAsync<object>(
+            "stp_getProjectdetails",
+            parameters
+        );
+
+        return result;
+    }
+}
