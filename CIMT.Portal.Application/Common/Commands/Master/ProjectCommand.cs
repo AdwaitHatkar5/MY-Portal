@@ -24,3 +24,10 @@ public class ProjectCommand
     public string? DO_Receivedate { get; set; }
     public double? Days { get; set; }
 }
+public class ProjectGetCommand
+{
+    public int roleId { get; set; }
+
+    public int loginId { get; set; }
+
+}

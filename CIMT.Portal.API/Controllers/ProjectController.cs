@@ -64,7 +64,7 @@ namespace CIMT.Portal.API.Controllers
 
 
         [HttpPost("GetAllProject")]
-        public async Task<IActionResult> GetAllProject([FromBody] ProjectCommand request)
+        public async Task<IActionResult> GetAllProject([FromBody] ProjectGetCommand request)
         {
             try
             {
