@@ -15,7 +15,6 @@ using DocumentFormat.OpenXml.Office2010.CustomUI;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 
-
 public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
 {
     public async Task<string> CreateProject(ProjectCommand command)
@@ -36,8 +35,6 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@isactive", command.IsActive);
         parameters.Add("@isdisable", command.IsDisabled);
         parameters.Add("@ActiveStatus", command.ActiveStatus);
-        parameters.Add("@Creativedate", command.creativedate);
-        parameters.Add("@Receivedate", command.DO_Receivedate);
         parameters.Add("@Days", command.Days);
 
         string currentDate = command.creativedate;
@@ -45,13 +42,15 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         DateTime Date1 = DateTime.Parse(currentDate);
         DateTime Date2 = DateTime.Parse(receivedDate);
 
+        parameters.Add("@Creativedate", Date1);
+        parameters.Add("@Receivedate", Date2);
         if (Date1 > Date2)
         {
-            parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0).ToString());
+            parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0));
         }
         else
         {
-            parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0).ToString());
+            parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0));
         }
         parameters.Add("@user", UserContextAccessor.UserId);
 
@@ -75,7 +74,6 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@BM_ID", command.BM_ID);
         parameters.Add("@DO_Number", command.DO_Number);
         parameters.Add("@ProjectType", command.ProjectType);
-
         parameters.Add("@EntryType", "Update");
         parameters.Add("@isactive", command.IsActive);
         parameters.Add("@isdisable", command.IsDisabled);
