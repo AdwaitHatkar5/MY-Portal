@@ -285,6 +285,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
 
     }
+    //Get the data for user allocation for DAT and Audit Users and allocation in tables
     public async Task<object> GetHULUserAllocation(GetHulUserDataCommand command)
     {
         try
@@ -307,13 +308,14 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return data ?? null;
         }
     }
+    // Get the data of prints for Approved Prints page in HUL.
     public async Task<object> GetHULDataPrints(GetHULPrints command)
     {
         try
         {
             var parameters = new DynamicParameters();
             parameters.Add("@Flag", command.Flag);
-            parameters.Add("@ProjectCode", command.ProjectCode);
+            parameters.Add("@ProjectCode", command.DONumber);
             parameters.Add("@IMEI", command.IMEI);
             parameters.Add("@Vendorcode", command.VendorCode);
             parameters.Add("@LotNo", command.LotNo);
@@ -324,7 +326,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@REMARK3", command.Remark3);
             parameters.Add("@REMARK4", command.Remark4);
             parameters.Add("@PENALTY", command.Penalty);
-            parameters.Add("@USERID", command.UserId);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
             parameters.Add("@Status", command.Status);
             parameters.Add("@VillageCode", command.VillageCode);
 

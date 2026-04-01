@@ -71,7 +71,7 @@ public record GetHulUserDataCommand
 public record GetHULPrints
 {
     public string? Flag { get; set; }
-    public string? ProjectCode { get; set; }
+    public string? DONumber { get; set; }
     public string? IMEI { get; set; }
     public string? VendorCode { get; set; }
     public string? LotNo { get; set; }
@@ -82,7 +82,6 @@ public record GetHULPrints
     public string? Remark3 { get; set; }
     public string? Remark4 { get; set; }
     public string? Penalty { get; set; }
-    public string? UserId { get; set; }
     public string? Status { get; set; }
     public string? VillageCode { get; set; }
 }
