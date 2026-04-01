@@ -36,22 +36,29 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@isdisable", command.IsDisabled);
         parameters.Add("@ActiveStatus", command.ActiveStatus);
         parameters.Add("@Days", command.Days);
-
+        // This will be used for creative and end date based on the project type    
         string currentDate = command.creativedate;
-        string receivedDate = command.DO_Receivedate;
         DateTime Date1 = DateTime.Parse(currentDate);
-        DateTime Date2 = DateTime.Parse(receivedDate);
+        if (command.ProjectType == "CIMT")
+        {
+            parameters.Add("@EndDate", Date1);
+        }
+        else if (command.ProjectType == "HUL")
+        {
+            string receivedDate = command.DO_Receivedate;
+            DateTime Date2 = DateTime.Parse(receivedDate);
+            parameters.Add("@Creativedate", Date1);
+            parameters.Add("@Receivedate", Date2);
+            if (Date1 > Date2)
+            {
+                parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0));
+            }
+            else
+            {
+                parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0));
+            }
+        }
 
-        parameters.Add("@Creativedate", Date1);
-        parameters.Add("@Receivedate", Date2);
-        if (Date1 > Date2)
-        {
-            parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0));
-        }
-        else
-        {
-            parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0));
-        }
         parameters.Add("@user", UserContextAccessor.UserId);
 
         var result = await _db.QueryAsync<string>(
@@ -81,20 +88,26 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@ID", command.ID);
         parameters.Add("@user", UserContextAccessor.UserId);
         string currentDate = command.creativedate;
-        string receivedDate = command.DO_Receivedate;
         DateTime Date1 = DateTime.Parse(currentDate);
-        DateTime Date2 = DateTime.Parse(receivedDate);
-
-        if (Date1 > Date2)
+        if (command.ProjectType == "CIMT")
         {
-            parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0).ToString());
+            parameters.Add("@EndDate", Date1);
         }
-        else
+        else if (command.ProjectType == "HUL")
         {
-            parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0).ToString());
+            string receivedDate = command.DO_Receivedate;
+            DateTime Date2 = DateTime.Parse(receivedDate);
+            parameters.Add("@Creativedate", Date1);
+            parameters.Add("@Receivedate", Date2);
+            if (Date1 > Date2)
+            {
+                parameters.Add("@EndDate", Date1.AddDays(command.Days ?? 0));
+            }
+            else
+            {
+                parameters.Add("@EndDate", Date2.AddDays(command.Days ?? 0));
+            }
         }
-        parameters.Add("@Creativedate", command.creativedate);
-        parameters.Add("@Receivedate", command.DO_Receivedate);
         parameters.Add("@Days", command.Days);
 
         var result = await _db.QueryAsync<string>(

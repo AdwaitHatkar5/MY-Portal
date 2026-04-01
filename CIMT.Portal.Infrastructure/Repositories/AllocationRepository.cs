@@ -43,7 +43,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return null;
         }
     }
-
+    // This function gets the data based on inputs of flags.
     public async Task<object> GetDataAllocation(GetDataAllocationCommand command)
     {
         try
@@ -61,6 +61,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    // This is Prints data for CIMT.
     public async Task<object> GetPrintsData(GetPrintsDataCommand command)
     {
         try
@@ -79,6 +80,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    // This function is used to post the prints data for CIMT.
     public async Task<object> PostPrintsData(List<PostPrintsDataCommand> command)
     {
         try
@@ -103,6 +105,11 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    /// <summary>
+    /// This function gets the data based on inputs of flags for prints list data which is used for artwork, remarks and imei details.
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
     public async Task<object> GetPrintsListData(GetPrintsDataCommand command)
     {
         try
@@ -142,6 +149,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    // This function is used to update the artwork name in prints list data.
     public async Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command)
     {
         try
