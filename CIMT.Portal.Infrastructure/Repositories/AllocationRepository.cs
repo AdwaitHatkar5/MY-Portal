@@ -182,6 +182,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     {
         try
         {
+            var result = new object();
             foreach (DataRow row in dt.Rows)
             {
                 var parameters = new DynamicParameters();
@@ -190,12 +191,9 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@ProjectCode", row["PageCode"]?.ToString());
                 parameters.Add("@loginID", UserContextAccessor.UserId);
                 parameters.Add("@Flag", "11");//Create new Remarks
-
-                var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
-                return result;
+                result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
             }
-            var obj = "Data is not inserted properly";
-            return obj;
+            return result;
         }
         catch (Exception ex)
         {
