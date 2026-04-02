@@ -187,7 +187,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 var parameters = new DynamicParameters();
                 parameters.Add("@Remarks", row["Remarks_Name"]?.ToString());
                 parameters.Add("@Type", row["RemarkType"]?.ToString());
-                parameters.Add("@ProjectCode", row["ProjectCode"]?.ToString());
+                parameters.Add("@ProjectCode", row["PageCode"]?.ToString());
                 parameters.Add("@loginID", UserContextAccessor.UserId);
                 parameters.Add("@Flag", "11");//Create new Remarks
 
