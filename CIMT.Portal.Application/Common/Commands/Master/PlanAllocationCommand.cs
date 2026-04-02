@@ -64,7 +64,7 @@ public record GetHulUserDataCommand
 {
     public string? Flag { get; set; }
     public string? ShowUserId { get; set; }
-    public string? VillageCode { get; set; }
+    public string? VillageCode { get; set; }    
     public string? Userids { get; set; }
     public string? Recordids { get; set; }
 }
