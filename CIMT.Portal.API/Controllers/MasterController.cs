@@ -309,7 +309,7 @@ public class MasterController(IServiceManager serviceManager,
 
     //This is dynamic export based on the filters applied by user in frontend. The Excel file is generated on the fly and contains the data in tabular format.
     [HttpPost("HULSuccessPlan_Export")]
-    public async Task<object> HULSuccessPlan_Export(GetHulDataCommand command)
+    public async Task<object> HULSuccessPlan_Export(GetHulExportDataCommand command)
     {
         try
         {

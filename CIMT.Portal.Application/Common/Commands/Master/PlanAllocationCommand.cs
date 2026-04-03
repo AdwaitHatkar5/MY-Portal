@@ -60,6 +60,16 @@ public record GetHulDataCommand
     public string? DONumber { get; set; }
     public string? IMEINumber { get; set; }
 }
+
+public record GetHulExportDataCommand
+{
+    public string? VendorCode { get; set; }
+    public string? DistrictCode { get; set; }
+    public string? TehsilCode { get; set; }
+    public string? StateCode { get; set; }
+    public string? DONumber { get; set; }
+    public string? IMEINumber { get; set; }
+}
 public record GetHulUserDataCommand
 {
     public string? Flag { get; set; }

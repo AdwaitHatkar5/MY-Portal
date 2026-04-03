@@ -99,7 +99,7 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 
         return result;
     }
-    public async Task<byte[]> HULSuccessPlan_Export(GetHulDataCommand command)
+    public async Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command)
     {
         var result = await _unitOfWork.MasterRepository.HULSuccessPlan_Export(command);
 

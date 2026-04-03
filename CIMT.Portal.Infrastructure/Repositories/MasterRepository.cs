@@ -275,7 +275,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         DataTable dt = ConvertToDataTable(result);
         return ConvertDataTableToZip(dt);
     }
-    public async Task<byte[]> HULSuccessPlan_Export(GetHulDataCommand command)
+    public async Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command)
     {
         var parameters = new DynamicParameters();
         parameters.Add("@VendorCode", command.VendorCode);
@@ -283,7 +283,6 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         parameters.Add("@TehsilCode", command.TehsilCode);
         parameters.Add("@StateCode", command.StateCode);
         parameters.Add("@DONumber", command.DONumber);
-        parameters.Add("@IMEINumber", command.IMEINumber);
         parameters.Add("@Flag", "HULPLANDUMP");
 
         var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump_HUL, parameters);
