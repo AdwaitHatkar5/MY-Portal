@@ -290,6 +290,7 @@ public class MasterController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    // This is used to dump all the success plan data in a zip file containing Excel files for each state. The Excel files are generated on the fly and contain the data in tabular format.
     [HttpPost("HULSuccessPlan_Dump")]
     public async Task<object> HULSuccessPlan_Dump()
     {
@@ -305,7 +306,23 @@ public class MasterController(IServiceManager serviceManager,
         }
 
     }
-    //Task<DataTable> HULSuccessPlan_Dump()
+
+    //This is dynamic export based on the filters applied by user in frontend. The Excel file is generated on the fly and contains the data in tabular format.
+    [HttpPost("HULSuccessPlan_Export")]
+    public async Task<object> HULSuccessPlan_Export(GetHulDataCommand command)
+    {
+        try
+        {
+            var fileBytes = await _serviceManager.MasterService.HULSuccessPlan_Export(command);
+            var fileName = $"HUL_SuccessPlan_{DateTime.Now:ddMMMyyyy_HHmmss}.zip";
+            return File(fileBytes, "application/zip", fileName);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+
+    }
 
     [HttpPost("UploadArtwork")]
     public async Task<IActionResult> UploadArtwork(IFormFile file)

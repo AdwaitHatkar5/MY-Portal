@@ -24,4 +24,5 @@ public interface IMasterService
     Task<object> UploadArtwork(DataTable dt);
     Task<byte[]> HULSuccessPlan_Dump();
     Task<object> GetDropdownData(string type);
- }
+    Task<byte[]> HULSuccessPlan_Export(GetHulDataCommand command);
+}
