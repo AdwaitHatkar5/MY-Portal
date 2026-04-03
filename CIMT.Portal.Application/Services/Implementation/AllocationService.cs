@@ -168,4 +168,17 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+    public async Task<object> UpdateHULPrintsData(List<GetHULPrints> command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.UpdateHULPrintsData(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
 }

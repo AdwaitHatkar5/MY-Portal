@@ -25,4 +25,5 @@ public interface IAllocationService
     Task<object> HULPlanAllocation(List<GetHulDataCommand> command);
     Task<object> GetHULUserAllocation(GetHulUserDataCommand command);
     Task<object> GetHULDataPrints(GetHULPrints command);
+    Task<object> UpdateHULPrintsData(List<GetHULPrints> command);
 }
