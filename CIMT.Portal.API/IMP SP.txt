@@ -1,0 +1,428 @@
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ALTER PROCEDURE [dbo].[stp_HUL_Approved_Page] -- stp_HUL_Approved_Page @Flag='VENDOR',@ProjectCode='DO17301448',@Vendorcode='VENDOR',@IMEI='IMEI'
+@Flag varchar(50) = NUll,
+@ProjectCode varchar(250) = NULL,   
+@IMEI varchar(MAX) = NULL,
+@Vendorcode varchar(MAX) = NULL,
+@LotNo varchar(50) = NULL,
+@RecordID varchar(MAX) = NULL,
+@SET VARCHAR(250) = NULL,
+@REMARK1 AS VARCHAR(MAX) = NULL,
+@REMARK2 AS VARCHAR(MAX) = NULL,
+@REMARK3 AS VARCHAR(MAX) = NULL,
+@REMARK4 AS VARCHAR(MAX) = NULL,
+@PENALTY AS VARCHAR(MAX) = NULL,
+@USERID AS VARCHAR(50) = NULL,
+@Status AS VARCHAR(50) = NULL,
+@VillageCode AS VARCHAR(50) = NULL
+AS 
+BEGIN
+	IF @Flag = 'PROJECT' -- Get Projects for HUL Approved Screen
+	BEGIN
+        select pname as ProjectCode, DO_NUMBER as ROUTEPLANID from tbl_project
+        where ProjectType = 'HUL' and IsActive = 1
+        order by id asc;
+	END
+	IF @Flag = 'VENDOR' -- Get Vendors for HUL Approved Screen
+	BEGIN
+	   select distinct Vendor from tbl_HUL_Prints
+	   where (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode)
+       and AuditStatus IN ('Raw','Approved','Pending for Clarification')
+	   order by Vendor asc;
+	END
+	IF @Flag = 'IMEI' -- Get IMEI for HUL Approved Screen
+	BEGIN
+		select distinct IMEI from tbl_HUL_Prints
+		where (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode)
+        and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,','))
+        and AuditStatus IN ('Raw','Approved','Pending for Clarification')
+		order by IMEI asc;
+	END
+	IF @Flag = 'DATPRINTS' -- Only for table Viewing
+	BEGIN
+       	select ('LOT-'+LotNo) AS LotNo,REPLACE(CONVERT(VARCHAR(10),Date, 103),'/','-') AS Date,
+            VillageCode,Village As VillageName,NearByDistance_mts,
+            hp.AuditStatus,Remarks,AdditionalRemarks,
+            ReasonForRejection,ProjectCode,
+            Vendor,IMEI,State,SCR,District,
+            Tehsil,Dimension,IsRework,
+            ReworkID,(Latitude+','+Longitude) AS LatLong,
+            Timestamp_Image,Timestamp_Submission,
+            hp.RecordID,
+            ---ad.RecordID as AllocatedId,
+            NearByLocationRecordID,
+            RoutePlanID,OnlineValidationChecked
+            ,PlanType, RemarksHistory,StatusHistory
+            from tbl_HUL_Prints hp
+            inner join tbl_HUL_AllocationDetails ad on ad.RecordID = hp.RecordID
+            where hp.AuditStatus IN ('Raw','Approved','Pending for Clarification')
+            and hp.RoutePlanID = 'DO17402776'-- @ProjectCode 
+            and ad.UserID = '8' -- @UserID 
+            and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,',')) --('V-080','V-046')
+            and IMEI IN (Select value from STRING_SPLIT(@IMEI,',')) --('866751070560199','864690064113056')
+            order by CASE WHEN EXISTS 
+            (SELECT 1 FROM tbl_HULDetails ad WHERE ad.RecordID = hp.RecordID) 
+            THEN 1 ELSE 0 END,
+            Date asc;
+	END 
+    
+    
+	IF @Flag = 'AUDITPRINTS' -- Only for table Viewing
+	BEGIN
+	   select ('LOT-'+LotNo) AS LotNo,REPLACE(CONVERT(VARCHAR(10),Date, 103),'/','-') AS Date,
+	   VillageCode,Village As VillageName,
+       NearByDistance_mts,
+       AuditStatus,Remarks,AdditionalRemarks,
+       ReasonForRejection,ProjectCode,
+	   Vendor,IMEI,State,SCR,District,
+       Tehsil,Dimension,IsRework,
+       ReworkID,(Latitude+','+Longitude) AS LatLong,
+       Timestamp_Image,Timestamp_Submission,
+	   RecordID,NearByLocationRecordID,
+       RoutePlanID,OnlineValidationChecked
+       ,PlanType, RemarksHistory,StatusHistory
+	   from tbl_HUL_Prints hp
+	   where AuditStatus IN ('Raw','Approved','Pending for Clarification')
+	   and  (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode) 
+	   and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,','))
+	   and IMEI IN (Select value from STRING_SPLIT(@IMEI,','))
+       and EXISTS (SELECT 1 FROM tbl_HUL_AllocationDetails ad 
+       WHERE ad.RecordID = hp.RecordID and ad.UserID = @UserID)
+	   order by CASE 
+       WHEN EXISTS (SELECT 1 FROM tbl_HULDetails ad 
+       WHERE ad.RecordID = hp.RecordID) THEN 1 ELSE 0 END, 
+	   Date asc;
+	END 
+
+    IF @Flag = 'RMK1'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master 
+    where RemarkType = '1' AND (IsActive = 1 or IsActive = '1')
+    AND ProjectCode='APPROVED';
+    END
+    IF @Flag = 'RMK2'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '2' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK3'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '3' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK4'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '4' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK5'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '5' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+	IF @Flag = 'MAP'
+	BEGIN
+		select tbhl.Latitude As M_Latitude,tbhl.Longitude AS M_Longitude, tbhl.RecordID,tbhl.RoutePlanID AS PlanID
+        ,tbhl.VillageCode,tbhl.Village as VillageName,tbhl.ProjectCode,tbhl.NearByDistance_mts AS Mts,('LOT-'+tbhl.LotNo) As LotNo,
+        tbhl.AuditStatus,tbhl.Remarks
+        from tbl_HUL_Prints tbhl
+		where tbhl.ProjectCode = @ProjectCode
+        and tbhl.VillageCode = @VillageCode;
+	END 
+	 IF @Flag = 'DATAUPDATE' -- To Insert/Update the Remarks and Penalty for the Prints
+    BEGIN
+        --Check if the record is already present for the given RecordID, if present then update else Insert
+        Declare @Check int;
+        Declare @Checked varchar(10);
+        set @Check = (Select Count(*) 
+        FROM tbl_HULDetails thl 
+        Where thl.RecordID=@RecordID);
+        
+
+        IF @Check = 1
+            BEGIN
+                IF @SET = 'CHECK'
+                BEGIN
+                Update tbl_HULDetails
+                set RemarkType1 = @REMARK1,
+                RemarkType2 = @REMARK2,
+                RemarkType3 = @REMARK3,
+                RemarkType4 = @REMARK4,
+                PenaltyRemarks = @PENALTY,
+                UpdatedBy = @UserID,
+                UpdatedOn = GETDATE(),
+                IsActive = 1,
+                IsUpdate = 0
+                Where RecordID = @RecordID;
+                END
+            END
+        ELSE
+            BEGIN
+            IF @SET = 'CHECK'
+            BEGIN
+            INSERT INTO tbl_HULDetails(RecordID,RemarkType1,RemarkType2,RemarkType3,RemarkType4,UpdatedBy,UpdatedOn,IsActive,PenaltyRemarks,IsUpdate)
+            VALUES(@RecordID,@REMARK1,@REMARK2,@REMARK3,@REMARK4,@UserID,GETDATE(),1,@PENALTY,0);
+            END              
+        END
+
+        exec stp_HULUserAllocation @FLAG='COMPLETESAMPLEDAT',@RecordID=@RecordID;
+    END
+	IF @Flag = 'REMARKS'
+    BEGIN
+    select  
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType1))
+        FOR XML PATH ('')), 1, 1, '') RemarkType1,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType2))
+        FOR XML PATH ('')), 1, 1, '') RemarkType2,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType3))
+        FOR XML PATH ('')), 1, 1, '') RemarkType3,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType4))
+        FOR XML PATH ('')), 1, 1, '') RemarkType4
+        ,RemarkType1 as RM1,RemarkType2 AS RM2, RemarkType3 AS RM3, RemarkType4 AS RM4,
+		PenaltyRemarks,tblad.Status
+        from tbl_HULDetails tblad
+        where tblad.RecordID = @RecordID  
+        and (IsActive = '1' OR IsActive = 1);
+    END
+    IF @Flag = 'STATUS' -- Set the status for Approved Prints
+    BEGIN
+        IF @SET = 'APPROVED'
+        BEGIN
+          Update tbl_HULDetails
+          set Status = 'Approved'
+          where RecordID = @RecordID;
+        END
+        IF @SET = 'REJECTED'
+        BEGIN
+          Update tbl_HULDetails
+          set Status = 'Rejected'
+          where RecordID = @RecordID;
+        END
+   END
+END
+
+GO
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE OR ALTER PROCEDURE [dbo].[stp_HUL_Rejected_Page] -- stp_HUL_Approved_Page @Flag='VENDOR',@ProjectCode='DO17301448',@Vendorcode='VENDOR',@IMEI='IMEI'
+@Flag varchar(50) = NUll,
+@ProjectCode varchar(250) = NULL,   
+@IMEI varchar(MAX) = NULL,
+@Vendorcode varchar(MAX) = NULL,
+@LotNo varchar(50) = NULL,
+@RecordID varchar(MAX) = NULL,
+@SET VARCHAR(250) = NULL,
+@REMARK1 AS VARCHAR(MAX) = NULL,
+@REMARK2 AS VARCHAR(MAX) = NULL,
+@REMARK3 AS VARCHAR(MAX) = NULL,
+@REMARK4 AS VARCHAR(MAX) = NULL,
+@PENALTY AS VARCHAR(MAX) = NULL,
+@USERID AS VARCHAR(50) = NULL,
+@Status AS VARCHAR(50) = NULL,
+@VillageCode AS VARCHAR(50) = NULL
+AS 
+BEGIN
+	IF @Flag = 'PROJECT' -- Get Projects for HUL Approved Screen
+	BEGIN
+        select pname as ProjectCode, DO_NUMBER as ROUTEPLANID from tbl_project
+        where ProjectType = 'HUL' and IsActive = 1
+        order by id asc;
+	END
+	IF @Flag = 'VENDOR' -- Get Vendors for HUL Approved Screen
+	BEGIN
+	   select distinct Vendor from tbl_HUL_Prints
+	   where (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode)
+       and AuditStatus IN ('Rejected')
+	   order by Vendor asc;
+	END
+	IF @Flag = 'IMEI' -- Get IMEI for HUL Approved Screen
+	BEGIN
+		select distinct IMEI from tbl_HUL_Prints
+		where (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode)
+        and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,','))
+        and AuditStatus IN ('Rejected')
+		order by IMEI asc;
+	END
+	IF @Flag = 'DATPRINTS' -- Only for table Viewing
+	BEGIN
+       	select ('LOT-'+LotNo) AS LotNo,REPLACE(CONVERT(VARCHAR(10),Date, 103),'/','-') AS Date,
+            VillageCode,Village As VillageName,NearByDistance_mts,
+            hp.AuditStatus,Remarks,AdditionalRemarks,
+            ReasonForRejection,ProjectCode,
+            Vendor,IMEI,State,SCR,District,
+            Tehsil,Dimension,IsRework,
+            ReworkID,(Latitude+','+Longitude) AS LatLong,
+            Timestamp_Image,Timestamp_Submission,
+            hp.RecordID,
+            ---ad.RecordID as AllocatedId,
+            NearByLocationRecordID,
+            RoutePlanID,OnlineValidationChecked
+            ,PlanType, RemarksHistory,StatusHistory
+            from tbl_HUL_Prints hp
+            inner join tbl_HUL_AllocationDetails ad on ad.RecordID = hp.RecordID
+            where hp.AuditStatus IN ('Rejected')
+            and hp.RoutePlanID = 'DO17402776'-- @ProjectCode 
+            and ad.UserID = '8' -- @UserID 
+            and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,',')) --('V-080','V-046')
+            and IMEI IN (Select value from STRING_SPLIT(@IMEI,',')) --('866751070560199','864690064113056')
+            order by CASE WHEN EXISTS 
+            (SELECT 1 FROM tbl_HULDetails ad WHERE ad.RecordID = hp.RecordID) 
+            THEN 1 ELSE 0 END,
+            Date asc;
+	END 
+    
+    
+	IF @Flag = 'AUDITPRINTS' -- Only for table Viewing
+	BEGIN
+	   select ('LOT-'+LotNo) AS LotNo,REPLACE(CONVERT(VARCHAR(10),Date, 103),'/','-') AS Date,
+	   VillageCode,Village As VillageName,
+       NearByDistance_mts,
+       AuditStatus,Remarks,AdditionalRemarks,
+       ReasonForRejection,ProjectCode,
+	   Vendor,IMEI,State,SCR,District,
+       Tehsil,Dimension,IsRework,
+       ReworkID,(Latitude+','+Longitude) AS LatLong,
+       Timestamp_Image,Timestamp_Submission,
+	   RecordID,NearByLocationRecordID,
+       RoutePlanID,OnlineValidationChecked
+       ,PlanType, RemarksHistory,StatusHistory
+	   from tbl_HUL_Prints hp
+	   where AuditStatus IN ('Rejected')
+	   and  (ProjectCode = @ProjectCode OR RoutePlanID = @ProjectCode) 
+	   and Vendor IN (Select value from STRING_SPLIT(@Vendorcode,','))
+	   and IMEI IN (Select value from STRING_SPLIT(@IMEI,','))
+       and EXISTS (SELECT 1 FROM tbl_HUL_AllocationDetails ad 
+       WHERE ad.RecordID = hp.RecordID and ad.UserID = @UserID)
+	   order by CASE 
+       WHEN EXISTS (SELECT 1 FROM tbl_HULDetails ad 
+       WHERE ad.RecordID = hp.RecordID) THEN 1 ELSE 0 END, 
+	   Date asc;
+	END 
+
+    IF @Flag = 'RMK1'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master 
+    where RemarkType = '1' AND (IsActive = 1 or IsActive = '1')
+    AND ProjectCode='APPROVED';
+    END
+    IF @Flag = 'RMK2'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '2' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK3'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '3' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK4'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '4' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+    IF @Flag = 'RMK5'
+    BEGIN
+    select Remarks_Name,ID from tbl_HUL_Remarks_Master where RemarkType = '5' AND (IsActive = 1 or IsActive = '1') AND ProjectCode='APPROVED' order by id desc;
+    END
+	IF @Flag = 'MAP'
+	BEGIN
+		select tbhl.Latitude As M_Latitude,tbhl.Longitude AS M_Longitude, tbhl.RecordID,tbhl.RoutePlanID AS PlanID
+        ,tbhl.VillageCode,tbhl.Village as VillageName,tbhl.ProjectCode,tbhl.NearByDistance_mts AS Mts,('LOT-'+tbhl.LotNo) As LotNo,
+        tbhl.AuditStatus,tbhl.Remarks
+        from tbl_HUL_Prints tbhl
+		where tbhl.ProjectCode = @ProjectCode
+        and tbhl.VillageCode = @VillageCode;
+	END 
+	 IF @Flag = 'DATAUPDATE' -- To Insert/Update the Remarks and Penalty for the Prints
+    BEGIN
+        --Check if the record is already present for the given RecordID, if present then update else Insert
+        Declare @Check int;
+        Declare @Checked varchar(10);
+        set @Check = (Select Count(*) 
+        FROM tbl_HULDetails thl 
+        Where thl.RecordID=@RecordID);
+        
+
+        IF @Check = 1
+            BEGIN
+                IF @SET = 'CHECK'
+                BEGIN
+                Update tbl_HULDetails
+                set RemarkType1 = @REMARK1,
+                RemarkType2 = @REMARK2,
+                RemarkType3 = @REMARK3,
+                RemarkType4 = @REMARK4,
+                PenaltyRemarks = @PENALTY,
+                UpdatedBy = @UserID,
+                UpdatedOn = GETDATE(),
+                IsActive = 1,
+                IsUpdate = 0
+                Where RecordID = @RecordID;
+                END
+            END
+        ELSE
+            BEGIN
+            IF @SET = 'CHECK'
+            BEGIN
+            INSERT INTO tbl_HULDetails(RecordID,RemarkType1,RemarkType2,RemarkType3,RemarkType4,UpdatedBy,UpdatedOn,IsActive,PenaltyRemarks,IsUpdate)
+            VALUES(@RecordID,@REMARK1,@REMARK2,@REMARK3,@REMARK4,@UserID,GETDATE(),1,@PENALTY,0);
+            END              
+        END
+
+        exec stp_HULUserAllocation @FLAG='COMPLETESAMPLEDAT',@RecordID=@RecordID;
+    END
+	IF @Flag = 'REMARKS'
+    BEGIN
+    select  
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType1))
+        FOR XML PATH ('')), 1, 1, '') RemarkType1,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType2))
+        FOR XML PATH ('')), 1, 1, '') RemarkType2,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType3))
+        FOR XML PATH ('')), 1, 1, '') RemarkType3,
+        STUFF((SELECT ',' + r.Remarks_Name
+        FROM tbl_HUL_Remarks_Master r
+        WHERE r.Id in (SELECT * FROM dbo.CSVToTable(tblad.RemarkType4))
+        FOR XML PATH ('')), 1, 1, '') RemarkType4
+        ,RemarkType1 as RM1,RemarkType2 AS RM2, RemarkType3 AS RM3, RemarkType4 AS RM4,
+		PenaltyRemarks,tblad.Status
+        from tbl_HULDetails tblad
+        where tblad.RecordID = @RecordID  
+        and (IsActive = '1' OR IsActive = 1);
+    END
+    IF @Flag = 'STATUS' -- Set the status for Approved Prints
+    BEGIN
+        IF @SET = 'APPROVED'
+        BEGIN
+          Update tbl_HULDetails
+          set Status = 'Approved'
+          where RecordID = @RecordID;
+        END
+        IF @SET = 'REJECTED'
+        BEGIN
+          Update tbl_HULDetails
+          set Status = 'Rejected'
+          where RecordID = @RecordID;
+        END
+   END
+END
+
+GO
