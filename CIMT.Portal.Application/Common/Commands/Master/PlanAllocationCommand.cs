@@ -85,7 +85,6 @@ public record GetHULPrints
     public string? VendorCode { get; set; }
     public string? LotNo { get; set; }
     public string? RecordID { get; set; }
-    public string? SET { get; set; }
     public string? Remark1 { get; set; }
     public string? Remark2 { get; set; }
     public string? Remark3 { get; set; }

@@ -318,7 +318,6 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@Vendorcode", command.VendorCode);
             parameters.Add("@LotNo", command.LotNo);
             parameters.Add("@RecordID", command.RecordID);
-            parameters.Add("@SET", command.SET);
             parameters.Add("@REMARK1", command.Remark1);
             parameters.Add("@REMARK2", command.Remark2);
             parameters.Add("@REMARK3", command.Remark3);
@@ -352,7 +351,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@Vendorcode", item.VendorCode);
                 parameters.Add("@LotNo", item.LotNo);
                 parameters.Add("@RecordID", item.RecordID);
-                parameters.Add("@SET", item.SET);
+                parameters.Add("@SET", "CHECK");
                 parameters.Add("@REMARK1", item.Remark1);
                 parameters.Add("@REMARK2", item.Remark2);
                 parameters.Add("@REMARK3", item.Remark3);

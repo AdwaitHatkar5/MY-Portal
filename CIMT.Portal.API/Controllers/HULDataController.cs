@@ -125,9 +125,9 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    /*
 
     //Get hul data prints for DAT
-
     [HttpPost("GetHULDataPrints")]
     public async Task<object> GetHULDataPrints([FromBody] GetHULPrints command)
     {
@@ -154,6 +154,6 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-
+    */
 
 }
