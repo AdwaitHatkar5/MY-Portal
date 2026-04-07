@@ -577,7 +577,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
     #endregion
-    #region HULAUDIT-AUTOREJECT
+    #region AUTO-REJECT-HUL
     // Get the data of prints for Rejected Prints page in HUL AUDIT.
     public async Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command)
     {
