@@ -310,7 +310,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
     #endregion
-    #region DAT-APPROVE
+    #region HUL-DAT-APPROVE
     // Get the data of prints for Approved Prints page in HUL DAT.
     public async Task<object> GetHULDataPrints(GetHULPrints command)
     {
@@ -377,7 +377,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     }
     #endregion
 
-    #region DAT-REJECT
+    #region HUL-DAT-REJECT
     // Get the data of prints for Rejected Prints page in HUL DAT.
     public async Task<object> GetHULRejectDataPrints(GetHULPrints command)
     {
