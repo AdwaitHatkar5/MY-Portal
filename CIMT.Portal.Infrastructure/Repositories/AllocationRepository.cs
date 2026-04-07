@@ -370,4 +370,69 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return data ?? null;
         }
     }
+
+    // Get the data of prints for Rejected Prints page in HUL.
+    public async Task<object> GetHULRejectDataPrints(GetHULPrints command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag);
+            parameters.Add("@ProjectCode", command.DONumber);
+            parameters.Add("@IMEI", command.IMEI);
+            parameters.Add("@Vendorcode", command.VendorCode);
+            parameters.Add("@LotNo", command.LotNo);
+            parameters.Add("@RecordID", command.RecordID);
+            parameters.Add("@REMARK1", command.Remark1);
+            parameters.Add("@REMARK2", command.Remark2);
+            parameters.Add("@REMARK3", command.Remark3);
+            parameters.Add("@REMARK4", command.Remark4);
+            parameters.Add("@PENALTY", command.Penalty);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            parameters.Add("@Status", command.Status);
+            parameters.Add("@VillageCode", command.VillageCode);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_Rejected_Page, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    public async Task<object> UpdateHULRejectPrintsData(List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@Flag", item.Flag);
+                parameters.Add("@ProjectCode", item.DONumber);
+                parameters.Add("@IMEI", item.IMEI);
+                parameters.Add("@Vendorcode", item.VendorCode);
+                parameters.Add("@LotNo", item.LotNo);
+                parameters.Add("@RecordID", item.RecordID);
+                parameters.Add("@SET", "CHECK");
+                parameters.Add("@REMARK1", item.Remark1);
+                parameters.Add("@REMARK2", item.Remark2);
+                parameters.Add("@REMARK3", item.Remark3);
+                parameters.Add("@REMARK4", item.Remark4);
+                parameters.Add("@PENALTY", item.Penalty);
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+                parameters.Add("@Status", item.Status);
+                parameters.Add("@VillageCode", item.VillageCode);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_Rejected_Page, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
 }

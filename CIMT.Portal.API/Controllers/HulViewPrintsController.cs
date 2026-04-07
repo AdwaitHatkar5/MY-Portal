@@ -15,6 +15,8 @@ public class HulViewPrintsController(IServiceManager serviceManager,
     IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
 {
     private readonly IServiceManager _serviceManager = serviceManager;
+
+    //Approved Pages
     [HttpPost("GetApprovePageData")]
     public async Task<object> GetHULDataPrints([FromBody] GetHULPrints command)
     {
@@ -34,6 +36,34 @@ public class HulViewPrintsController(IServiceManager serviceManager,
         try
         {
             var result = await _serviceManager.AllocationService.UpdateHULPrintsData(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+
+    //Rejected Page
+    [HttpPost("GetRejectPageData")]
+    public async Task<object> GetHULRejectDataPrints([FromBody] GetHULPrints command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetHULRejectDataPrints(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateRejectPageData")]
+    public async Task<object> UpdateHULRejectPrintsData([FromBody] List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.UpdateHULRejectPrintsData(command);
             return result;
         }
         catch (Exception ex)

@@ -22,7 +22,10 @@ public interface IAllocationRepository
     Task<object> ManageHulRemarks(GetRemarksCommand command);
     Task<object> HULPlanAllocation(List<GetHulDataCommand> command);
     Task<object> GetHULUserAllocation(GetHulUserDataCommand command);
+    //Approved Page API
     Task<object> GetHULDataPrints(GetHULPrints command);
     Task<object> UpdateHULPrintsData(List<GetHULPrints> command);
-
+    //Rejected Page API
+    Task<object> GetHULRejectDataPrints(GetHULPrints command);
+    Task<object> UpdateHULRejectPrintsData(List<GetHULPrints> command);
 }
