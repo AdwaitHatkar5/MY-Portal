@@ -74,6 +74,10 @@ public static class StoredProcedures
         public const string stp_HULUserAllocation = "stp_HULUserAllocation";
         public const string stp_HUL_Approved_Page = "stp_HUL_Approved_Page";
         public const string stp_HUL_Rejected_Page = "stp_HUL_Rejected_Page";
+        public const string stp_HUL_AUDIT_APPROVED = "stp_HUL_AUDIT_APPROVED";
+        public const string stp_HUL_AUDIT_Rejected = "stp_HUL_AUDIT_Rejected";
+        public const string stp_HUL_AUDIT_AUTOREJ = "stp_HUL_AUDIT_AUTOREJ";
+
 
     }
     public static class HULDataRepo

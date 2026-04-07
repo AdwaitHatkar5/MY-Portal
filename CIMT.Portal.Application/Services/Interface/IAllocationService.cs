@@ -28,4 +28,10 @@ public interface IAllocationService
     Task<object> UpdateHULPrintsData(List<GetHULPrints> command);
     Task<object> GetHULRejectDataPrints(GetHULPrints command);
     Task<object> UpdateHULRejectPrintsData(List<GetHULPrints> command);
+    Task<object> GetHULApproveDataPrints_AUDIT(GetHULPrints command);
+    Task<object> UpdateHULApprovePrintsData_AUDIT(List<GetHULPrints> command);
+    Task<object> GetHULRejectDataPrints_AUDIT(GetHULPrints command);
+    Task<object> UpdateHULRejectPrintsData_AUDIT(List<GetHULPrints> command);
+    Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command);
+    Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command);
 }

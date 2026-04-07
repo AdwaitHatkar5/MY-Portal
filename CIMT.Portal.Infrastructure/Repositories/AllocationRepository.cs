@@ -227,6 +227,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
+    #region HUL-PLAN-ALLOC
     public async Task<object> GetHULDataAllocation(GetHulDataCommand command)
     {
         try
@@ -283,7 +284,9 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
 
     }
+    #endregion
     //Get the data for user allocation for DAT and Audit Users and allocation in tables
+    #region HUL-USER-ALLOC
     public async Task<object> GetHULUserAllocation(GetHulUserDataCommand command)
     {
         try
@@ -306,7 +309,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return data ?? null;
         }
     }
-    #region DATAPPROVE
+    #endregion
+    #region DAT-APPROVE
     // Get the data of prints for Approved Prints page in HUL DAT.
     public async Task<object> GetHULDataPrints(GetHULPrints command)
     {
@@ -373,7 +377,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     }
     #endregion
 
-    #region DATREJECT
+    #region DAT-REJECT
     // Get the data of prints for Rejected Prints page in HUL DAT.
     public async Task<object> GetHULRejectDataPrints(GetHULPrints command)
     {
@@ -440,7 +444,74 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     }
     #endregion
 
-    #region HULAUDIT
+    #region HULAUDIT-APPROVE
+    // Get the data of prints for Rejected Prints page in HUL AUDIT.
+    public async Task<object> GetHULApproveDataPrints_AUDIT(GetHULPrints command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag);
+            parameters.Add("@ProjectCode", command.DONumber);
+            parameters.Add("@IMEI", command.IMEI);
+            parameters.Add("@Vendorcode", command.VendorCode);
+            parameters.Add("@LotNo", command.LotNo);
+            parameters.Add("@RecordID", command.RecordID);
+            parameters.Add("@REMARK1", command.Remark1);
+            parameters.Add("@REMARK2", command.Remark2);
+            parameters.Add("@REMARK3", command.Remark3);
+            parameters.Add("@REMARK4", command.Remark4);
+            parameters.Add("@PENALTY", command.Penalty);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            parameters.Add("@Status", command.Status);
+            parameters.Add("@VillageCode", command.VillageCode);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_APPROVED, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    public async Task<object> UpdateHULApprovePrintsData_AUDIT(List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@Flag", item.Flag);
+                parameters.Add("@ProjectCode", item.DONumber);
+                parameters.Add("@IMEI", item.IMEI);
+                parameters.Add("@Vendorcode", item.VendorCode);
+                parameters.Add("@LotNo", item.LotNo);
+                parameters.Add("@RecordID", item.RecordID);
+                parameters.Add("@SET", "CHECK");
+                parameters.Add("@REMARK1", item.Remark1);
+                parameters.Add("@REMARK2", item.Remark2);
+                parameters.Add("@REMARK3", item.Remark3);
+                parameters.Add("@REMARK4", item.Remark4);
+                parameters.Add("@PENALTY", item.Penalty);
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+                parameters.Add("@Status", item.Status);
+                parameters.Add("@VillageCode", item.VillageCode);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_APPROVED, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    #endregion
+
+    #region HULAUDIT-REJECT
     // Get the data of prints for Rejected Prints page in HUL AUDIT.
     public async Task<object> GetHULRejectDataPrints_AUDIT(GetHULPrints command)
     {
@@ -462,7 +533,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@Status", command.Status);
             parameters.Add("@VillageCode", command.VillageCode);
 
-            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_Rejected_Page, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_Rejected, parameters);
 
             return result;
         }
@@ -495,7 +566,73 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@USERID", UserContextAccessor.UserId);
                 parameters.Add("@Status", item.Status);
                 parameters.Add("@VillageCode", item.VillageCode);
-                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_Rejected_Page, parameters);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_Rejected, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    #endregion
+    #region HULAUDIT-REJECT
+    // Get the data of prints for Rejected Prints page in HUL AUDIT.
+    public async Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag);
+            parameters.Add("@ProjectCode", command.DONumber);
+            parameters.Add("@IMEI", command.IMEI);
+            parameters.Add("@Vendorcode", command.VendorCode);
+            parameters.Add("@LotNo", command.LotNo);
+            parameters.Add("@RecordID", command.RecordID);
+            parameters.Add("@REMARK1", command.Remark1);
+            parameters.Add("@REMARK2", command.Remark2);
+            parameters.Add("@REMARK3", command.Remark3);
+            parameters.Add("@REMARK4", command.Remark4);
+            parameters.Add("@PENALTY", command.Penalty);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            parameters.Add("@Status", command.Status);
+            parameters.Add("@VillageCode", command.VillageCode);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_AUTOREJ, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    public async Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = new object();
+            foreach (var item in command)
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@Flag", item.Flag);
+                parameters.Add("@ProjectCode", item.DONumber);
+                parameters.Add("@IMEI", item.IMEI);
+                parameters.Add("@Vendorcode", item.VendorCode);
+                parameters.Add("@LotNo", item.LotNo);
+                parameters.Add("@RecordID", item.RecordID);
+                parameters.Add("@SET", "CHECK");
+                parameters.Add("@REMARK1", item.Remark1);
+                parameters.Add("@REMARK2", item.Remark2);
+                parameters.Add("@REMARK3", item.Remark3);
+                parameters.Add("@REMARK4", item.Remark4);
+                parameters.Add("@PENALTY", item.Penalty);
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+                parameters.Add("@Status", item.Status);
+                parameters.Add("@VillageCode", item.VillageCode);
+                result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_AUDIT_AUTOREJ, parameters);
             }
             return result;
         }

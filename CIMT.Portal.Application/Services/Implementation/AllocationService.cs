@@ -182,7 +182,8 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
-
+    #region DAT-REJECTED
+    //DAT REJECTED
     public async Task<object> GetHULRejectDataPrints(GetHULPrints command)
     {
 
@@ -209,4 +210,90 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+    #endregion
+    #region AUDIT-APPROVED
+    //AUDIT APPROVED
+    public async Task<object> GetHULApproveDataPrints_AUDIT(GetHULPrints command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetHULRejectDataPrints_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
+    public async Task<object> UpdateHULApprovePrintsData_AUDIT(List<GetHULPrints> command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.UpdateHULRejectPrintsData_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    #endregion
+    #region AUDIT-REJECTED
+    //AUDIT APPROVED
+    public async Task<object> GetHULRejectDataPrints_AUDIT(GetHULPrints command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetHULRejectDataPrints_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
+    public async Task<object> UpdateHULRejectPrintsData_AUDIT(List<GetHULPrints> command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.UpdateHULRejectPrintsData_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    #endregion
+
+    #region AUDIT-AUTOREJECT
+    //AUDIT APPROVED
+    public async Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetHULAutoRejectDataPrints_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
+    public async Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.UpdateHULAutoRejectPrintsData_AUDIT(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    #endregion
 }

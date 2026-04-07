@@ -71,4 +71,85 @@ public class HulViewPrintsController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("GetAuditApprovedData")]
+    public async Task<object> GetHULApproveDataPrints_AUDIT([FromBody] GetHULPrints command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetHULApproveDataPrints_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateAuditApprovedPageData")]
+    public async Task<object> UpdateHULApprovePrintsData_AUDIT([FromBody] List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.UpdateHULApprovePrintsData_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    //AUDIT Rejected Page Prints
+    [HttpPost("GetAuditRejectData")]
+    public async Task<object> GetHULRejectDataPrints_AUDIT([FromBody] GetHULPrints command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetHULRejectDataPrints_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateAuditRejectPageData")]
+    public async Task<object> UpdateHULRejectPrintsData_AUDIT([FromBody] List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.UpdateHULRejectPrintsData_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    //AUDIT Rejected Page Prints
+    [HttpPost("GetAuditAutoRejectData")]
+    public async Task<object> GetHULAutoRejectDataPrints_AUDIT([FromBody] GetHULPrints command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetHULAutoRejectDataPrints_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateAuditAutoRejectPageData")]
+    public async Task<object> UpdateHULAutoRejectPrintsData_AUDIT([FromBody] List<GetHULPrints> command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.UpdateHULAutoRejectPrintsData_AUDIT(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+
 }
