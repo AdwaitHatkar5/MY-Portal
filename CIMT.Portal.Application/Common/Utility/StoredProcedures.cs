@@ -77,6 +77,7 @@ public static class StoredProcedures
         public const string stp_HUL_AUDIT_APPROVED = "stp_HUL_AUDIT_APPROVED";
         public const string stp_HUL_AUDIT_Rejected = "stp_HUL_AUDIT_Rejected";
         public const string stp_HUL_AUDIT_AUTOREJ = "stp_HUL_AUDIT_AUTOREJ";
+        public const string stp_Lot_Update = "stp_Lot_Update";
 
 
     }

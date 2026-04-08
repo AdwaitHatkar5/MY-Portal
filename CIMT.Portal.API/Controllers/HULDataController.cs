@@ -125,15 +125,15 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    /*
+
 
     //Get hul data prints for DAT
-    [HttpPost("GetHULDataPrints")]
-    public async Task<object> GetHULDataPrints([FromBody] GetHULPrints command)
+    [HttpPost("HULLotNoData")]
+    public async Task<object> GetHULLotNoData([FromBody] GetLotNoChange command)
     {
         try
         {
-            var result = await _serviceManager.AllocationService.GetHULDataPrints(command);
+            var result = await _serviceManager.AllocationService.GetHULLotNoData(command);
             return result;
         }
         catch (Exception ex)
@@ -141,6 +141,7 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    /*
     [HttpPost("UpdateHULPrintsData")]
     public async Task<object> UpdateHULPrintsData([FromBody] List<GetHULPrints> command)
     {

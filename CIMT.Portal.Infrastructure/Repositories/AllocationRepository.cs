@@ -643,4 +643,26 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
     #endregion
+    #region HUL-LOTNO
+    public async Task<object> GetHULLotNoData(GetLotNoChange command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag);
+            parameters.Add("@NEWLOT", command.NewLot);
+            parameters.Add("@RecordID", command.Recordid);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_Lot_Update, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? null;
+        }
+    }
+    #endregion
 }

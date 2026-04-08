@@ -37,4 +37,6 @@ public interface IAllocationRepository
     //AUDIT Auto-Reject Page API
     Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command);
     Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command);
+    //Check LotNo
+    Task<object> GetHULLotNoData(GetLotNoChange command);
 }

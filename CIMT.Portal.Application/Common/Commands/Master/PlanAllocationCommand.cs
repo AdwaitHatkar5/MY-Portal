@@ -112,3 +112,9 @@ public record GetRemarksCommand
     public string? loginID { get; set; }
     public string? MSG { get; set; }
 }
+public record GetLotNoChange
+{
+    public string? Flag { get; set; }
+    public string? NewLot { get; set; }
+    public string? Recordid { get; set; }
+}
