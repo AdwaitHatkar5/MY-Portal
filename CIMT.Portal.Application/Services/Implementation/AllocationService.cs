@@ -296,7 +296,8 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
-    #endregion LOTNO-AUDIT
+    #endregion
+    #region LOTNO-AUDIT
     public async Task<object> GetHULLotNoData(GetLotNoChange command)
     {
 
@@ -310,5 +311,5 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
-
+    #endregion
 }
