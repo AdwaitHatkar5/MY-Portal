@@ -216,7 +216,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
     public async Task<object> GetHULApproveDataPrints_AUDIT(GetHULPrints command)
     {
 
-        var result = await _unitOfWork.AllocationRepository.GetHULRejectDataPrints_AUDIT(command);
+        var result = await _unitOfWork.AllocationRepository.GetHULApproveDataPrints_AUDIT(command);
 
         if (result is null || result == "{object[0]}")
         {
@@ -229,7 +229,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
     public async Task<object> UpdateHULApprovePrintsData_AUDIT(List<GetHULPrints> command)
     {
 
-        var result = await _unitOfWork.AllocationRepository.UpdateHULRejectPrintsData_AUDIT(command);
+        var result = await _unitOfWork.AllocationRepository.UpdateHULApprovePrintsData_AUDIT(command);
 
         if (result is null || result == "{object[0]}")
         {
@@ -268,7 +268,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
     }
     #endregion
 
-    #region AUDIT-AUTOREJECT
+    #region AUTOREJECT
     //AUDIT APPROVED
     public async Task<object> GetHULAutoRejectDataPrints_AUDIT(GetHULPrints command)
     {
