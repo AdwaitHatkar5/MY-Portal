@@ -649,10 +649,21 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@Flag", command.Flag);
-            parameters.Add("@NEWLOT", command.NewLot);
-            parameters.Add("@RecordID", command.Recordid);
-            parameters.Add("@USERID", UserContextAccessor.UserId);
+            if (command.Flag == "GETDATA")
+            {
+                parameters.Add("@Flag", "1");
+            }
+            else if (command.Flag == "UPDATE")
+            {
+                parameters.Add("@Flag", "2");
+                parameters.Add("@NEWLOT", command.NewLot);
+                parameters.Add("@RecordID", command.Recordid);
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+            }
+            else if (command.Flag == "SHOWDATA")
+            {
+                parameters.Add("@Flag", "3");
+            }
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_Lot_Update, parameters);
 

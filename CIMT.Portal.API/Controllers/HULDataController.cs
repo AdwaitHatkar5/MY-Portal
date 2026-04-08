@@ -126,7 +126,6 @@ public class HulDataController(IServiceManager serviceManager,
         }
     }
 
-
     //Get hul data prints for DAT
     [HttpPost("HULLotNoData")]
     public async Task<object> GetHULLotNoData([FromBody] GetLotNoChange command)
