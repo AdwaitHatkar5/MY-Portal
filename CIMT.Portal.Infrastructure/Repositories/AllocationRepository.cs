@@ -306,7 +306,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -339,7 +339,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     public async Task<object> UpdateHULPrintsData(List<GetHULPrints> command)
@@ -372,7 +372,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -406,7 +406,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     public async Task<object> UpdateHULRejectPrintsData(List<GetHULPrints> command)
@@ -439,7 +439,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -473,7 +473,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     public async Task<object> UpdateHULApprovePrintsData_AUDIT(List<GetHULPrints> command)
@@ -506,7 +506,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -540,7 +540,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     public async Task<object> UpdateHULRejectPrintsData_AUDIT(List<GetHULPrints> command)
@@ -573,7 +573,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -606,7 +606,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     public async Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command)
@@ -639,7 +639,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? ex.ToString();
         }
     }
     #endregion
@@ -672,7 +672,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         catch (Exception ex)
         {
             var data = ex.Message?.ToString();
-            return data ?? null;
+            return data ?? "";
         }
     }
     #endregion
