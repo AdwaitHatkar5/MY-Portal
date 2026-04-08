@@ -426,3 +426,95 @@ BEGIN
 END
 
 GO
+
+
+   /*
+    DECLARE @LastLotNo INT = 0;
+
+    -- Get last used LotNo (assuming column name is LotNo)
+    SELECT TOP 1 @LastLotNo = LotNo
+    FROM dbo.tbl_HUL_Prints
+    ORDER BY UpdateOn DESC;
+
+    -- Check if last update is in current week
+    IF EXISTS (
+        SELECT 1 FROM dbo.tbl_HUL_Prints
+        WHERE UpdateOn BETWEEN @CurrentWeekStart AND @CurrentWeekEnd
+    )
+    BEGIN
+        -- Keep same LotNo
+        SET @LastLotNo = @LastLotNo;
+    END
+    ELSE
+    BEGIN
+        -- Increment LotNo
+        SET @LastLotNo = ISNULL(@LastLotNo, 0) + 1;
+    END*/
+    /*
+    -- Step 1: Update existing records based on RecordID
+    UPDATE T
+    SET 
+         T.[Date] = S.[Date],
+         T.[State] = S.[State],
+         T.[SCR] = S.[SCR],
+         T.[District] = S.[District],
+         T.[Tehsil] = S.[Tehsil],
+         T.[Village] = S.[Village],
+         T.[Brand] = S.[Brand],
+         T.[VillageCode] = S.[VillageCode],
+         T.[DBNumber] = S.[DBNumber],
+         T.[NearByDistance_mts] = S.[NearByDistance_mts],
+         T.[AuditStatus] = S.[AuditStatus],
+         T.[ReasonForRejection] = S.[ReasonForRejection],  
+         T.RemarksHistory = 
+        CASE 
+            WHEN LTRIM(RTRIM(ISNULL(T.Remarks, ''))) <> LTRIM(RTRIM(ISNULL(S.Remarks, ''))) THEN 
+                ISNULL(T.Remarks, '')+', '+ ISNULL(T.RemarksHistory, '')
+            ELSE 
+                ISNULL(T.RemarksHistory, '')
+        END,
+         T.[Remarks] = S.[Remarks],
+         T.[AdditionalRemarks] = S.[AdditionalRemarks],
+         T.[Dimension] = S.[Dimension],
+         T.[IsRework] = S.[IsRework],
+         T.[ReworkID] = S.[ReworkID],
+         T.[Agency] = S.[Agency],
+         T.[Vendor] = S.[Vendor],
+         T.[Type] = S.[Type],
+         T.[IMEI] = S.[IMEI],
+         T.[Latitude] = S.[Latitude],
+         T.[Longitude] = S.[Longitude],
+         T.[Timestamp_Image] = S.[Timestamp_Image],
+         T.[Timestamp_Submission] = S.[Timestamp_Submission],
+         T.[NearByLocationRecordID] = S.[NearByLocationRecordID],
+         T.[RoutePlanID] = S.[RoutePlanID],
+         T.[OnlineValidationChecked] = S.[OnlineValidationChecked],
+         T.[VillageCenterDistance_kms] = S.[VillageCenterDistance_kms],
+         T.[PlanType] = S.[PlanType],
+         T.[EditHistory] = S.[EditHistory],
+         T.[LastEditedHistory] = S.[LastEditedHistory],
+         T.[StateCode] = S.[StateCode],
+         T.[DistrictCode] = S.[DistrictCode],
+         T.[TehsilCode] = S.[TehsilCode],
+         T.[AverageLatitude] = S.[AverageLatitude],
+         T.[AverageLongitude] = S.[AverageLongitude],
+         T.[StockAvailable] = S.[StockAvailable],
+         T.[Area_sqft] = S.[Area_sqft],
+         T.[WithinEndDate] = S.[WithinEndDate],
+         T.[DistrictPopulation] = S.[DistrictPopulation],
+         T.[PlanTotal_sqft] = S.[PlanTotal_sqft],
+         T.[PlanLeft_sqft] = S.[PlanLeft_sqft],
+         T.[IsNewLatLng] = S.[IsNewLatLng],
+         T.[ProjectCode] = S.[ProjectCode],
+         T.[UpdateOn] = GETDATE(),
+         T.StatusHistory = 
+        CASE 
+            WHEN LTRIM(RTRIM(ISNULL(T.AuditStatus, ''))) <> LTRIM(RTRIM(ISNULL(S.AuditStatus, ''))) THEN 
+                ISNULL(T.AuditStatus, '')+', '+ ISNULL(T.StatusHistory, '')
+            ELSE 
+                ISNULL(T.StatusHistory, '')
+        END
+
+    FROM dbo.tbl_HUL_Prints T
+    INNER JOIN dbo.tbl_HUL_Prints_Temp S ON T.RecordID = S.RecordID;    
+    */    
