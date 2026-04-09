@@ -676,4 +676,25 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
     #endregion
+    #region HUL-SCREEN
+    public async Task<object> GetManageScreenCols(GetScreendata command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", "GETDATA");
+            parameters.Add("@screenid", command.tableid);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
+
+            return result;
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? ex.ToString();
+        }
+    }
+    #endregion
 }

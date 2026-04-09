@@ -118,3 +118,7 @@ public record GetLotNoChange
     public string? NewLot { get; set; }
     public string? Recordid { get; set; }
 }
+public record GetScreendata
+{
+    public string? tableid { get; set; }
+}

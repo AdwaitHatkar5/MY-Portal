@@ -140,13 +140,12 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    /*
-    [HttpPost("UpdateHULPrintsData")]
-    public async Task<object> UpdateHULPrintsData([FromBody] List<GetHULPrints> command)
+    [HttpPost("ManageScreenCols")]
+    public async Task<object> GetManageScreenCols([FromBody] GetScreendata command)
     {
         try
         {
-            var result = await _serviceManager.AllocationService.UpdateHULPrintsData(command);
+            var result = await _serviceManager.AllocationService.GetManageScreenCols(command);
             return result;
         }
         catch (Exception ex)
@@ -154,6 +153,4 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    */
-
 }

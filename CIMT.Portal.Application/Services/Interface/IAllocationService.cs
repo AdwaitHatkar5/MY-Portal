@@ -41,4 +41,7 @@ public interface IAllocationService
     Task<object> UpdateHULAutoRejectPrintsData_AUDIT(List<GetHULPrints> command);
     //HUL-LOTNOchange
     Task<object> GetHULLotNoData(GetLotNoChange command);
+
+    Task<object> GetManageScreenCols(GetScreendata command);
+
 }

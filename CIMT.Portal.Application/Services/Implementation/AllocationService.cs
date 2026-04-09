@@ -312,4 +312,18 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
     }
     #endregion
+
+    public async Task<object> GetManageScreenCols(GetScreendata command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetManageScreenCols(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
 }
