@@ -45,6 +45,6 @@ public interface IAllocationService
     Task<object> GetManageScreenCols(GetScreendata command);
 
     Task<object> GetUserAllocationdata();
-    Task<object> GetImeiImprovementdata();
-
+    Task<object> GetImeiImprovementdata();//GetImeiRejectiondata
+    Task<object> GetImeiRejectiondata();
 }

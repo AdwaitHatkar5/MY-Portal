@@ -43,4 +43,17 @@ public class HulReportsController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("IMEI_REJECTION_SUMMARY")]
+    public async Task<object> GetImeiRejectiondata()
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetImeiRejectiondata();
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

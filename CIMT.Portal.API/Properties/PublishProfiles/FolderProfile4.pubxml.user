@@ -3,7 +3,7 @@
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>C:\CIMT-WebApps\UAT\M1-CIMT APK-API\V.3.0-HULREPORTS</_PublishTargetUrl>
-    <History>True|2026-04-10T07:17:38.2243341Z||;</History>
+    <History>True|2026-04-10T08:55:31.9806356Z||;True|2026-04-10T12:47:38.2243341+05:30||;</History>
     <LastFailureDetails />
   </PropertyGroup>
 </Project>

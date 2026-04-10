@@ -43,4 +43,5 @@ public interface IAllocationRepository
     //HulReports Data
     Task<object> GetUserAllocationdata();
     Task<object> GetImeiImprovementdata();
+    Task<object> GetImeiRejectiondata();
 }
