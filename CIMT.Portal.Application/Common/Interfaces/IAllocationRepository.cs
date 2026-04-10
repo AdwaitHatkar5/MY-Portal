@@ -42,4 +42,5 @@ public interface IAllocationRepository
     Task<object> GetManageScreenCols(GetScreendata command);
     //HulReports Data
     Task<object> GetUserAllocationdata();
+    Task<object> GetImeiImprovementdata();
 }

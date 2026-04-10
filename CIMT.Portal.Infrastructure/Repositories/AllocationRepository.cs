@@ -728,6 +728,25 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
         }
     }
     #endregion
+    #region HUL-REPORTS-1
+    public async Task<object> GetImeiImprovementdata()
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", "IMEI_IMPROVEMENT");
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.STP_HUL_REPORT, parameters);
+
+            return result;
+
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? ex.ToString();
+        }
+    }
+    #endregion
 
 
 }

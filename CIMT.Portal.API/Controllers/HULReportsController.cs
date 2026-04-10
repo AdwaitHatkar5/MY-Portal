@@ -29,4 +29,18 @@ public class HulReportsController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+
+    [HttpPost("IMEI_IMPROVEMENT")]
+    public async Task<object> GetImeiImprovementdata()
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetImeiImprovementdata();
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }
