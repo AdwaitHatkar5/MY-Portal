@@ -10,7 +10,7 @@ using CIMT.Portal.Domain.Common;
 
 namespace CIMT.Portal.API.Controllers;
 
-[Authorize]
+[AllowAnonymous]
 public class HulReportsController(IServiceManager serviceManager,
     IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
 {
