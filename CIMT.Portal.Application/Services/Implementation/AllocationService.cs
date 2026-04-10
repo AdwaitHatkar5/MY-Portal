@@ -276,7 +276,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         var result = await _unitOfWork.AllocationRepository.GetHULAutoRejectDataPrints_AUDIT(command);
 
-        if (result is null || result == "{object[0]}")
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
         }
@@ -289,7 +289,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         var result = await _unitOfWork.AllocationRepository.UpdateHULAutoRejectPrintsData_AUDIT(command);
 
-        if (result is null || result == "{object[0]}")
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
         }
@@ -303,7 +303,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         var result = await _unitOfWork.AllocationRepository.GetHULLotNoData(command);
 
-        if (result is null || result == "{object[0]}")
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
         }
@@ -318,7 +318,20 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         var result = await _unitOfWork.AllocationRepository.GetManageScreenCols(command);
 
-        if (result is null || result == "{object[0]}")
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
+    public async Task<object> GetUserAllocationdata()
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetUserAllocationdata();
+
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
         }

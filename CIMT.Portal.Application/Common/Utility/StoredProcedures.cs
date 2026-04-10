@@ -79,6 +79,7 @@ public static class StoredProcedures
         public const string stp_HUL_AUDIT_AUTOREJ = "stp_HUL_AUDIT_AUTOREJ";
         public const string stp_Lot_Update = "stp_Lot_Update";
         public const string stp_HUL_COL = "stp_HUL_COL";
+        public const string STP_HUL_REPORT = "STP_HUL_REPORT";
 
 
     }

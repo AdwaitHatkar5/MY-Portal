@@ -131,7 +131,8 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\HULDataController.cs",
               "ViewState": "AgIAAEQAAAAAAAAAAAAcwFAAAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-20T04:22:13.129Z"
+              "WhenOpened": "2026-03-20T04:22:13.129Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -191,7 +192,8 @@
               "RelativeToolTip": "CIMT.Portal.API\\Controllers\\MasterController.cs",
               "ViewState": "AgIAAB0AAAAAAAAAAAAgwCoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-05T06:13:27.086Z"
+              "WhenOpened": "2026-03-05T06:13:27.086Z",
+              "EditorCaption": ""
             }
           ]
         }
