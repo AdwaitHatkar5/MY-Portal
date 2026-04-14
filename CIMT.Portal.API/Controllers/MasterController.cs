@@ -306,6 +306,21 @@ public class MasterController(IServiceManager serviceManager,
         }
 
     }
+    [HttpPost("HULPrints_Dump")]
+    public async Task<object> HULPrints_Dump()
+    {
+        try
+        {
+            var fileBytes = await _serviceManager.MasterService.HULPrints_Dump();
+            var fileName = $"HUL_Prints_{DateTime.Now:ddMMMyyyy_HHmmss}.zip";
+            return File(fileBytes, "application/zip", fileName);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+
+    }
 
     //This is dynamic export based on the filters applied by user in frontend. The Excel file is generated on the fly and contains the data in tabular format.
     [HttpPost("HULSuccessPlan_Export")]

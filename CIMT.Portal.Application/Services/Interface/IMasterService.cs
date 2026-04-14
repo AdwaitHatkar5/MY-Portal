@@ -25,4 +25,5 @@ public interface IMasterService
     Task<byte[]> HULSuccessPlan_Dump();
     Task<object> GetDropdownData(string type);
     Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command);
+    Task<byte[]> HULPrints_Dump();
 }

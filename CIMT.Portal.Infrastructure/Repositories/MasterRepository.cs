@@ -311,7 +311,6 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return dt;
     }
-
     private byte[] ConvertDataTableToZip(DataTable dt)
     {
         const int rowsPerFile = 900;
@@ -401,4 +400,48 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
         return result;
     }
+    #region HUL-Prints-dump
+    public async Task<byte[]> HULPrints_Dump()
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("@Flag", "2");
+
+        var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump_HUL, parameters);
+        DataTable dt = ConvertToDataTable(result);
+        return ConvertDataTableToZip_Dump(dt);
+    }
+
+    private byte[] ConvertDataTableToZip_Dump(DataTable dt)
+    {
+        //const int rowsPerFile = 900;
+        int totalRows = dt.Rows.Count - 1;
+
+        using var zipStream = new MemoryStream();
+        using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create, true))
+        {
+            for (int fileIndex = 0; fileIndex < totalRows; fileIndex++)
+            {
+                /* int startRow = fileIndex * rowsPerFile;
+                 int endRow = Math.Min(startRow + rowsPerFile, totalRows);
+
+                 // ✅ Get chunk of 900 rows
+                 DataTable chunk = GetDataTableChunk(dt, startRow, endRow);*/
+
+                // ✅ Convert chunk to Excel bytes
+                byte[] excelBytes = ConvertChunkToExcel(dt, fileIndex + 1, totalRows);
+
+                // ✅ Add Excel file to ZIP
+                var fileName = $"HUL_SuccessPlan_Part_" +
+                               $"Rows_{DateTime.Now:ddMMMyyyy_HHmmss}_{fileIndex + 1}" + ".xlsx";
+
+                var zipEntry = archive.CreateEntry(fileName, CompressionLevel.Fastest);
+                using var entryStream = zipEntry.Open();
+                entryStream.Write(excelBytes, 0, excelBytes.Length);
+            }
+        }
+
+        return zipStream.ToArray();
+    }
+    #endregion
+
 }
