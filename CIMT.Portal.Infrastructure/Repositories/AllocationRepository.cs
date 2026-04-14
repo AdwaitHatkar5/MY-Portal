@@ -722,20 +722,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@USERID", command.userid);
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
-
-            // Cast to dynamic and get the Columns string
-            var row = result.FirstOrDefault();
-
-            if (row != null)
-            {
-                var dynamic = (IDictionary<string, object>)row;
-                var columnsString = dynamic["Columns"]?.ToString();
-                var columnsArray = columnsString?.Split(',').ToList();
-
-                return columnsArray ?? new List<string>();
-            }
-
-            return new List<string>();
+            return result;
+           
         }
         catch (Exception ex)
         {
