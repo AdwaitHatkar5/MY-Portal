@@ -153,4 +153,17 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("UpdateScreenCols")]
+    public async Task<object> GetInsertScreenCols([FromBody] GetScreendata command)
+    {
+        try
+        {
+            var result = await _serviceManager.AllocationService.GetInsertScreenCols(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

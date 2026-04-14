@@ -121,4 +121,5 @@ public record GetLotNoChange
 public record GetScreendata
 {
     public string? tableid { get; set; }
+    public string? columnid { get; set; }
 }

@@ -40,8 +40,10 @@ public interface IAllocationRepository
     //Check LotNo
     Task<object> GetHULLotNoData(GetLotNoChange command);
     Task<object> GetManageScreenCols(GetScreendata command);
+    Task<object> GetInsertScreenCols(GetScreendata command);
     //HulReports Data
     Task<object> GetUserAllocationdata();
     Task<object> GetImeiImprovementdata();
     Task<object> GetImeiRejectiondata();
+
 }

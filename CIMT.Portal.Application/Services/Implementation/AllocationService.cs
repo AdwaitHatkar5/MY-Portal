@@ -326,6 +326,20 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+
+    public async Task<object> GetInsertScreenCols(GetScreendata command)
+    {
+
+        var result = await _unitOfWork.AllocationRepository.GetInsertScreenCols(command);
+
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetHULUserAllocation API.");
+        }
+
+        return Result<object>.Success(result);
+
+    }
     public async Task<object> GetUserAllocationdata()
     {
 

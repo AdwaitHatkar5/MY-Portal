@@ -43,6 +43,7 @@ public interface IAllocationService
     Task<object> GetHULLotNoData(GetLotNoChange command);
 
     Task<object> GetManageScreenCols(GetScreendata command);
+    Task<object> GetInsertScreenCols(GetScreendata command);
 
     Task<object> GetUserAllocationdata();
     Task<object> GetImeiImprovementdata();//GetImeiRejectiondata

@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Data;
 using CIMT.Portal.Domain.Common;
+using System.Reflection.Metadata;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 
@@ -684,6 +685,40 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             var parameters = new DynamicParameters();
             parameters.Add("@Flag", "GETDATA");
             parameters.Add("@screenid", command.tableid);
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+
+            var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
+
+            // Cast to dynamic and get the Columns string
+            var row = result.FirstOrDefault();
+
+            if (row != null)
+            {
+                var dynamic = (IDictionary<string, object>)row;
+                var columnsString = dynamic["Columns"]?.ToString();
+                var columnsArray = columnsString?.Split(',').ToList();
+
+                return columnsArray ?? new List<string>();
+            }
+
+            return new List<string>();
+        }
+        catch (Exception ex)
+        {
+            var data = ex.Message?.ToString();
+            return data ?? ex.ToString();
+        }
+    }
+    #endregion
+    #region HUL-SCREEN-2
+    public async Task<object> GetInsertScreenCols(GetScreendata command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", "INSERTDATA");
+            parameters.Add("@screenid", command.tableid);
+            parameters.Add("@columnid", command.columnid);
             parameters.Add("@USERID", UserContextAccessor.UserId);
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
