@@ -122,4 +122,5 @@ public record GetScreendata
 {
     public string? tableid { get; set; }
     public string? columnid { get; set; }
+    public string? userid { get; set; }
 }

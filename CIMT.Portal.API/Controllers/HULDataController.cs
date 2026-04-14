@@ -140,6 +140,7 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [AllowAnonymous]
     [HttpPost("ManageScreenCols")]
     public async Task<object> GetManageScreenCols([FromBody] GetScreendata command)
     {
@@ -153,6 +154,7 @@ public class HulDataController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [AllowAnonymous]
     [HttpPost("UpdateScreenCols")]
     public async Task<object> GetInsertScreenCols([FromBody] GetScreendata command)
     {

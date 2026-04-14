@@ -685,7 +685,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             var parameters = new DynamicParameters();
             parameters.Add("@Flag", "GETDATA");
             parameters.Add("@screenid", command.tableid);
-            parameters.Add("@USERID", UserContextAccessor.UserId);
+            parameters.Add("@USERID", command.userid);
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
 
@@ -719,7 +719,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@Flag", "INSERTDATA");
             parameters.Add("@screenid", command.tableid);
             parameters.Add("@columnid", command.columnid);
-            parameters.Add("@USERID", UserContextAccessor.UserId);
+            parameters.Add("@USERID", command.userid);
 
             var result = await _db.QueryAsync<object>(StoredProcedures.AllocationRepo.stp_HUL_COL, parameters);
 
