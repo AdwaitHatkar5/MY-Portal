@@ -326,9 +326,9 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         {
             var cell = worksheet.Cell(1, col + 1);
             cell.Value = dt.Columns[col].ColumnName;
-            cell.Style.Font.Bold = true;
+            cell.Style.Font.Bold = false;
             cell.Style.Fill.BackgroundColor = XLColor.White;
-            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Left;
         }
 
         // ✅ Add Rows
@@ -357,7 +357,6 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
 
                     // ✅ Force NUMBER
                     case "PlannedArea":
-                    case "NoOfWP":
                         if (double.TryParse(rawValue.ToString(), out double num))
                             cell.Value = num;
                         else
