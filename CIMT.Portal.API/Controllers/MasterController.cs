@@ -7,6 +7,9 @@ using ExcelDataReader;
 using System.Data;
 using System.Text;
 using CIMT.Portal.Domain.Common;
+using CsvHelper;
+using CsvHelper.Configuration;
+using System.Globalization;
 
 namespace CIMT.Portal.API.Controllers;
 
@@ -98,19 +101,38 @@ public class MasterController(IServiceManager serviceManager,
             Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
 
             DataTable dt;
+            string ext = Path.GetExtension(file.FileName).ToLower();
 
             using (var stream = file.OpenReadStream())
-            using (var reader = ExcelReaderFactory.CreateReader(stream))
             {
-                var result = reader.AsDataSet(new ExcelDataSetConfiguration
+                if (ext == ".csv")
                 {
-                    ConfigureDataTable = _ => new ExcelDataTableConfiguration
+                    using var reader = new StreamReader(stream);
+                    using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
+                    using var dr = new CsvDataReader(csv);
+                    dt = new DataTable();
+                    dt.Load(dr);
+                }
+                else if (ext == ".xls")
+                {
+                    using var reader = ExcelReaderFactory.CreateBinaryReader(stream);
+                    dt = reader.AsDataSet(new ExcelDataSetConfiguration
                     {
-                        UseHeaderRow = true
-                    }
-                });
-
-                dt = result.Tables[0];
+                        ConfigureDataTable = _ => new ExcelDataTableConfiguration { UseHeaderRow = true }
+                    }).Tables[0];
+                }
+                else if (ext == ".xlsx")
+                {
+                    using var reader = ExcelReaderFactory.CreateOpenXmlReader(stream);
+                    dt = reader.AsDataSet(new ExcelDataSetConfiguration
+                    {
+                        ConfigureDataTable = _ => new ExcelDataTableConfiguration { UseHeaderRow = true }
+                    }).Tables[0];
+                }
+                else
+                {
+                    return BadRequest("Only .xls, .xlsx or .csv files are supported.");
+                }
             }
 
             // Convert object columns to string
@@ -160,6 +182,67 @@ public class MasterController(IServiceManager serviceManager,
                 }
             }
 
+            if (!dt.Columns.Contains("ProjectCode"))
+                dt.Columns.Add("ProjectCode");
+
+            // ✅ Step 3 — YEH NAYA CODE YAHAN DAALO (stringColumns ke baad, validation se pehle)
+            string[] dateOnlyColumns = { "Date" };
+            string[] dateTimeColumns = { "Time stamp(Image)", "Time stamp of submission" };
+
+            foreach (string colName in dateOnlyColumns)
+            {
+                if (dt.Columns.Contains(colName))
+                {
+                    DataColumn newCol = new DataColumn(colName + "_temp", typeof(DateTime));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        if (row[colName] != DBNull.Value && !string.IsNullOrEmpty(row[colName].ToString()))
+                        {
+                            if (DateTime.TryParseExact(row[colName].ToString(), "dd-MM-yyyy",
+                                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
+                                row[newCol] = parsed;
+                            else
+                                row[newCol] = DBNull.Value;
+                        }
+                        else row[newCol] = DBNull.Value;
+                    }
+
+                    int ordinal = dt.Columns[colName].Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(colName);
+                    newCol.ColumnName = colName;
+                }
+            }
+
+            foreach (string colName in dateTimeColumns)
+            {
+                if (dt.Columns.Contains(colName))
+                {
+                    DataColumn newCol = new DataColumn(colName + "_temp", typeof(DateTime));
+                    dt.Columns.Add(newCol);
+
+                    foreach (DataRow row in dt.Rows)
+                    {
+                        if (row[colName] != DBNull.Value && !string.IsNullOrEmpty(row[colName].ToString()))
+                        {
+                            if (DateTime.TryParseExact(row[colName].ToString(),
+                                new[] { "dd-MM-yyyy HH:mm", "dd-MM-yyyy HH:mm:ss" },
+                                CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
+                                row[newCol] = parsed;
+                            else
+                                row[newCol] = DBNull.Value;
+                        }
+                        else row[newCol] = DBNull.Value;
+                    }
+
+                    int ordinal = dt.Columns[colName].Ordinal;
+                    newCol.SetOrdinal(ordinal);
+                    dt.Columns.Remove(colName);
+                    newCol.ColumnName = colName;
+                }
+            }
             if (!dt.Columns.Contains("Record ID"))
                 return BadRequest("Fields mismatch in Excel file.");
 
