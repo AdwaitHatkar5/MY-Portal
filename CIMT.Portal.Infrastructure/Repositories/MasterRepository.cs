@@ -116,45 +116,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         foreach (DataRow row in dt.Rows)
         {
             var parameters = new DynamicParameters();
-            /* -- This HUL Plan File we receive from Team --
-            parameters.Add("@stateCode", row["State Code"]?.ToString());
-            parameters.Add("@stateName", row["State Name"]?.ToString());
-            parameters.Add("@DistrictCode", row["District Code"]?.ToString());
-            parameters.Add("@DistrictName", row["District Name"]?.ToString());
-            parameters.Add("@CddCode", row["Tehsil Code"]?.ToString());
-            parameters.Add("@Tehsil", row["Tehsil Name"]?.ToString());
-            parameters.Add("@VillageCode", row["Village Code"]?.ToString());
-            parameters.Add("@VillageName", row["Village Name"]?.ToString());
-            parameters.Add("@NoOfPrints", row["No.Of WP"]?.ToString());
-            parameters.Add("@VRI", row["VRI"]?.ToString());
-            parameters.Add("@WCC", row["WCC"]?.ToString());
-            parameters.Add("@PlanType", row["PlanType"]?.ToString());
-            parameters.Add("@Latitude", row["Latitude"]?.ToString());
-            parameters.Add("@Longitude", row["Longitude"]?.ToString());
-            parameters.Add("@AdditionalInfo", row["AdditionalInfo"]?.ToString());
-            parameters.Add("@TypeOfProject", row["Type of Project"]?.ToString());
-            parameters.Add("@DO_Number", row["DO Number"]?.ToString());
-            parameters.Add("@ProjectName", row["Project Code"]?.ToString());
-            parameters.Add("@Vendor", row["Vendor"]?.ToString());
-            parameters.Add("@Imei", row["Imei"]?.ToString());
-            parameters.Add("@ogAddType", row["OG-Add Type"]?.ToString());
 
-            DateTime startDate;
-            if (DateTime.TryParse(row["Start Date"]?.ToString(), out startDate))
-                parameters.Add("@StartDate", startDate);
-            else
-                parameters.Add("@StartDate", null);
-
-            DateTime endDate;
-            if (DateTime.TryParse(row["End Date"]?.ToString(), out endDate))
-                parameters.Add("@EndDate", endDate);
-            else
-                parameters.Add("@EndDate", null);
-
-            parameters.Add("@GPCode", row["GPCode"]?.ToString());
-            parameters.Add("@VillageType", row["VillageType"]?.ToString());
-            parameters.Add("@artworkId", row["artworkId"]?.ToString());
-            */
             parameters.Add("@Planned", row["Planned"]?.ToString());
             parameters.Add("@GISCode", row["GIS Code"]?.ToString());
             parameters.Add("@AdvertisementType", row["Advertisement Type"]?.ToString());
@@ -365,7 +327,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             var cell = worksheet.Cell(1, col + 1);
             cell.Value = dt.Columns[col].ColumnName;
             cell.Style.Font.Bold = true;
-            cell.Style.Fill.BackgroundColor = XLColor.LightBlue;
+            cell.Style.Fill.BackgroundColor = XLColor.White;
             cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
         }
 
@@ -374,8 +336,38 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         {
             for (int col = 0; col < dt.Columns.Count; col++)
             {
-                worksheet.Cell(row + 2, col + 1).Value =
-                    dt.Rows[row][col] == DBNull.Value ? "" : dt.Rows[row][col]?.ToString();
+                var cell = worksheet.Cell(row + 2, col + 1);
+                var colName = dt.Columns[col].ColumnName;
+                var rawValue = dt.Rows[row][col];
+
+                if (rawValue == DBNull.Value || rawValue == null)
+                {
+                    cell.Value = "";
+                    continue;
+                }
+
+                switch (colName)
+                {
+                    // ✅ Force TEXT — leading zeros/dashes preserved
+                    case "PlanDate":
+                    case "EndDate":
+                        cell.Value = rawValue.ToString();
+                        cell.Style.NumberFormat.Format = "@";
+                        break;
+
+                    // ✅ Force NUMBER
+                    case "PlannedArea":
+                    case "NoOfWP":
+                        if (double.TryParse(rawValue.ToString(), out double num))
+                            cell.Value = num;
+                        else
+                            cell.Value = rawValue.ToString();
+                        break;
+
+                    default:
+                        cell.Value = rawValue.ToString();
+                        break;
+                }
             }
         }
 
