@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "CIMT.Portal.Domain/1.0.0": {
+        "runtime": {
+          "CIMT.Portal.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CIMT.Portal.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
