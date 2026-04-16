@@ -371,9 +371,9 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         }
 
         // ✅ Add summary row at bottom
-        int summaryRow = dt.Rows.Count + 2;
+        //int summaryRow = dt.Rows.Count + 2;
         //worksheet.Cell(summaryRow, 1).Value = $"Total Records: {dt.Rows.Count}";
-        worksheet.Cell(summaryRow, 1).Style.Font.Bold = true;
+        //worksheet.Cell(summaryRow, 1).Style.Font.Bold = true;
 
         worksheet.Columns().AdjustToContents();
 
