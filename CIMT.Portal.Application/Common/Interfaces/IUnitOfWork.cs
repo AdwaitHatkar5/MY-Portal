@@ -15,6 +15,6 @@ public interface IUnitOfWork
     IMasterRepository MasterRepository { get; }
     IDashboardRepository DashboardRepository { get; }
     IAllocationRepository AllocationRepository { get; }
-
     IProjectRepository ProjectRepository { get; }
+    ICimtPrintsRepository CimtPrintsRepository { get; }
 }

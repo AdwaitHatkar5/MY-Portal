@@ -15,7 +15,6 @@ public interface IServiceManager
     IMasterService MasterService { get; }
     IDashboardService DashboardService { get; }
     IAllocationService AllocationService { get; }
-
     IProjectService ProjectService { get; }
-
+    ICimtPrintsService CimtPrintsService { get; }
 }

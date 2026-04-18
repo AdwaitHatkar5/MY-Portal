@@ -90,6 +90,7 @@ public record GetHULPrints
     public string? Remark3 { get; set; }
     public string? Remark4 { get; set; }
     public string? Penalty { get; set; }
+    public string? IsRework { get; set; }
     public string? Status { get; set; }
     public string? VillageCode { get; set; }
 }

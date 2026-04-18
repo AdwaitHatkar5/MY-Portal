@@ -111,6 +111,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
     /// </summary>
     /// <param name="command"></param>
     /// <returns></returns>
+    
     public async Task<object> GetPrintsListData(GetPrintsDataCommand command)
     {
         try
@@ -150,6 +151,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    #region Prints Artwork
     // This function is used to update the artwork name in prints list data.
     public async Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command)
     {
@@ -175,10 +177,9 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
-
+    #endregion
     ///**HUl Related Data functions are mentioned Below**///
-    /// 
-    /// 
+    #region HUL-REMARKS
     public async Task<object> UploadHulRemarks(DataTable dt)
     {
         try
@@ -223,6 +224,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
+    #endregion
     /// <summary>
     /// This function gets the data based on inputs of flags.
     /// </summary>
@@ -430,6 +432,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@REMARK3", item.Remark3);
                 parameters.Add("@REMARK4", item.Remark4);
                 parameters.Add("@PENALTY", item.Penalty);
+                parameters.Add("@IsRework", item.IsRework);
                 parameters.Add("@USERID", UserContextAccessor.UserId);
                 parameters.Add("@Status", item.Status);
                 parameters.Add("@VillageCode", item.VillageCode);
@@ -529,6 +532,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             parameters.Add("@REMARK2", command.Remark2);
             parameters.Add("@REMARK3", command.Remark3);
             parameters.Add("@REMARK4", command.Remark4);
+            parameters.Add("@IsRework", command.IsRework);
             parameters.Add("@PENALTY", command.Penalty);
             parameters.Add("@USERID", UserContextAccessor.UserId);
             parameters.Add("@Status", command.Status);
@@ -564,6 +568,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@REMARK3", item.Remark3);
                 parameters.Add("@REMARK4", item.Remark4);
                 parameters.Add("@PENALTY", item.Penalty);
+                parameters.Add("@IsRework", item.IsRework);
                 parameters.Add("@USERID", UserContextAccessor.UserId);
                 parameters.Add("@Status", item.Status);
                 parameters.Add("@VillageCode", item.VillageCode);

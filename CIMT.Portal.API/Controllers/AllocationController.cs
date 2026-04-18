@@ -64,8 +64,9 @@ public class AllocationController(IServiceManager serviceManager,
         }
     }
     [HttpPost("GetPrintsData")]
-    public async Task<object> GetPrintsData_CIMT([FromBody] GetPrintsDataCommand command)
+    public async Task<object> GetPrintsData([FromBody] GetPrintsDataCommand command)
     {
+        //Get the village and prints for DAT.
         try
         {
             var result = await _serviceManager.AllocationService.GetPrintsData(command);
@@ -79,6 +80,7 @@ public class AllocationController(IServiceManager serviceManager,
     [HttpPost("GetPrintsListData")]
     public async Task<object> GetPrintsListData([FromBody] GetPrintsDataCommand command)
     {
+        //Get the artwork, remarks and imei.
         try
         {
             var result = await _serviceManager.AllocationService.GetPrintsListData(command);
@@ -93,6 +95,7 @@ public class AllocationController(IServiceManager serviceManager,
     [HttpPost("UpdatePrintsArtwork")]
     public async Task<object> UpdatePrintsArtwork([FromBody] List<GetArtworkCommand> command)
     {
+        //This updates artworks for each print.
         try
         {
             var result = await _serviceManager.AllocationService.UpdatePrintsArtwork(command);
@@ -106,6 +109,7 @@ public class AllocationController(IServiceManager serviceManager,
     [HttpPost("PostPrintsData")]
     public async Task<object> PostPrintsData([FromBody] List<PostPrintsDataCommand> command)
     {
+        //This updates status and remarks.
         try
         {
             var result = await _serviceManager.AllocationService.PostPrintsData(command);
