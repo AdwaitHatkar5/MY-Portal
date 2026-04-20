@@ -14,5 +14,5 @@ public interface ICimtPrintsService
 {
     Task<object> UploadCimtRemarks(DataTable dt);
 
-    Task<object> ManageCimtRemarks(GetRemarksCommand command);
+    Task<object> ManageCimtRemarks(GetCimtRemarksCommand command);
 }

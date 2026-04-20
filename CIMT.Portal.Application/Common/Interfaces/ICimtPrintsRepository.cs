@@ -13,5 +13,5 @@ namespace CIMT.Portal.Application.Common.Interfaces;
 public interface ICimtPrintsRepository
 {
     Task<object> UploadCimtRemarks(DataTable dt);
-    Task<object> ManageCimtRemarks(GetRemarksCommand command);
+    Task<object> ManageCimtRemarks(GetCimtRemarksCommand command);
 }

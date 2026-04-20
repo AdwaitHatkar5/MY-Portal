@@ -41,12 +41,12 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
             return null;
         }
     }
-    public async Task<object> ManageCimtRemarks(GetRemarksCommand command)
+    public async Task<object> ManageCimtRemarks(GetCimtRemarksCommand command)
     {
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@ProjectCode", command.PageCode ?? (object)string.Empty);
+            parameters.Add("@ProjectCode", command.ProjectCode ?? (object)string.Empty);
             parameters.Add("@Remarks", command.Remarks ?? (object)DBNull.Value);
             parameters.Add("@Type", command.Type ?? (object)DBNull.Value);
             parameters.Add("@ID", command.RemarkID ?? (object)DBNull.Value);

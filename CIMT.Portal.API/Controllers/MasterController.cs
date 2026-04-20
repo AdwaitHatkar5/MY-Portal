@@ -620,7 +620,7 @@ public class MasterController(IServiceManager serviceManager,
         }
     }
     [HttpPost("ManageCimtRemarks")]
-    public async Task<object> ManageCimtRemarks([FromBody] GetRemarksCommand command)
+    public async Task<object> ManageCimtRemarks([FromBody] GetCimtRemarksCommand command)
     {
         try
         {

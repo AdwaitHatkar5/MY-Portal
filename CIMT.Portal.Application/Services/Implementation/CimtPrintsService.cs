@@ -16,7 +16,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-    public async Task<object> ManageCimtRemarks(GetRemarksCommand command)
+    public async Task<object> ManageCimtRemarks(GetCimtRemarksCommand command)
     {
 
         var result = await _unitOfWork.CimtPrintsRepository.ManageCimtRemarks(command);
