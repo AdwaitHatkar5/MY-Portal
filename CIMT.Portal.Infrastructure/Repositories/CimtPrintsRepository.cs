@@ -31,7 +31,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 parameters.Add("@ProjectCode", row["ProjectCode"]?.ToString());
                 parameters.Add("@loginID", UserContextAccessor.UserId);
                 parameters.Add("@Flag", "11");//Upload new Remarks
-                result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
+                result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
             }
             return result;
         }
@@ -63,7 +63,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "Delete" => "10"
             };
             parameters.Add("@LoginID", UserContextAccessor.UserId);
-            var result = await _db.QueryAsync<object>(StoredProcedures.HULDataRepo.stp_HulRemarks, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
             return result;
         }
         catch (Exception ex)

@@ -545,8 +545,6 @@ public class MasterController(IServiceManager serviceManager,
             Files = uploadedFiles
         });
     }
-
-
     [HttpPost("GetDropdown")]
     public async Task<IActionResult> GetDropdown([FromBody] DropdownRequest request)
     {

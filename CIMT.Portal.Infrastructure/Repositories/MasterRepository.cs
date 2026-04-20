@@ -172,14 +172,13 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@Url", row["File"]?.ToString());
             parameters.Add("@Flag", "1");
 
-            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
 
             return result;
         }
         var obj = "Data is not inserted properly";
         return obj;
     }
-
 
     public async Task ConfirmUpload(int flag)
     {

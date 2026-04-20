@@ -33,8 +33,9 @@ public static class StoredProcedures
         public const string Insert_HUL_Prints = "Insert_HUL_Prints";
         public const string stp_Summary_Details = "stp_Summary_Details";
         public const string stp_AuditDump_HUL = "stp_AuditDump_HUL";
-
         public const string stp_GetDropdownData = "stp_GetDropdownData";
+        public const string stp_ArtworkDataUpload = "stp_ArtworkDataUpload";
+        public const string stp_AuditRemarks = "stp_AuditRemarks";
 
     }
 
