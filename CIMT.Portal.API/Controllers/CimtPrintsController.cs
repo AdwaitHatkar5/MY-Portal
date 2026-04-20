@@ -14,5 +14,5 @@ namespace CIMT.Portal.API.Controllers;
 public class CimtPrintsController(IServiceManager serviceManager,
     IServiceProvider serviceProvider) : BaseApiController(serviceProvider)
 {
-    
+    private readonly IServiceManager _serviceManager = serviceManager;
 }

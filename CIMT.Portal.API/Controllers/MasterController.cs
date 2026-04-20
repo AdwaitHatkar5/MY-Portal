@@ -566,7 +566,72 @@ public class MasterController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("UploadCimtRemarks")]
+    public async Task<object> UploadCimtRemarks(IFormFile file)
+    {
+        try
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("File not uploaded.");
 
+            DataTable dt = new DataTable();
+            int dataValid = 0;
+            bool headerRead = false;
 
+            using (var stream = file.OpenReadStream())
+            using (var reader = new StreamReader(stream))
+            {
+                while (!reader.EndOfStream)
+                {
+                    var line = await reader.ReadLineAsync();
+                    var values = line.Split('\t');
 
+                    if (!headerRead)
+                    {
+                        foreach (var col in values)
+                            dt.Columns.Add(col.Trim());
+
+                        headerRead = true;
+                    }
+                    else
+                    {
+                        dt.Rows.Add(values);
+                    }
+                }
+            }
+
+            // ✅ Validate Required Column
+            foreach (DataColumn dr in dt.Columns)
+            {
+                if (dr.ColumnName == "Remarks_Name")
+                {
+                    dataValid = 1;
+                    break;
+                }
+            }
+
+            if (dataValid != 1)
+                return BadRequest("Fields mismatch in Excel file.");
+
+            var result = await _serviceManager.CimtPrintsService.UploadCimtRemarks(dt);
+            return result;
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+    [HttpPost("ManageCimtRemarks")]
+    public async Task<object> ManageCimtRemarks([FromBody] GetRemarksCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPrintsService.ManageCimtRemarks(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

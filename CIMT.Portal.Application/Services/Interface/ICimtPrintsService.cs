@@ -12,4 +12,7 @@ namespace CIMT.Portal.Application.Services.Interface;
 
 public interface ICimtPrintsService
 {
+    Task<object> UploadCimtRemarks(DataTable dt);
+
+    Task<object> ManageCimtRemarks(GetRemarksCommand command);
 }

@@ -102,7 +102,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
-
+    #region HUL Remarks
     public async Task<object> UploadHulRemarks(DataTable dt)
     {
 
@@ -127,6 +127,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
 
         return Result<object>.Success(result);
     }
+    #endregion
     public async Task<object> HULPlanAllocation(List<GetHulDataCommand> command)
     {
 
@@ -340,6 +341,7 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+    #region HUL REPORTS
     public async Task<object> GetUserAllocationdata()
     {
 
@@ -381,4 +383,5 @@ public class AllocationService(IUnitOfWork unitOfWork) : IAllocationService
         return Result<object>.Success(result);
 
     }
+    #endregion
 }

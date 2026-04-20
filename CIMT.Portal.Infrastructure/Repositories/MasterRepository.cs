@@ -68,6 +68,10 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
     }
     public async Task<string> UploadProjectExcel(DataTable dt)
     {
+        var param = new DynamicParameters();
+        param.Add("@Flag", "RMVHULPR"); //Removed the previous temp data which was not cleared.
+        await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, param);
+
         foreach (DataRow row in dt.Rows)
         {
             var parameters = new DynamicParameters();
@@ -113,10 +117,14 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
     }
     public async Task<object> UploadHulPlan(DataTable dt)
     {
+
+        var param = new DynamicParameters();
+        param.Add("@Flag", "RMVHULPL"); //Removed the previous temp data which was not cleared.
+        await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, param);
+
         foreach (DataRow row in dt.Rows)
         {
             var parameters = new DynamicParameters();
-
             parameters.Add("@Planned", row["Planned"]?.ToString());
             parameters.Add("@GISCode", row["GIS Code"]?.ToString());
             parameters.Add("@AdvertisementType", row["Advertisement Type"]?.ToString());
@@ -144,8 +152,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@VillagePopulation", row["Village Population"]?.ToString());
             parameters.Add("@UserID", UserContextAccessor.UserId);
             parameters.Add("@Flag", "HULTEMP");
-            var result = await _db
-            .QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ProjectDataUpload, parameters);
         }
         var obj = "Data is not inserted properly";
         return obj;

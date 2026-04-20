@@ -15,4 +15,30 @@ namespace CIMT.Portal.Application.Services.Implementation;
 public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+
+    public async Task<object> ManageCimtRemarks(GetRemarksCommand command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.ManageCimtRemarks(command);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for ManageHulRemarks API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+
+    public async Task<object> UploadCimtRemarks(DataTable dt)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.UploadCimtRemarks(dt);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for UploadHulRemarks API.");
+        }
+
+        return Result<object>.Success(result);
+    }
 }

@@ -70,7 +70,6 @@ public class HulDataController(IServiceManager serviceManager,
         {
             throw;
         }
-
     }
     [HttpPost("ManageHulRemarks")]
     public async Task<object> ManageHulRemarks([FromBody] GetRemarksCommand command)
