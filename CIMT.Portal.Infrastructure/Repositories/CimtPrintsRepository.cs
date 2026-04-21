@@ -46,7 +46,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@ProjectCode", command.ProjectCode ?? (object)string.Empty);
+            parameters.Add("@ProjectCode", command.ProjectCode ?? (object)DBNull.Value);
             parameters.Add("@Remarks", command.Remarks ?? (object)DBNull.Value);
             parameters.Add("@Type", command.Type ?? (object)DBNull.Value);
             parameters.Add("@ID", command.RemarkID ?? (object)DBNull.Value);
@@ -60,9 +60,12 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "Create" => "6",
                 "Getdata" => "7",
                 "Update" => "8",
-                "Delete" => "10"
+                "InActive" => "10",
+                "Active" => "11"
             };
+            parameters.Add("@Flag", check);
             parameters.Add("@LoginID", UserContextAccessor.UserId);
+            Console.Write(parameters);
             var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
             return result;
         }
