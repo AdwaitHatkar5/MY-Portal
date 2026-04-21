@@ -276,7 +276,6 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
                 row[kvp.Key] = kvp.Value ?? DBNull.Value;
             dt.Rows.Add(row);
         }
-
         return dt;
     }
     private byte[] ConvertDataTableToZip(DataTable dt)
@@ -297,7 +296,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
                 DataTable chunk = GetDataTableChunk(dt, startRow, endRow);
 
                 // ✅ Convert chunk to Excel bytes
-                byte[] excelBytes = ConvertChunkToExcel(chunk, fileIndex + 1, totalFiles);
+                byte[] excelBytes = ConvertChunkToExcel(chunk);
 
                 // ✅ Add Excel file to ZIP
                 var fileName = $"HUL_SuccessPlan_Part_" +
@@ -322,10 +321,10 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         return chunk;
     }
 
-    private byte[] ConvertChunkToExcel(DataTable dt, int partNumber, int totalParts)
+    private byte[] ConvertChunkToExcel(DataTable dt)
     {
         using var workbook = new XLWorkbook();
-        var worksheet = workbook.Worksheets.Add($"Part {partNumber} of {totalParts}");
+        var worksheet = workbook.Worksheets.Add($"Sheet1");
 
         // ✅ Add Headers
         for (int col = 0; col < dt.Columns.Count; col++)
@@ -407,34 +406,22 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         DataTable dt = ConvertToDataTable(result);
         return ConvertDataTableToZip_Dump(dt);
     }
-
     private byte[] ConvertDataTableToZip_Dump(DataTable dt)
     {
-        //const int rowsPerFile = 900;
-        int totalRows = dt.Rows.Count - 1;
+        int totalRows = dt.Rows.Count;
 
         using var zipStream = new MemoryStream();
         using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create, true))
         {
-            for (int fileIndex = 0; fileIndex < totalRows; fileIndex++)
-            {
-                /* int startRow = fileIndex * rowsPerFile;
-                 int endRow = Math.Min(startRow + rowsPerFile, totalRows);
+            // ✅ Convert chunk to Excel bytes
+            byte[] excelBytes = ConvertChunkToExcel(dt);
 
-                 // ✅ Get chunk of 900 rows
-                 DataTable chunk = GetDataTableChunk(dt, startRow, endRow);*/
+            // ✅ Add Excel file to ZIP
+            var fileName = $"HUL_SuccessPlan_Part_" + $"Rows_{DateTime.Now:ddMMMyyyy_HHmmss}" + ".xlsx";
 
-                // ✅ Convert chunk to Excel bytes
-                byte[] excelBytes = ConvertChunkToExcel(dt, fileIndex + 1, totalRows);
-
-                // ✅ Add Excel file to ZIP
-                var fileName = $"HUL_SuccessPlan_Part_" +
-                               $"Rows_{DateTime.Now:ddMMMyyyy_HHmmss}_{fileIndex + 1}" + ".xlsx";
-
-                var zipEntry = archive.CreateEntry(fileName, CompressionLevel.Fastest);
-                using var entryStream = zipEntry.Open();
-                entryStream.Write(excelBytes, 0, excelBytes.Length);
-            }
+            var zipEntry = archive.CreateEntry(fileName, CompressionLevel.Fastest);
+            using var entryStream = zipEntry.Open();
+            entryStream.Write(excelBytes, 0, excelBytes.Length);
         }
 
         return zipStream.ToArray();
