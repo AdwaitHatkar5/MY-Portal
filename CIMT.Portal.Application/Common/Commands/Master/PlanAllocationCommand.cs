@@ -43,6 +43,9 @@ public record PostPrintsDataCommand
     public string? artworkname { get; set; }
     public string? Canid { get; set; }
     public string? RemarksNew { get; set; }
+    public string? Remark1 { get; set; }
+    public string? Remark2 { get; set; }
+    public string? Remark3 { get; set; }
 
 }
 public record GetHulDataCommand

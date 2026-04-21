@@ -21,7 +21,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.ManageCimtRemarks(command);
 
-        if (result is null)
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for ManageHulRemarks API.");
         }
@@ -34,9 +34,57 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.UploadCimtRemarks(dt);
 
-        if (result is null)
+        if (result is null || result.ToString() == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for UploadHulRemarks API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> CimtPrintsApproval(CimtPrintsCommandApproval command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsApproval(command);
+
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> UpdateCimtPrintsApproval(List<CimtPrintsCommandApproval> command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsApproval(command);
+
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> CimtPrintsRejected(CimtPrintsCommandRejected command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsRejected(command);
+
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> UpdateCimtPrintsRejected(List<CimtPrintsCommandRejected> command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsRejected(command);
+
+        if (result is null || result.ToString() == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
         }
 
         return Result<object>.Success(result);

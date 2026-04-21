@@ -14,4 +14,8 @@ public interface ICimtPrintsRepository
 {
     Task<object> UploadCimtRemarks(DataTable dt);
     Task<object> ManageCimtRemarks(GetCimtRemarksCommand command);
+    Task<object> CimtPrintsApproval(CimtPrintsCommandApproval command);
+    Task<object> UpdateCimtPrintsApproval(List<CimtPrintsCommandApproval> command);
+    Task<object> CimtPrintsRejected(CimtPrintsCommandRejected command);
+    Task<object> UpdateCimtPrintsRejected(List<CimtPrintsCommandRejected> command);
 }

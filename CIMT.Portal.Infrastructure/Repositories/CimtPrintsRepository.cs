@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Data;
 using CIMT.Portal.Domain.Common;
 using DocumentFormat.OpenXml.Office2010.CustomUI;
+using System.Reflection.Metadata;
 
 namespace CIMT.Portal.Infrastructure.Repositories;
 
@@ -61,7 +62,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "Getdata" => "7",
                 "Update" => "8",
                 "InActive" => "10",
-                "Active" => "11"
+                "Active" => "12"
             };
             parameters.Add("@Flag", check);
             parameters.Add("@LoginID", UserContextAccessor.UserId);
@@ -73,6 +74,156 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
         {
             Console.WriteLine(ex);
             return ex;
+        }
+    }
+    #endregion
+    #region CIMT-AUDIT-APVL 
+    public async Task<object> CimtPrintsApproval(CimtPrintsCommandApproval command)
+    {
+        try
+        {
+            var result = new object();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectCode?.ToString());
+            parameters.Add("@StateCode", command.StateCode?.ToString());
+            parameters.Add("@DistrictCode", command.DistrictCode?.ToString());
+            parameters.Add("@CddCode", command.CddCode?.ToString());
+            parameters.Add("@PlanCode", command.PlanCode?.ToString());
+            string? check = command.Flag.ToString() ?? "" switch
+            {
+                "Projects" => "1",
+                "AuditProjects" => "14",
+                "States" => "2",
+                "Plans" => "9",
+                "District" => "3",
+                "Tehsil" => "4",
+                "ViewPrints" => "5",
+                "DATRMKDONE" => "DATRMKDONE",
+                "RMK3DONE" => "RMK3DONE",
+                "RMK2DONE" => "RMK2DONE",
+                "RMK1DONE" => "RMK1DONE",
+                "RMKSHOW1" => "RMKSHOW1",
+                "RMKSHOW2" => "RMKSHOW2",
+                "RMKSHOW3" => "RMKSHOW3"
+
+            };
+            parameters.Add("@Flag", command.Flag?.ToString());
+            parameters.Add("@Status", command.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            //Console.WriteLine(ex);
+            return ex.ToString();
+        }
+    }
+    public async Task<object> UpdateCimtPrintsApproval(List<CimtPrintsCommandApproval> command)
+    {
+        try
+        {
+            var result = new object();
+
+            var parameters = new DynamicParameters();
+            foreach (var item in command)
+            {
+                parameters.Add("@ProjectCode", item.ProjectCode?.ToString());
+                parameters.Add("@StateCode", item.StateCode?.ToString());
+                parameters.Add("@DistrictCode", item.DistrictCode?.ToString());
+                parameters.Add("@CddCode", item.CddCode?.ToString());
+                parameters.Add("@PlanCode", item.PlanCode?.ToString());
+                string? check = item.Flag.ToString() ?? "" switch
+                {
+                    "REMARKSUPDATE" => "REMARKSUPDATE"
+                };
+                parameters.Add("@Flag", item.Flag?.ToString());
+                parameters.Add("@Status", item.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            //Console.WriteLine(ex);
+            return ex.ToString();
+        }
+    }
+    #endregion
+    #region CIMT-AUDIT-REJ
+    public async Task<object> CimtPrintsRejected(CimtPrintsCommandRejected command)
+    {
+        try
+        {
+            var result = new object();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectCode?.ToString());
+            parameters.Add("@StateCode", command.StateCode?.ToString());
+            parameters.Add("@DistrictCode", command.DistrictCode?.ToString());
+            parameters.Add("@CddCode", command.CddCode?.ToString());
+            parameters.Add("@PlanCode", command.PlanCode?.ToString());
+            string? check = command.Flag.ToString() ?? "" switch
+            {
+                "Projects" => "1",
+                "AuditProjects" => "14",
+                "States" => "2",
+                "District" => "3",
+                "Tehsil" => "4",
+                "Plans" => "9",
+                "ViewPrints" => "5",
+                "DATRMKDONE" => "DATRMKDONE",
+                "RMK3DONE" => "RMK3DONE",
+                "RMK2DONE" => "RMK2DONE",
+                "RMK1DONE" => "RMK1DONE",
+                "RMKSHOW1" => "RMKSHOW1",
+                "RMKSHOW2" => "RMKSHOW2",
+                "RMKSHOW3" => "RMKSHOW3"
+
+            };
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            //Console.WriteLine(ex);
+            return ex.ToString();
+        }
+    }
+    public async Task<object> UpdateCimtPrintsRejected(List<CimtPrintsCommandRejected> command)
+    {
+        try
+        {
+            var result = new object();
+
+            var parameters = new DynamicParameters();
+            foreach (var item in command)
+            {
+                parameters.Add("@ProjectCode", item.ProjectCode?.ToString());
+                parameters.Add("@StateCode", item.StateCode?.ToString());
+                parameters.Add("@DistrictCode", item.DistrictCode?.ToString());
+                parameters.Add("@CddCode", item.CddCode?.ToString());
+                parameters.Add("@PlanCode", item.PlanCode?.ToString());
+                string? check = item.Flag.ToString() ?? "" switch
+                {
+                    "REMARKSUPDATE" => "REMARKSUPDATE"
+                };
+                parameters.Add("@Status", item.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
+                parameters.Add("@REJVCODE", item.RefVillageCode?.ToString());
+                parameters.Add("@RefCanid", item.RefCanid?.ToString());
+                parameters.Add("@PENRMK", item.PenRemark?.ToString());//@PENRMK
+                parameters.Add("@USERID", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            //Console.WriteLine(ex);
+            return ex.ToString();
         }
     }
     #endregion
