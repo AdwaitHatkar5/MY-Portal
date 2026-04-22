@@ -108,7 +108,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "RMKSHOW3" => "RMKSHOW3"
 
             };
-            parameters.Add("@Flag", command.Flag?.ToString());
+            parameters.Add("@Flag", check?.ToString());
             parameters.Add("@Status", command.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
             parameters.Add("@USERID", UserContextAccessor.UserId);
             result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
@@ -138,7 +138,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 {
                     "REMARKSUPDATE" => "REMARKSUPDATE"
                 };
-                parameters.Add("@Flag", item.Flag?.ToString());
+                parameters.Add("@Flag", check?.ToString());
                 parameters.Add("@Status", item.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
                 parameters.Add("@USERID", UserContextAccessor.UserId);
                 result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
@@ -183,6 +183,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "RMKSHOW3" => "RMKSHOW3"
 
             };
+            parameters.Add("@Flag", check?.ToString());
             parameters.Add("@USERID", UserContextAccessor.UserId);
             result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditRemarks, parameters);
             return result;
@@ -211,6 +212,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 {
                     "REMARKSUPDATE" => "REMARKSUPDATE"
                 };
+                parameters.Add("@Flag", check?.ToString());
                 parameters.Add("@Status", item.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
                 parameters.Add("@REJVCODE", item.RefVillageCode?.ToString());
                 parameters.Add("@RefCanid", item.RefCanid?.ToString());
