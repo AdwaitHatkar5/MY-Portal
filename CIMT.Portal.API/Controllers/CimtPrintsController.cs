@@ -69,4 +69,61 @@ public class CimtPrintsController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("GetCimtPartialData")]
+    public async Task<object> CimtPrintsPartial([FromBody] CimtPrintsCommandPartial command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPrintsService.CimtPrintsPartial(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateCimtPartialData")]
+    public async Task<object> UpdateCimtPrintsPartial([FromBody] List<CimtPrintsCommandPartial> command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPrintsService.UpdateCimtPrintsPartial(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    /// <summary>
+    /// This is function for Hold --> Which will refered as PendingForClarification
+    /// </summary>
+    /// <param name="command"></param>
+    /// <returns></returns>
+    [HttpPost("GetCimtHoldData")]
+    public async Task<object> CimtPrintsHold([FromBody] CimtPrintsCommandHold command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPrintsService.CimtPrintsHold(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("UpdateCimtHoldData")]
+    public async Task<object> UpdateCimtPrintsHold([FromBody] List<CimtPrintsCommandHold> command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPrintsService.UpdateCimtPrintsHold(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

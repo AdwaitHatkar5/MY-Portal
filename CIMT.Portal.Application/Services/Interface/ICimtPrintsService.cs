@@ -18,4 +18,9 @@ public interface ICimtPrintsService
     Task<object> UpdateCimtPrintsApproval(List<CimtPrintsCommandApproval> command);
     Task<object> CimtPrintsRejected(CimtPrintsCommandRejected command);
     Task<object> UpdateCimtPrintsRejected(List<CimtPrintsCommandRejected> command);
+    Task<object> CimtPrintsPartial(CimtPrintsCommandPartial command);
+    Task<object> UpdateCimtPrintsPartial(List<CimtPrintsCommandPartial> command);
+    Task<object> CimtPrintsHold(CimtPrintsCommandHold command);
+    Task<object> UpdateCimtPrintsHold(List<CimtPrintsCommandHold> command);
+
 }

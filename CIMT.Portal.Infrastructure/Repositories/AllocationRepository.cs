@@ -96,7 +96,8 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
                 parameters.Add("@VillageCode", item.VillageCode ?? (object)DBNull.Value);
                 parameters.Add("@Flag", item.Flag ?? (object)DBNull.Value);
                 parameters.Add("@Canid", item.Canid ?? (object)DBNull.Value);
-                //parameters.Add("@REMARKVENDOR", item.RemarksNew ?? (object)DBNull.Value);
+                //parameters.Add("@REMARKVENDOR", item.RemarksNew ?? (object)DBNull.Value); 
+                parameters.Add("@Status", item.Status ?? (object)DBNull.Value);
                 parameters.Add("@Remark1", item.Remark1 ?? (object)DBNull.Value);
                 parameters.Add("@Remark2", item.Remark2 ?? (object)DBNull.Value);
                 parameters.Add("@Remark3", item.Remark3 ?? (object)DBNull.Value);

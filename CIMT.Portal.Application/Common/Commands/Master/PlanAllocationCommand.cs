@@ -46,6 +46,7 @@ public record PostPrintsDataCommand
     public string? Remark1 { get; set; }
     public string? Remark2 { get; set; }
     public string? Remark3 { get; set; }
+    public string? Status { get; set; }
 
 }
 public record GetHulDataCommand

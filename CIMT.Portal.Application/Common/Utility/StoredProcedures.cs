@@ -91,7 +91,8 @@ public static class StoredProcedures
     public static class CIMTViewPrints
     {
         public const string stp_AuditorDD_New = "stp_AuditorDD_New";
-
         public const string stp_AuditorRejectNew = "stp_AuditorRejectNew";
+        public const string stp_AuditorPartialNew = "stp_AuditorPartialNew";
+        public const string stp_AuditorCheckH = "stp_AuditorCheckH";
     }
 }

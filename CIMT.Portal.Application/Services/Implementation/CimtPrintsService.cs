@@ -21,7 +21,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.ManageCimtRemarks(command);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for ManageHulRemarks API.");
         }
@@ -34,7 +34,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.UploadCimtRemarks(dt);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for UploadHulRemarks API.");
         }
@@ -46,7 +46,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsApproval(command);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for CimtApproval API.");
         }
@@ -58,7 +58,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsApproval(command);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for CimtApproval API.");
         }
@@ -70,7 +70,7 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsRejected(command);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for CimtApproval API.");
         }
@@ -82,7 +82,55 @@ public class CimtPrintsService(IUnitOfWork unitOfWork) : ICimtPrintsService
 
         var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsRejected(command);
 
-        if (result is null || result.ToString() == "{object[0]}")
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> CimtPrintsPartial(CimtPrintsCommandPartial command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsPartial(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> UpdateCimtPrintsPartial(List<CimtPrintsCommandPartial> command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsPartial(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> CimtPrintsHold(CimtPrintsCommandHold command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.CimtPrintsHold(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for CimtApproval API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> UpdateCimtPrintsHold(List<CimtPrintsCommandHold> command)
+    {
+
+        var result = await _unitOfWork.CimtPrintsRepository.UpdateCimtPrintsHold(command);
+
+        if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for CimtApproval API.");
         }
