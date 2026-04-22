@@ -134,7 +134,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 parameters.Add("@REMARK1", item.Remark1?.ToString());
                 parameters.Add("@REMARK2", item.Remark2?.ToString());
                 parameters.Add("@REMARK3", item.Remark3?.ToString());
-                string? check = item.Flag.ToString() ?? "" switch
+                string? check = item.Flag.ToString() switch
                 {
                     "REMARKSUPDATE" => "REMARKSUPDATE"
                 };
@@ -166,7 +166,7 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
             parameters.Add("@DistrictCode", command.DistrictCode?.ToString());
             parameters.Add("@CddCode", command.CddCode?.ToString());
             parameters.Add("@PlanCode", command.PlanCode?.ToString());
-            string? check = command.Flag.ToString() ?? "" switch
+            string? check = command.Flag switch
             {
                 "Projects" => "1",
                 "AuditProjects" => "14",
