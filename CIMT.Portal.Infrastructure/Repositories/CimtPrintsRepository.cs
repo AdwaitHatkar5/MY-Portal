@@ -179,9 +179,11 @@ public class CimtPrintsRepository(ISqlDataAccess _db) : ICimtPrintsRepository
                 "RMK3DONE" => "RMK3DONE",
                 "RMK2DONE" => "RMK2DONE",
                 "RMK1DONE" => "RMK1DONE",
+                "PEN4DONE" => "PEN4DONE",
                 "RMKSHOW1" => "RMKSHOW1",
                 "RMKSHOW2" => "RMKSHOW2",
-                "RMKSHOW3" => "RMKSHOW3"
+                "RMKSHOW3" => "RMKSHOW3",
+                "RMKSHOW4" => "RMKSHOW4"
 
             };
             parameters.Add("@CANID", command.Canid?.ToString());
