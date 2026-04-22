@@ -88,4 +88,10 @@ public static class StoredProcedures
     {
         public const string stp_HulRemarks = "stp_HulRemarks";
     }
+    public static class CIMTViewPrints
+    {
+        public const string stp_AuditorDD_New = "stp_AuditorDD_New";
+
+        public const string stp_AuditorRejectNew = "stp_AuditorRejectNew";
+    }
 }
