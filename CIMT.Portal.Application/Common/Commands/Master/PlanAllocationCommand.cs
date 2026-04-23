@@ -139,3 +139,20 @@ public record GetScreendata
     public string? columnid { get; set; }
     public string? userid { get; set; }
 }
+public record GetArtworkDataCommand
+{
+    public string? User { get; set; }
+    public string? EntryType { get; set; }
+    public string? ID { get; set; }
+    public string? ProjectID { get; set; }
+    public string? ArtworkName { get; set; }
+    public string? SizeH { get; set; }
+    public string? SizeW { get; set; }
+    public string? Sqft { get; set; }
+    public string? language { get; set; }
+    public string? IsDisable { get; set; }
+    public string? ImageFile { get; set; }
+    public string? Flag { get; set; }
+    public string? role { get; set; }
+
+}

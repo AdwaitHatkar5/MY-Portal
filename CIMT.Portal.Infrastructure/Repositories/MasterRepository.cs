@@ -179,6 +179,32 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         var obj = "Data is not inserted properly";
         return obj;
     }
+    //Function to add new Artwork
+    public async Task<object> CimtManageArtwork(CimtPrintsCommandHold command)
+    {
+        try
+        {
+            var result = new object();
+
+            var parameters = new DynamicParameters();
+            parameters.Add("@ProjectCode", command.ProjectCode?.ToString());
+            parameters.Add("@StateCode", command.StateCode?.ToString());
+            parameters.Add("@DistrictCode", command.DistrictCode?.ToString());
+            parameters.Add("@CddCode", command.CddCode?.ToString());
+            parameters.Add("@PlanCode", command.PlanCode?.ToString());
+            parameters.Add("@CANID", command.Canid?.ToString());
+            parameters.Add("@Flag", command.Flag?.ToString());
+            parameters.Add("@Status", command.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
+            parameters.Add("@USERID", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.CIMTViewPrints.stp_AuditorCheckH, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            //Console.WriteLine(ex);
+            return ex.ToString();
+        }
+    }
 
     public async Task ConfirmUpload(int flag)
     {
