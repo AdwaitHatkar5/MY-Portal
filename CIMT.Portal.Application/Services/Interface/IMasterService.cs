@@ -26,4 +26,6 @@ public interface IMasterService
     Task<object> GetDropdownData(string type);
     Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command);
     Task<byte[]> HULPrints_Dump();
+    Task<object> CimtManageArtwork(ArtworkManageCommand command);
+    Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command);
 }

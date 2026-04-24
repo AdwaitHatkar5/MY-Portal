@@ -91,7 +91,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             {
                 var parameters = new DynamicParameters();
                 parameters.Add("@ProjectCode", item.ProjectId ?? (object)string.Empty);
-                parameters.Add("@id", item.id ?? (object)DBNull.Value);
+                parameters.Add("@Userid", UserContextAccessor.UserId);
                 parameters.Add("@PlanCode", item.PlanCode ?? (object)DBNull.Value);
                 parameters.Add("@VillageCode", item.VillageCode ?? (object)DBNull.Value);
                 parameters.Add("@Flag", item.Flag ?? (object)DBNull.Value);
@@ -155,7 +155,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             return ex;
         }
     }
-    #region Prints Artwork
+    #region Update Artwork
     // This function is used to update the artwork name in prints list data.
     public async Task<object> UpdatePrintsArtwork(List<GetArtworkCommand> command)
     {

@@ -118,4 +118,24 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 
         return result;
     }
+
+    public async Task<object> CimtManageArtwork(ArtworkManageCommand command)
+    {
+
+        var result = await _unitOfWork.MasterRepository.CimtManageArtwork(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for UpdateHULPrintsData API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command)
+    {
+
+        var result = await _unitOfWork.MasterRepository.CimtArtwork_Export(command);
+
+        return result;
+    }
 }

@@ -632,4 +632,32 @@ public class MasterController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("ManageCimtArtworks")]
+    public async Task<object> CimtManageArtwork([FromBody] ArtworkManageCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.MasterService.CimtManageArtwork(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("CimtArtwork_Export")]
+    public async Task<object> CimtArtwork_Export(ArtworkManageCommand command)
+    {
+        try
+        {
+            var fileBytes = await _serviceManager.MasterService.CimtArtwork_Export(command);
+            var fileName = $"Artworks_File_{DateTime.Now:ddMMMyyyy_HHmmss}.zip";
+            return File(fileBytes, "application/zip", fileName);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+
+    }
 }

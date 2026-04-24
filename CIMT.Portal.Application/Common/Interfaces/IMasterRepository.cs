@@ -25,4 +25,7 @@ public interface IMasterRepository
     Task<byte[]> HULPrints_Dump();
     Task<IEnumerable<object>> GetDropdownData(string type);
     Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command);
+    Task<object> CimtManageArtwork(ArtworkManageCommand command);
+    Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command);
+
 }

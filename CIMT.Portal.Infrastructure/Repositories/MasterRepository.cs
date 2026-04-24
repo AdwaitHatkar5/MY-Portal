@@ -179,24 +179,26 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         var obj = "Data is not inserted properly";
         return obj;
     }
+    #region Artwork-Manage
     //Function to add new Artwork
-    public async Task<object> CimtManageArtwork(CimtPrintsCommandHold command)
+    public async Task<object> CimtManageArtwork(ArtworkManageCommand command)
     {
         try
         {
             var result = new object();
 
             var parameters = new DynamicParameters();
-            parameters.Add("@ProjectCode", command.ProjectCode?.ToString());
-            parameters.Add("@StateCode", command.StateCode?.ToString());
-            parameters.Add("@DistrictCode", command.DistrictCode?.ToString());
-            parameters.Add("@CddCode", command.CddCode?.ToString());
-            parameters.Add("@PlanCode", command.PlanCode?.ToString());
-            parameters.Add("@CANID", command.Canid?.ToString());
             parameters.Add("@Flag", command.Flag?.ToString());
-            parameters.Add("@Status", command.Status?.ToString()); //APPROVE,REJECT,RAW,PARTIAL
-            parameters.Add("@USERID", UserContextAccessor.UserId);
-            result = await _db.QueryAsync<object>(StoredProcedures.CIMTViewPrints.stp_AuditorCheckH, parameters);
+            parameters.Add("@Artworkid", command.Artworkid?.ToString());
+            parameters.Add("@Projectid", command.Projectid?.ToString());
+            parameters.Add("@ArtworkName", command.ArtworkName?.ToString());
+            parameters.Add("@SizeH", command.SizeH?.ToString());
+            parameters.Add("@SizeW", command.SizeW?.ToString());
+            parameters.Add("@SqFt", command.SqFt?.ToString());
+            parameters.Add("@Language", command.Language?.ToString());
+            parameters.Add("@Imagefile", command.Imagefile?.ToString());
+            parameters.Add("@user", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_Manage_Artwork, parameters);
             return result;
         }
         catch (Exception ex)
@@ -205,7 +207,23 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             return ex.ToString();
         }
     }
-
+    public async Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", command.Flag?.ToString());
+            parameters.Add("@user", UserContextAccessor.UserId);
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_Manage_Artwork, parameters);
+            DataTable dt = ConvertToDataTable(result);
+            return ConvertDataTableToZip_Dump(dt);
+        }
+        catch (Exception ex)
+        {
+            throw;
+        }
+    }
+    #endregion
     public async Task ConfirmUpload(int flag)
     {
         var parameters = new DynamicParameters();

@@ -36,6 +36,7 @@ public static class StoredProcedures
         public const string stp_GetDropdownData = "stp_GetDropdownData";
         public const string stp_ArtworkDataUpload = "stp_ArtworkDataUpload";
         public const string stp_AuditRemarks = "stp_AuditRemarks";
+        public const string stp_Manage_Artwork = "stp_Manage_Artwork";
 
     }
 
