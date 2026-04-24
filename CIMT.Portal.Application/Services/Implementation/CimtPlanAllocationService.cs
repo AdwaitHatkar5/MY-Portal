@@ -40,7 +40,7 @@ public class CimtPlanAllocationService(IUnitOfWork unitOfWork) : ICimtPlanAlloca
 
         return Result<object>.Success(result);
     }
-    public async Task<object> UpdateAllocation(Planallocationrecord command)
+    public async Task<object> UpdateAllocation(List<Planallocationrecord> command)
     {
 
         var result = await _unitOfWork.CimtPlanAllocationRepository.UpdateAllocation(command);
