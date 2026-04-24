@@ -17,4 +17,5 @@ public interface IUnitOfWork
     IAllocationRepository AllocationRepository { get; }
     IProjectRepository ProjectRepository { get; }
     ICimtPrintsRepository CimtPrintsRepository { get; }
+    ICimtPlanAllocationRepository CimtPlanAllocationRepository { get; }
 }

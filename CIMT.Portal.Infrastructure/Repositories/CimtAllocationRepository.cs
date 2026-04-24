@@ -1,0 +1,87 @@
+using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.DTO.Master;
+using CIMT.Portal.Application.Common.Interfaces;
+using CIMT.Portal.Application.Common.Utility;
+using CIMT.Portal.Infrastructure.DataAccess;
+using Dapper;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Data;
+using CIMT.Portal.Domain.Common;
+using DocumentFormat.OpenXml.Office2010.CustomUI;
+using System.Reflection.Metadata;
+
+namespace CIMT.Portal.Infrastructure.Repositories;
+
+public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationRepository
+{
+    public async Task<object> GetPlanDropdowns(Plandropdownsrecord command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@projectcode", command.projectcode ?? (object)string.Empty);
+            parameters.Add("@statecode", command.statecode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@vendorcode", command.vendorcode ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.CimtplanAllocation.stp_cimt_plan_dropdowns, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> Showplanviews(Planviewrecord command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@projectcode", command.projectcode ?? (object)string.Empty);
+            parameters.Add("@statecode", command.statecode ?? (object)DBNull.Value);
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@vendorcode", command.vendorcode ?? (object)DBNull.Value);
+            parameters.Add("@districtcode", command.districtcode ?? (object)DBNull.Value);
+            parameters.Add("@tehsilcode", command.tehsilcode ?? (object)DBNull.Value);
+            parameters.Add("@Agencyid", command.Agencyid ?? (object)DBNull.Value);
+            parameters.Add("@Plancode", command.Plancode ?? (object)DBNull.Value);
+            var result = await _db.QueryAsync<object>(StoredProcedures.CimtplanAllocation.stp_cimt_plan_views, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> UpdateAllocation(List<Planallocationrecord> item)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var result = new object();
+            foreach (var command in item)
+            {
+                parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+                parameters.Add("@projectcode", command.projectcode ?? (object)string.Empty);
+                parameters.Add("@statecode", command.statecode ?? (object)DBNull.Value);
+                parameters.Add("@districtcode", command.districtcode ?? (object)DBNull.Value);
+                parameters.Add("@tehsilcode", command.tehsilcode ?? (object)DBNull.Value);
+                parameters.Add("@vendorcode", command.vendorcode ?? (object)DBNull.Value);
+                parameters.Add("@pastercode", command.pastercode ?? (object)DBNull.Value);
+                parameters.Add("@villagecode", command.villagecode ?? (object)DBNull.Value);
+                parameters.Add("@supercode", command.supercode ?? (object)DBNull.Value);
+                parameters.Add("@Plancode", command.Plancode ?? (object)DBNull.Value);
+                parameters.Add("@Userid", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.CimtplanAllocation.stp_cimt_plan_Allocation, parameters);
+            }
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+}

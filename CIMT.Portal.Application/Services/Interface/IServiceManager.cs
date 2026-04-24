@@ -17,4 +17,5 @@ public interface IServiceManager
     IAllocationService AllocationService { get; }
     IProjectService ProjectService { get; }
     ICimtPrintsService CimtPrintsService { get; }
+    ICimtPlanAllocationService CimtPlanAllocationService { get; }
 }

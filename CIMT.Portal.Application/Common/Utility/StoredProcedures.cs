@@ -82,8 +82,6 @@ public static class StoredProcedures
         public const string stp_Lot_Update = "stp_Lot_Update";
         public const string stp_HUL_COL = "stp_HUL_COL";
         public const string STP_HUL_REPORT = "STP_HUL_REPORT";
-
-
     }
     public static class HULDataRepo
     {
@@ -95,5 +93,12 @@ public static class StoredProcedures
         public const string stp_AuditorRejectNew = "stp_AuditorRejectNew";
         public const string stp_AuditorPartialNew = "stp_AuditorPartialNew";
         public const string stp_AuditorCheckH = "stp_AuditorCheckH";
+    }
+    public static class CimtplanAllocation
+    {
+        public const string stp_cimt_plan_dropdowns = "stp_cimt_plan_dropdowns";
+        public const string stp_cimt_plan_views = "stp_cimt_plan_views";
+        public const string stp_cimt_plan_Allocation = "stp_cimt_plan_Allocation";
+
     }
 }
