@@ -40,12 +40,12 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@projectcode", command.projectcode ?? (object)string.Empty);
-            parameters.Add("@statecode", command.statecode ?? (object)DBNull.Value);
+            parameters.Add("@projectCode", command.projectcode ?? (object)string.Empty);
+            parameters.Add("@StateCode", command.statecode == "string" ? null : command.statecode ?? (object)DBNull.Value);
             parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
-            parameters.Add("@vendorcode", command.vendorcode ?? (object)DBNull.Value);
-            parameters.Add("@districtcode", command.districtcode ?? (object)DBNull.Value);
-            parameters.Add("@tehsilcode", command.tehsilcode ?? (object)DBNull.Value);
+            parameters.Add("@vendorcode", command.vendorcode == "string" ? null : command.vendorcode ?? (object)DBNull.Value);
+            parameters.Add("@DistrictCode", command.districtcode == "string" ? null : command.districtcode ?? (object)DBNull.Value);
+            parameters.Add("@tehsilcode", command.tehsilcode == "string" ? null : command.tehsilcode ?? (object)DBNull.Value);
             parameters.Add("@Agencyid", command.Agencyid ?? (object)DBNull.Value);
             parameters.Add("@Plancode", command.Plancode ?? (object)DBNull.Value);
             var result = await _db.QueryAsync<object>(StoredProcedures.CimtplanAllocation.stp_cimt_plan_views, parameters);
