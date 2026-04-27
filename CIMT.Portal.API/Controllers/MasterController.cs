@@ -467,8 +467,8 @@ public class MasterController(IServiceManager serviceManager,
                 }
             }
 
-            string[] stringColumns = { "ID", "Artwork", "Size_H", "Size_W", "Sq_Ft", "Language", "File" };
-
+            // string[] stringColumns = { "ID", "Artwork", "Size_H", "Size_W", "Sq_Ft", "Language", "File" };
+            string[] stringColumns = { "Artwork" };
             foreach (string colName in stringColumns)
             {
                 if (dt.Columns.Contains(colName))
@@ -495,7 +495,7 @@ public class MasterController(IServiceManager serviceManager,
                 }
             }
 
-            if (!dt.Columns.Contains("ID"))
+            if (!dt.Columns.Contains("Artwork"))
                 return BadRequest("Fields mismatch in Excel file.");
 
             await _serviceManager.MasterService.UploadArtwork(dt);

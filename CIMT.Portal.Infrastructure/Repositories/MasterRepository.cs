@@ -170,9 +170,9 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@Size_W", row["Size_W"]?.ToString());
             parameters.Add("@Sq_Ft", row["Sq_Ft"]?.ToString());
             parameters.Add("@Language", row["Language"]?.ToString());
+            Console.WriteLine(row["Language"]?.ToString());
             parameters.Add("@Url", row["File"]?.ToString());
             parameters.Add("@Flag", "1");
-
             result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
         }
 
