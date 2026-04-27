@@ -527,7 +527,9 @@ public class MasterController(IServiceManager serviceManager,
         {
             if (file.Length > 0)
             {
-                var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
+                var originalName = Path.GetFileNameWithoutExtension(file.FileName);
+                var extension = Path.GetExtension(file.FileName)?.Trim().ToLowerInvariant();
+                var fileName = originalName + extension;
                 var filePath = Path.Combine(uploadPath, fileName);
 
                 using (var stream = new FileStream(filePath, FileMode.Create))
