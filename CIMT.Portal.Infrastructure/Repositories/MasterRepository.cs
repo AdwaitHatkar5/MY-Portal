@@ -160,6 +160,7 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
     }
     public async Task<object> UploadArtwork(DataTable dt)
     {
+        var result = new object();
         foreach (DataRow row in dt.Rows)
         {
             var parameters = new DynamicParameters();
@@ -172,10 +173,10 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             parameters.Add("@Url", row["File"]?.ToString());
             parameters.Add("@Flag", "1");
 
-            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
-
-            return result;
+            result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
         }
+
+        return result;
         var obj = "Data is not inserted properly";
         return obj;
     }
