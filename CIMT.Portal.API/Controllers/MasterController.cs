@@ -485,6 +485,8 @@ public class MasterController(IServiceManager serviceManager,
                             double dblValue;
                             if (double.TryParse(row[col].ToString(), out dblValue))
                                 row[newCol] = dblValue.ToString("0");
+                            else
+                                row[newCol] = row[col].ToString();
                         }
                     }
 

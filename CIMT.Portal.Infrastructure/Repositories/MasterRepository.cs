@@ -163,22 +163,26 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
         var result = new object();
         foreach (DataRow row in dt.Rows)
         {
-            var parameters = new DynamicParameters();
-            parameters.Add("@ID", row["ID"]?.ToString());
-            parameters.Add("@Artwork", row["Artwork"]?.ToString());
-            parameters.Add("@Size_H", row["Size_H"]?.ToString());
-            parameters.Add("@Size_W", row["Size_W"]?.ToString());
-            parameters.Add("@Sq_Ft", row["Sq_Ft"]?.ToString());
-            parameters.Add("@Language", row["Language"]?.ToString());
-            Console.WriteLine(row["Language"]?.ToString());
-            parameters.Add("@Url", row["File"]?.ToString());
-            parameters.Add("@Flag", "1");
-            result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
+            if (string.IsNullOrEmpty(row["ID"]?.ToString()))
+            {
+                break;
+            }
+            else
+            {
+                var parameters = new DynamicParameters();
+                parameters.Add("@ID", row["ID"]?.ToString());
+                parameters.Add("@Artwork", row["Artwork"]?.ToString());
+                parameters.Add("@Size_H", row["Size_H"]?.ToString());
+                parameters.Add("@Size_W", row["Size_W"]?.ToString());
+                parameters.Add("@Sq_Ft", row["Sq_Ft"]?.ToString());
+                parameters.Add("@Language", row["Language"]?.ToString());
+                Console.WriteLine(row["Language"]?.ToString());
+                parameters.Add("@Url", row["File"]?.ToString());
+                parameters.Add("@Flag", "1");
+                result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_ArtworkDataUpload, parameters);
+            }
         }
-
         return result;
-        var obj = "Data is not inserted properly";
-        return obj;
     }
     #region Artwork-Manage
     //Function to add new Artwork
