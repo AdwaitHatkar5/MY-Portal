@@ -23,6 +23,8 @@ public class ProjectCommand
     public string? creativedate { get; set; }
     public string? DO_Receivedate { get; set; }
     public double? Days { get; set; }
+    public int? Extention { get; set; }
+    public string? Quarter { get; set; }
 }
 public class ProjectGetCommand
 {

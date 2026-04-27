@@ -36,7 +36,9 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@isdisable", command.IsDisabled);
         parameters.Add("@ActiveStatus", command.ActiveStatus);
         parameters.Add("@Days", command.Days);
-        // This will be used for creative and end date based on the project type    
+        parameters.Add("@Quarter", command.Quarter);
+        parameters.Add("@Extention", command.Extention);
+        // This will be used for creative and end date based on the project type  @quarter 
         string currentDate = command.creativedate;
         DateTime Date1 = DateTime.Parse(currentDate);
         if (command.ProjectType == "CIMT")
@@ -87,6 +89,8 @@ public class ProjectRepository(ISqlDataAccess _db) : IProjectRepository
         parameters.Add("@ActiveStatus", command.ActiveStatus);
         parameters.Add("@ID", command.ID);
         parameters.Add("@user", UserContextAccessor.UserId);
+        parameters.Add("@Quarter", command.Quarter);
+        parameters.Add("@Extention", command.Extention);
         string currentDate = command.creativedate;
         DateTime Date1 = DateTime.Parse(currentDate);
         if (command.ProjectType == "CIMT")

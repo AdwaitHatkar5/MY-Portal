@@ -99,7 +99,7 @@ namespace CIMT.Portal.API.Middlewares
             context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
             context.Response.ContentType = "application/json";
 
-            await context.Response.WriteAsync(json);
+                await context.Response.WriteAsync(json);
         }
 
     }
