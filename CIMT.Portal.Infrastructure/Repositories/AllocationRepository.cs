@@ -166,7 +166,7 @@ public class AllocationRepository(ISqlDataAccess _db) : IAllocationRepository
             {
                 var parameters = new DynamicParameters();
                 parameters.Add("@PlanCode", item.PlanCode ?? (object)string.Empty);
-                parameters.Add("@ProjectName", item.ProjectCode ?? (object)DBNull.Value);
+                parameters.Add("@ProjectCode", item.ProjectCode ?? (object)DBNull.Value);
                 parameters.Add("@villagecode", item.VillageCode ?? (object)DBNull.Value);
                 parameters.Add("@PlanCode", item.PlanCode ?? (object)DBNull.Value);
                 parameters.Add("@artworkname", item.artworkname ?? (object)DBNull.Value);
