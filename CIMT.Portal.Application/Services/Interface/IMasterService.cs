@@ -28,4 +28,5 @@ public interface IMasterService
     Task<byte[]> HULPrints_Dump();
     Task<object> CimtManageArtwork(ArtworkManageCommand command);
     Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command);
+    Task<byte[]> CimtProject_Export(CimtPrintsExport command);
 }

@@ -664,4 +664,19 @@ public class MasterController(IServiceManager serviceManager,
         }
 
     }
+    [HttpPost("CimtProject_Export")]
+    public async Task<object> CimtProject_Export(CimtPrintsExport command)
+    {
+        try
+        {
+            var fileBytes = await _serviceManager.MasterService.CimtProject_Export(command);
+            var fileName = $"MergeProject_File_{DateTime.Now:ddMMMyyyy_HHmmss}.zip";
+            return File(fileBytes, "application/zip", fileName);
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+
+    }
 }

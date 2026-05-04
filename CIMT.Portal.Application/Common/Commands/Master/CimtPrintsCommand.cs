@@ -86,3 +86,7 @@ public record CimtPrintsCommandHold
     private string? Remarkvendor { get; set; }
     public string? Status { get; set; }
 }
+public record CimtPrintsExport
+{
+    public string? ProjectCode { get; set; }
+}

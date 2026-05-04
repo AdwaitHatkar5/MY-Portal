@@ -228,6 +228,23 @@ public class MasterRepository(ISqlDataAccess _db) : IMasterRepository
             throw;
         }
     }
+    public async Task<byte[]> CimtProject_Export(CimtPrintsExport command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Flag", "2");
+            parameters.Add("@ProjectCode", command.ProjectCode?.ToString());
+            parameters.Add("@user", UserContextAccessor.UserId);
+            var result = await _db.QueryAsync<object>(StoredProcedures.MasterRepo.stp_AuditDump, parameters);
+            DataTable dt = ConvertToDataTable(result);
+            return ConvertDataTableToZip_Dump(dt);
+        }
+        catch (Exception ex)
+        {
+            throw;
+        }
+    }
     #endregion
     public async Task ConfirmUpload(int flag)
     {

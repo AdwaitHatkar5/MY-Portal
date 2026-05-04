@@ -138,4 +138,11 @@ public class MasterService(IUnitOfWork unitOfWork) : IMasterService
 
         return result;
     }
+    public async Task<byte[]> CimtProject_Export(CimtPrintsExport command)
+    {
+
+        var result = await _unitOfWork.MasterRepository.CimtProject_Export(command);
+
+        return result;
+    }
 }

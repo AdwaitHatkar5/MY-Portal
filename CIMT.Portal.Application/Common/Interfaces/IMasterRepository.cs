@@ -27,5 +27,6 @@ public interface IMasterRepository
     Task<byte[]> HULSuccessPlan_Export(GetHulExportDataCommand command);
     Task<object> CimtManageArtwork(ArtworkManageCommand command);
     Task<byte[]> CimtArtwork_Export(ArtworkManageCommand command);
+    Task<byte[]> CimtProject_Export(CimtPrintsExport command);
 
 }
