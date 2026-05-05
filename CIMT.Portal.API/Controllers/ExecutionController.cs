@@ -60,7 +60,7 @@ public class ExecutionController(IServiceManager serviceManager,
             return result;
         }
         catch (Exception ex)
-        {
+        {   
             return StatusCode(500, ex.Message);
         }
     }
