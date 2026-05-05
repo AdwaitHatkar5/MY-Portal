@@ -1,0 +1,5 @@
+{
+  "dotnet.defaultSolution": "CIMT-APP-API/CIMT.Portal.sln",
+  "dotnet.preferCSharpExtension": true,
+  "omnisharp.useModernNet": true
+}
