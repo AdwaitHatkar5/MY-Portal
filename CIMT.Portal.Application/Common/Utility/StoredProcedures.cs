@@ -50,6 +50,7 @@ public static class StoredProcedures
         public const string stp_ResendPostExecutionPrintsUpload = "stp_ResendPostExecutionPrintsUpload";
         public const string stp_GetPasterReworkPlan = "stp_GetPasterReworkPlan";
         public const string stp_ReworkExecutionPrintsUpload = "stp_ReworkExecutionPrintsUpload";
+        public const string stp_Project_Mapping_Plans = "stp_Project_Mapping_Plans";
     }
 
     public static class SupervisorRepo

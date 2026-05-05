@@ -271,4 +271,28 @@ public class ExecutionService(IUnitOfWork unitOfWork, IConfiguration configurati
 
         return Task.CompletedTask;
     }
+    public async Task<object> GetPlanPointers(MapPointerCommand command)
+    {
+
+        var result = await _unitOfWork.ExecutionRepository.GetPlanPointers(command);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for GetPlanPointers API");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> PostPrintPointers(PrintMapPointerCommand command)
+    {
+
+        var result = await _unitOfWork.ExecutionRepository.PostPrintPointers(command);
+
+        if (result is null)
+        {
+            return Result<object>.Failure("No Data found for GetPlanPointers API");
+        }
+
+        return Result<object>.Success(result);
+    }
 }

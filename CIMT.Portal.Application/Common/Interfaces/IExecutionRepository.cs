@@ -19,5 +19,6 @@ public interface IExecutionRepository
     Task<CheckClientExecutionDTO> CheckClientExecutionAsync(int ServerPlanId);
     Task<IEnumerable<ReallocationPlanDTO>> GetReworkPlan(ReworkPlanCommand command);
     Task<ExecutionPrintsUploadDTO> ReworkExecutionPrintsUpload(ExecutionPrintsUploadCommandDTOWithPaths command);
-
+    Task<object> GetPlanPointers(MapPointerCommand command);
+    Task<object> PostPrintPointers(PrintMapPointerCommand command);
 }

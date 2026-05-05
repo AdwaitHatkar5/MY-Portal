@@ -37,4 +37,31 @@ public class ExecutionController(IServiceManager serviceManager,
     public Task<IActionResult> ReworkExecutionPrintsUpload([FromForm] ExecutionPrintsUploadCommand command)
         => ValidateAndExecuteAsync(command,
             _serviceManager.ExecutionService.ReworkExecutionPrintsUpload);
+
+    [HttpGet("Maps/getpointers")]
+    public async Task<object> GetPlanPointers([FromForm] MapPointerCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.ExecutionService.GetPlanPointers(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    [HttpPost("Maps/PostPointers")]
+    public async Task<object> PostPrintPointers([FromForm] PrintMapPointerCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.ExecutionService.PostPrintPointers(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

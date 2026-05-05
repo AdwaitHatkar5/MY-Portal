@@ -119,4 +119,36 @@ public class ExecutionRepository(ISqlDataAccess _db) : IExecutionRepository
         parameters.Add("@RefCanId", command.PrintId);
         return parameters;
     }
+
+    public async Task<object> GetPlanPointers(MapPointerCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@planid", command.Planid ?? (object)string.Empty);
+            parameters.Add("@flag", "ViewPlans");
+            var result = await _db.QueryAsync<object>(StoredProcedures.ExecutionRepo.stp_Project_Mapping_Plans, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> PostPrintPointers(PrintMapPointerCommand command)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@printid", command.Printid ?? (object)string.Empty);
+            parameters.Add("@locateid", command.Locateid ?? (object)string.Empty);
+            parameters.Add("@flag", "GetPrints");
+            var result = await _db.QueryAsync<object>(StoredProcedures.ExecutionRepo.stp_Project_Mapping_Plans, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
 }
