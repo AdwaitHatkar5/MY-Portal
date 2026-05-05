@@ -1,3 +1,4 @@
+using System.Net;
 using CIMT.Portal.API.Extensions;
 using CIMT.Portal.Application;
 using CIMT.Portal.Infrastructure;
@@ -24,15 +25,21 @@ public class Program
 
         builder.WebHost.ConfigureKestrel(options =>
         {
-            options.Listen(System.Net.IPAddress.Any, 1003);
+            options.Listen(IPAddress.Any, 1003); // HTTP
+            options.Listen(IPAddress.Any, 1004, listenOptions =>
+            {
+                listenOptions.UseHttps();
+            });
         });
 
         builder.Services.AddCors(options =>
         {
-            options.AddPolicy(name: MyAllowSpecificOrigins,
-                              builder => builder.WithOrigins("*")
-                          .AllowAnyMethod()
-                          .AllowAnyHeader());
+            options.AddPolicy(MyAllowSpecificOrigins, policy =>
+            {
+                policy.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader();
+            });
         });
 
         builder.Services.AddControllers();
@@ -53,11 +60,18 @@ public class Program
         if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
         {
             app.UseSwagger();
-            app.UseSwaggerUI();
-            app.MapOpenApi();
+            app.UseSwaggerUI(c =>
+            {
+                c.RoutePrefix = "swagger"; // optional (default is already swagger)
+            });
+            app.MapGet("/", context =>
+            {
+                context.Response.Redirect("/swagger");
+                return Task.CompletedTask;
+            });
         }
 
-        app.UseHttpsRedirection();
+        // app.UseHttpsRedirection();
         app.UseSerilogRequestLogging();
 
         app.UseCors(MyAllowSpecificOrigins);
