@@ -17,4 +17,6 @@ public interface ICimtPlanAllocationService
     Task<object> Showplanviews(Planviewrecord command);
     Task<object> UpdateAllocation(List<Planallocationrecord> command);
     Task<object> GetPointersDropdown(DdpnMapPointerCommand command);
+    Task<object> InsertMapPointers(ShowMapPointerCommand command);
+    Task<object> ShowMapPointers(ShowMapPointerCommand command);
 }

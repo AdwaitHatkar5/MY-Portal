@@ -68,4 +68,29 @@ public class CimtPlanAllocationController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("InsertMapPointers")]
+    public async Task<object> InsertMapPointers([FromBody] ShowMapPointerCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPlanAllocationService.InsertMapPointers(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
+    public async Task<object> ShowMapPointers([FromBody] ShowMapPointerCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPlanAllocationService.ShowMapPointers(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

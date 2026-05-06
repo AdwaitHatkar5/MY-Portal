@@ -65,4 +65,29 @@ public class CimtPlanAllocationService(IUnitOfWork unitOfWork) : ICimtPlanAlloca
 
         return Result<object>.Success(result);
     }
+    public async Task<object> InsertMapPointers(ShowMapPointerCommand command)
+    {
+
+        var result = await _unitOfWork.CimtPlanAllocationRepository.InsertMapPointers(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetPointersDropdown API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+
+    public async Task<object> ShowMapPointers(ShowMapPointerCommand command)
+    {
+
+        var result = await _unitOfWork.CimtPlanAllocationRepository.ShowMapPointers(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetPointersDropdown API.");
+        }
+
+        return Result<object>.Success(result);
+    }
 }
