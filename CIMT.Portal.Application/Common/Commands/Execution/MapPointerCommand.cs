@@ -8,7 +8,7 @@ namespace CIMT.Portal.Application.Common.Commands.Execution;
 
 public record MapPointerCommand
 {
-    public string? Planid { get; set; }
+    public int? Planid { get; set; }
 }
 public record PrintMapPointerCommand
 {
