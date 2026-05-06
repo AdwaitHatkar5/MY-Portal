@@ -81,6 +81,7 @@ public class CimtPlanAllocationController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
+    [HttpPost("ShowMapPointers")]
     public async Task<object> ShowMapPointers([FromBody] ShowMapPointerCommand command)
     {
         try

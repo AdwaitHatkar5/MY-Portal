@@ -38,7 +38,7 @@ public class ExecutionController(IServiceManager serviceManager,
         => ValidateAndExecuteAsync(command,
             _serviceManager.ExecutionService.ReworkExecutionPrintsUpload);
 
-    [HttpGet("Maps/getpointers")]
+    [HttpPost("Maps/getpointers")]
     public async Task<object> GetPlanPointers([FromForm] MapPointerCommand command)
     {
         try
