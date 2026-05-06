@@ -24,6 +24,7 @@ public class AuthService(IUnitOfWork unitOfWork, IConfiguration config) : IAuthS
     public async Task<Result<AuthTokenResponse>> SignInAsync(SignInAuthCommand command)
     {
         var result = await _unitOfWork.AuthRepository.SignInAsync(command);
+        var screendata = await _unitOfWork.AuthRepository.GetScreenListData(result.RoleId);
 
         if (result is null || result.IsSuccess == false)
         {
@@ -42,7 +43,8 @@ public class AuthService(IUnitOfWork unitOfWork, IConfiguration config) : IAuthS
             result.RoleName.ToString(),
             result.fname.ToString(),
             accessToken.Token,
-            accessToken.ExpiresAt
+            accessToken.ExpiresAt,
+            screendata
         );
 
         return Result<AuthTokenResponse>.Success(response,"Valid User");

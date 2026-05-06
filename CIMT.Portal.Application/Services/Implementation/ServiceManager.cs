@@ -23,6 +23,8 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     private readonly Lazy<ICimtPrintsService> _lazyCimtPrintsService = new Lazy<ICimtPrintsService>(() => new CimtPrintsService(unitOfWork));
     private readonly Lazy<ICimtPlanAllocationService> _lazyCimtPlanAllocationService = new Lazy<ICimtPlanAllocationService>(() => new CimtPlanAllocationService(unitOfWork));
 
+    private readonly Lazy<IScreenMasterService> _lazyScreenService = new Lazy<IScreenMasterService>(() => new ScreenMasterService(unitOfWork, config));
+
     public IAuthService AuthService => _lazyAuthService.Value;
     public IUserService UserService => _lazyUserService.Value;
     public IExecutionService ExecutionService => _lazyExecutionService.Value;
@@ -33,5 +35,6 @@ public class ServiceManager(IUnitOfWork unitOfWork, IConfiguration config) : ISe
     public IProjectService ProjectService => _lazyProjectService.Value;
     public ICimtPrintsService CimtPrintsService => _lazyCimtPrintsService.Value;
     public ICimtPlanAllocationService CimtPlanAllocationService => _lazyCimtPlanAllocationService.Value;
+    public IScreenMasterService screenMasterService => _lazyScreenService.Value;
 
 }

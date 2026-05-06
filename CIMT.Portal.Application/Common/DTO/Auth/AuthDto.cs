@@ -26,3 +26,15 @@ public class RefreshTokenResult
     public string Token { get; set; } = string.Empty;
     public DateTime ExpiresAt { get; set; }
 }
+public class ScreenListDto
+{
+    public int? ScreenId { get; set; }
+    public string? ScreenName { get; set; }
+    public bool? IsView { get; set; }
+    public bool? IsEdit { get; set; }
+    public bool? IsDelete { get; set; }
+    public bool? IsCreate { get; set; }
+    public int? RoleId { get; set; }
+    public string? ScreenCode { get; set; }
+    public int? Id { get; set; }
+}

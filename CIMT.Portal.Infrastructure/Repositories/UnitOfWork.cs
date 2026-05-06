@@ -20,6 +20,7 @@ public sealed class UnitOfWork(ISqlDataAccess _db) : IUnitOfWork
     private readonly Lazy<IProjectRepository> _projectRepository = new(() => new ProjectRepository(_db));
     private readonly Lazy<ICimtPrintsRepository> _CimtPrintsRepository = new(() => new CimtPrintsRepository(_db));
     private readonly Lazy<ICimtPlanAllocationRepository> _CimtPlanAllocationRepository = new(() => new CimtAllocationRepository(_db));
+    private readonly Lazy<IScreenMasterRepository> _ScreenMasterRepository = new(() => new ScreenMasterRepository(_db));
 
     public IAuthRepository AuthRepository => _lazyAuthRepository.Value;
     public IUserRepository UserRepository => _lazyUserRepository.Value;
@@ -31,4 +32,5 @@ public sealed class UnitOfWork(ISqlDataAccess _db) : IUnitOfWork
     public IProjectRepository ProjectRepository => _projectRepository.Value;
     public ICimtPrintsRepository CimtPrintsRepository => _CimtPrintsRepository.Value;
     public ICimtPlanAllocationRepository CimtPlanAllocationRepository => _CimtPlanAllocationRepository.Value;
+    public IScreenMasterRepository ScreenMasterRepository => _ScreenMasterRepository.Value;
 }

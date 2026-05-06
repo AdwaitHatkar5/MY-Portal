@@ -11,4 +11,5 @@ public interface IAuthRepository
 {
     Task<AuthDto?> SignInAsync(SignInAuthCommand obj);
     Task<int?> UpdateRefreshTokenAsync(UpdateRefreshTokenCommand obj);
+    Task<dynamic> GetScreenListData(int? RoleId);
 }
