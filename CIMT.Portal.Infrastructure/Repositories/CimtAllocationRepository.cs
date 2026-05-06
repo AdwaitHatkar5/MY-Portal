@@ -1,4 +1,5 @@
 using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.Commands.Execution;
 using CIMT.Portal.Application.Common.DTO.Master;
 using CIMT.Portal.Application.Common.Interfaces;
 using CIMT.Portal.Application.Common.Utility;
@@ -78,6 +79,79 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
                 result = await _db.QueryAsync<object>(StoredProcedures.CimtplanAllocation.stp_cimt_plan_Allocation, parameters);
             }
             return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> GetPointersDropdown(DdpnMapPointerCommand command) //Dropdowns for the Webpage
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var result = new object();
+
+            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@projectcode", command.ProjectCode ?? (object)string.Empty);
+            parameters.Add("@statecode", command.PlanCode ?? (object)DBNull.Value);
+            parameters.Add("@districtcode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@Userid", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Dropdowns, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> InsertMapPointers(ShowMapPointerCommand command) //Insert the plotted points for webpage
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var result = new object();
+
+            parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
+            parameters.Add("@locateid", command.locateid ?? (object)string.Empty);
+            parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
+            parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
+            parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
+            parameters.Add("@Userid", UserContextAccessor.UserId);
+            result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Dropdowns, parameters);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return ex;
+        }
+    }
+    public async Task<object> ShowMapPointers(ShowMapPointerCommand command) //Show pointers for plan and execution
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var result = new object();
+            if (command.Flag.ToString() == "ViewAllocPlans")
+            {
+                parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
+                parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
+                // parameters.Add("@Userid", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
+                return result;
+            }
+            else if (command.Flag.ToString() == "Execution")
+            {
+                parameters.Add("@Flag", "Executions" ?? (object)DBNull.Value);
+                parameters.Add("@locateid", command.locateid ?? (object)string.Empty);
+                parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
+                parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
+                parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
+                parameters.Add("@Userid", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
+                return result;
+            }
+            return null;
         }
         catch (Exception ex)
         {

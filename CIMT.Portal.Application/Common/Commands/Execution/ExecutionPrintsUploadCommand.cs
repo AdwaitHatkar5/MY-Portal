@@ -38,7 +38,8 @@ public record ExecutionPrintsUploadCommand
     string New7_Latitude,
     string New7_Longitude,
     string NetworkStatus,
-    string? PrintId
+    string? PrintId,
+    string? LocateId
 );
 
 public record ExecutionPrintsUploadCommandDTOWithPaths
@@ -71,5 +72,6 @@ public record ExecutionPrintsUploadCommandDTOWithPaths
     string New7_Latitude,
     string New7_Longitude,
     string NetworkStatus,
-    string? PrintId
+    string? PrintId,
+    string? LocateId
 );

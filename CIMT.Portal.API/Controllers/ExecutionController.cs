@@ -51,17 +51,4 @@ public class ExecutionController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-    [HttpPost("Maps/PostPointers")]
-    public async Task<object> PostPrintPointers([FromForm] PrintMapPointerCommand command)
-    {
-        try
-        {
-            var result = await _serviceManager.ExecutionService.PostPrintPointers(command);
-            return result;
-        }
-        catch (Exception ex)
-        {   
-            return StatusCode(500, ex.Message);
-        }
-    }
 }

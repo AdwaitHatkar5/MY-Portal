@@ -1,4 +1,5 @@
 using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.Commands.Execution;
 using CIMT.Portal.Application.Services.Implementation;
 using CIMT.Portal.Application.Services.Interface;
 using Microsoft.AspNetCore.Authorization;
@@ -54,5 +55,17 @@ public class CimtPlanAllocationController(IServiceManager serviceManager,
             return StatusCode(500, ex.Message);
         }
     }
-
+    [HttpPost("GetPointersDropdown")]
+    public async Task<object> GetPointersDropdown([FromBody] DdpnMapPointerCommand command)
+    {
+        try
+        {
+            var result = await _serviceManager.CimtPlanAllocationService.GetPointersDropdown(command);
+            return result;
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
+    }
 }

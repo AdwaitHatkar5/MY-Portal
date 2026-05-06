@@ -1,4 +1,5 @@
 using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.Commands.Execution;
 using CIMT.Portal.Application.Common.DTO.Master;
 using CIMT.Portal.Application.Common.Interfaces;
 using CIMT.Portal.Application.Services.Interface;
@@ -48,6 +49,18 @@ public class CimtPlanAllocationService(IUnitOfWork unitOfWork) : ICimtPlanAlloca
         if (result is null || result == "{object[0]}")
         {
             return Result<object>.Failure("No Data found for ManageHulRemarks API.");
+        }
+
+        return Result<object>.Success(result);
+    }
+    public async Task<object> GetPointersDropdown(DdpnMapPointerCommand command)
+    {
+
+        var result = await _unitOfWork.CimtPlanAllocationRepository.GetPointersDropdown(command);
+
+        if (result is null || result == "{object[0]}")
+        {
+            return Result<object>.Failure("No Data found for GetPointersDropdown API.");
         }
 
         return Result<object>.Success(result);

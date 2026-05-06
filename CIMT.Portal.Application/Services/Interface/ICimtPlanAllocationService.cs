@@ -1,4 +1,5 @@
 using CIMT.Portal.Application.Common.Commands.Master;
+using CIMT.Portal.Application.Common.Commands.Execution;
 using CIMT.Portal.Application.Common.DTO.Master;
 using CIMT.Portal.Domain.Common;
 using System;
@@ -15,4 +16,5 @@ public interface ICimtPlanAllocationService
     Task<object> GetPlanDropdowns(Plandropdownsrecord command);
     Task<object> Showplanviews(Planviewrecord command);
     Task<object> UpdateAllocation(List<Planallocationrecord> command);
+    Task<object> GetPointersDropdown(DdpnMapPointerCommand command);
 }

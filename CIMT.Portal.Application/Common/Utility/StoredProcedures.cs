@@ -103,4 +103,9 @@ public static class StoredProcedures
         public const string stp_cimt_plan_Allocation = "stp_cimt_plan_Allocation";
 
     }
+    public static class CimtPointerMapping
+    {
+        public const string stp_Project_Mapping_Dropdowns = "stp_Project_Mapping_Dropdowns";
+        public const string stp_Project_Mapping_Plans = "stp_Project_Mapping_Plans";
+    }
 }
