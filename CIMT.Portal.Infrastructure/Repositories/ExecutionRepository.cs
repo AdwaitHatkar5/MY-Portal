@@ -126,7 +126,7 @@ public class ExecutionRepository(ISqlDataAccess _db) : IExecutionRepository
         try
         {
             var parameters = new DynamicParameters();
-            parameters.Add("@planid", command.Planid);
+            parameters.Add("@planid", command.PlanServerid);
             parameters.Add("@flag", "ViewPlans");
             var result = await _db.QueryAsync<object>(StoredProcedures.ExecutionRepo.stp_Project_Mapping_Plans, parameters);
             return result;

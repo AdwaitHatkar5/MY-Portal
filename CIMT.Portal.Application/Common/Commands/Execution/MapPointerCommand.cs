@@ -8,7 +8,7 @@ namespace CIMT.Portal.Application.Common.Commands.Execution;
 
 public record MapPointerCommand
 {
-    public int? Planid { get; set; }
+    public int? PlanServerid { get; set; }
 }
 public record PrintMapPointerCommand
 {
@@ -26,9 +26,11 @@ public record DdpnMapPointerCommand
 public record ShowMapPointerCommand
 {
     public string? Flag { get; set; }
-    public string? locateid { get; set; }
-    public string? planid { get; set; }
+    public int? locateid { get; set; }
+    public int? planid { get; set; }
     public string? latitude { get; set; }
     public string? longitude { get; set; }
     public string? projectcode { get; set; }
+    public string? villagecode { get; set; }
+    public string? plancode { get; set; }
 }

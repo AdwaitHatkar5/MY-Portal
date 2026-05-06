@@ -91,12 +91,10 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
         {
             var parameters = new DynamicParameters();
             var result = new object();
-
             parameters.Add("@flag", command.Flag ?? (object)DBNull.Value);
             parameters.Add("@projectcode", command.ProjectCode ?? (object)string.Empty);
             parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
             parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
-            parameters.Add("@Userid", UserContextAccessor.UserId);
             result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Dropdowns, parameters);
             return result;
         }
@@ -113,12 +111,12 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             var result = new object();
 
             parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
-            parameters.Add("@locateid", command.locateid ?? (object)string.Empty);
-            parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
+            parameters.Add("@locateid", command.locateid);
+            parameters.Add("@planid", command.planid);
             parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
             parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
             parameters.Add("@Userid", UserContextAccessor.UserId);
-            result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Dropdowns, parameters);
+            result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
             return result;
         }
         catch (Exception ex)
@@ -134,7 +132,7 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             var result = new object();
             if (command.Flag.ToString() == "ViewAllocPlans")
             {
-                parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
+                parameters.Add("@Flag", "ViewAllocPlans" ?? (object)DBNull.Value);
                 parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
                 // parameters.Add("@Userid", UserContextAccessor.UserId);
                 result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
@@ -143,11 +141,9 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             else if (command.Flag.ToString() == "Execution")
             {
                 parameters.Add("@Flag", "Executions" ?? (object)DBNull.Value);
-                parameters.Add("@locateid", command.locateid ?? (object)string.Empty);
-                parameters.Add("@planid", command.planid ?? (object)DBNull.Value);
-                parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
-                parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
-                parameters.Add("@Userid", UserContextAccessor.UserId);
+                parameters.Add("@projectcode", command.projectcode ?? (object)DBNull.Value);
+                parameters.Add("@villagecode", command.villagecode ?? (object)DBNull.Value);
+                parameters.Add("@plancode", command.plancode ?? (object)DBNull.Value);
                 result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
                 return result;
             }
