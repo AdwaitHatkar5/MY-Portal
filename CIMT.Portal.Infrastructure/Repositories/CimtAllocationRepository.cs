@@ -92,10 +92,10 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             var parameters = new DynamicParameters();
             var result = new object();
 
-            parameters.Add("@Flag", command.Flag ?? (object)DBNull.Value);
+            parameters.Add("@flag", command.Flag ?? (object)DBNull.Value);
             parameters.Add("@projectcode", command.ProjectCode ?? (object)string.Empty);
-            parameters.Add("@statecode", command.PlanCode ?? (object)DBNull.Value);
-            parameters.Add("@districtcode", command.VillageCode ?? (object)DBNull.Value);
+            parameters.Add("@PlanCode", command.PlanCode ?? (object)DBNull.Value);
+            parameters.Add("@VillageCode", command.VillageCode ?? (object)DBNull.Value);
             parameters.Add("@Userid", UserContextAccessor.UserId);
             result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Dropdowns, parameters);
             return result;
