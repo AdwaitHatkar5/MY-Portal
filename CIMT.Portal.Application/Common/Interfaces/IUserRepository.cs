@@ -10,5 +10,9 @@ namespace CIMT.Portal.Application.Common.Interfaces;
 public interface IUserRepository
 {
     Task<UserResponse?> RegisterUserAsync(RegisterUserCommand command);
-    Task ImagePathUpdate(string? path,int? userid);
+    Task ImagePathUpdate(string? path, int? userid);
+    Task<dynamic> GetUserDetails();
+    Task<dynamic> GetUserDetailsById(int Id);
+    Task<dynamic> UpdateUserDetails(UserUpDateEntity user);
+    void ActivateDeactivateUser(int Id,bool IsActive);
 }

@@ -13,4 +13,8 @@ namespace CIMT.Portal.Application.Services.Interface;
 public interface IUserService
 {
     Task<Result<UserResponse>> RegisterUserAsync(RegisterUserCommand command);
+    Task<dynamic> GetUserDetails();
+    Task<dynamic> GetUserDetailsById(int Id);
+    Task<dynamic> UpdateUserDetails(UserUpDateEntity entity);
+    void ActivateDeactivateUser(int Id, bool IsActive);
 }
