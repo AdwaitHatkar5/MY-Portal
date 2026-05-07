@@ -42,10 +42,10 @@ public class AuthRepository(ISqlDataAccess _db) : IAuthRepository
 
     public async Task<int?> UpdateRefreshTokenAsync(UpdateRefreshTokenCommand obj)
     {
-        var parameters = new DynamicParameters();       
-        parameters.Add("@userId",obj.userId);
-        parameters.Add("@jwtToken",obj.jwtToken);
-        parameters.Add("@refreshToken",obj.refreshToken);
+        var parameters = new DynamicParameters();
+        parameters.Add("@userId", obj.userId);
+        parameters.Add("@jwtToken", obj.jwtToken);
+        parameters.Add("@refreshToken", obj.refreshToken);
         parameters.Add("@expiresAt", obj.expiresAt);
         parameters.Add("@flag", "UpdateRefreshToken");
 
@@ -59,5 +59,20 @@ public class AuthRepository(ISqlDataAccess _db) : IAuthRepository
         }
 
         return result;
+    }
+    public async Task<dynamic> GetScreenListData(int? RoleId)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Roleid", RoleId);
+            var result = await _db.QueryAsync<ScreenListDto>("Stp_GetScreenDetailsByRoleId", parameters);
+
+            return result.ToList();
+        }
+        catch (System.Exception ex)
+        {
+            return ex.Message;
+        }
     }
 }

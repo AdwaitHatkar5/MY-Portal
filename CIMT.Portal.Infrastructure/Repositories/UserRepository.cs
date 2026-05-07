@@ -31,7 +31,7 @@ public class UserRepository(ISqlDataAccess _db) : IUserRepository
 
         return result;
     }
-    public async Task ImagePathUpdate(string? path,int? userid)
+    public async Task ImagePathUpdate(string? path, int? userid)
     {
         var parameters = new DynamicParameters();
         parameters.Add("@imagepath", path);
@@ -41,5 +41,67 @@ public class UserRepository(ISqlDataAccess _db) : IUserRepository
         var result = await _db
             .QueryFirstAsync<UserResponse?>(StoredProcedures.UserRepo.stp_User_Phone_API, parameters);
 
+    }
+    public async Task<dynamic> GetUserDetails()
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            var data = await _db.QueryAsync<UserDetailsEntity>("Stp_GetUserDashboardData", parameters);
+            return data;
+
+        }
+        catch (System.Exception ex)
+        {
+            return Task.FromResult<dynamic>(ex.Message);
+        }
+    }
+    public async Task<dynamic> GetUserDetailsById(int Id)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@Id", Id);
+            var data = await _db.QueryFirstAsync<UserUpDateEntity>("Stp_GetUserDetailsById", parameters);
+            return data;
+        }
+        catch (System.Exception ex)
+        {
+            return ex.Message;
+        }
+    }
+    public async Task<dynamic> UpdateUserDetails(UserUpDateEntity user)
+    {
+        try
+        {
+            var parameters = new DynamicParameters();
+            parameters.Add("@FirstName", user.FirstName);
+            parameters.Add("@LastName", user.LastName);
+            parameters.Add("@RoleId", user.RoleId);
+            parameters.Add("@PhoneNumber", user.PhoneNumber);
+            parameters.Add("@Email", user.Email);
+            parameters.Add("@PinCode", user.PinCode);
+            parameters.Add("@Address", user.Address);
+            parameters.Add("@State", user.State);
+            parameters.Add("@PanNo", user.PanNo);
+            parameters.Add("@GstNo", user.GstNo);
+            parameters.Add("@AgencyName", user.AgencyName);
+            parameters.Add("@CompanyName", user.CompanyName);
+            parameters.Add("@ImeiNumber", user.ImeiNumber);
+            parameters.Add("@Id", user.Id);
+            var data = _db.QueryFirstAsync<UserUpDateEntity>("Stp_UpdateUserDetails", parameters);
+            return data;
+        }
+        catch (System.Exception ex)
+        {
+            return ex.Message;
+        }
+    }
+    public async void ActivateDeactivateUser(int Id, bool IsActive)
+    {
+        var parameters = new DynamicParameters();
+        parameters.Add("@id", Id);
+        parameters.Add("@IsActive", IsActive);
+        await _db.ExecuteAsync("Stp_ActivateDeactivateUser", parameters);
     }
 }

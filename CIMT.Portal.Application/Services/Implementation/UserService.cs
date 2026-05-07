@@ -61,6 +61,46 @@ public class UserService(IUnitOfWork unitOfWork, IConfiguration configuration) :
         fileName = "~/UserImages/" + fileName;
         return fileName;   // If DB needs relative path, tell me 
     }
+    public async Task<dynamic> GetUserDetails()
+    {
+        try
+        {
+            var data = await _unitOfWork.UserRepository.GetUserDetails();
+            return data;
+        }
+        catch (System.Exception ex)
+        {
+            return Task.FromResult<dynamic>(ex.Message);
+        }
+    }
+    public async Task<dynamic> GetUserDetailsById(int Id)
+    {
+        try
+        {
+            var data = await _unitOfWork.UserRepository.GetUserDetailsById(Id);
+            return data;
+        }
+        catch (System.Exception ex)
+        {
+            return ex.Message;
+        }
+    }
+    public async Task<dynamic> UpdateUserDetails(UserUpDateEntity entity)
+    {
+        try
+        {
+            var data = _unitOfWork.UserRepository.UpdateUserDetails(entity);
+            return data;
+        }
+        catch (System.Exception ex)
+        {
+            return ex.Message;
+        }
+    }
+    public async void ActivateDeactivateUser(int Id, bool IsActive)
+    {
+        _unitOfWork.UserRepository.ActivateDeactivateUser(Id, IsActive);
+    }
 
 }
 
