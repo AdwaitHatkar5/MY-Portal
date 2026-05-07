@@ -112,7 +112,7 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
 
             parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
             parameters.Add("@locateid", command.locateid);
-            parameters.Add("@planid", command.planid);
+            //parameters.Add("@planid", command.planid);
             parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
             parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
             parameters.Add("@plancode", command.plancode ?? (object)DBNull.Value);
