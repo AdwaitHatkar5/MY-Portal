@@ -115,6 +115,8 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             parameters.Add("@planid", command.planid);
             parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
             parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
+            parameters.Add("@plancode", command.plancode ?? (object)DBNull.Value);
+            parameters.Add("@villagecode", command.villagecode ?? (object)DBNull.Value);
             parameters.Add("@Userid", UserContextAccessor.UserId);
             result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
             return result;
