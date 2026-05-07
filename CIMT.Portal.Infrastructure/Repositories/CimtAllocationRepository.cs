@@ -103,23 +103,26 @@ public class CimtAllocationRepository(ISqlDataAccess _db) : ICimtPlanAllocationR
             return ex;
         }
     }
-    public async Task<object> InsertMapPointers(ShowMapPointerCommand command) //Insert the plotted points for webpage
+    public async Task<object> InsertMapPointers(List<ShowMapPointerCommand> command) //Insert the plotted points for webpage
     {
         try
         {
             var parameters = new DynamicParameters();
             var result = new object();
-
-            parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
-            parameters.Add("@locateid", command.locateid);
-            //parameters.Add("@planid", command.planid);
-            parameters.Add("@latitude", command.latitude ?? (object)DBNull.Value);
-            parameters.Add("@longitude", command.longitude ?? (object)DBNull.Value);
-            parameters.Add("@plancode", command.plancode ?? (object)DBNull.Value);
-            parameters.Add("@villagecode", command.villagecode ?? (object)DBNull.Value);
-            parameters.Add("@Userid", UserContextAccessor.UserId);
-            result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
+            foreach (var item in command)
+            {
+                parameters.Add("@Flag", "Pointers" ?? (object)DBNull.Value);
+                parameters.Add("@locateid", item.locateid);
+                //parameters.Add("@planid", command.planid);
+                parameters.Add("@latitude", item.latitude ?? (object)DBNull.Value);
+                parameters.Add("@longitude", item.longitude ?? (object)DBNull.Value);
+                parameters.Add("@plancode", item.plancode ?? (object)DBNull.Value);
+                parameters.Add("@villagecode", item.villagecode ?? (object)DBNull.Value);
+                parameters.Add("@Userid", UserContextAccessor.UserId);
+                result = await _db.QueryAsync<object>(StoredProcedures.CimtPointerMapping.stp_Project_Mapping_Plans, parameters);
+            }
             return result;
+
         }
         catch (Exception ex)
         {

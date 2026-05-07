@@ -65,7 +65,7 @@ public class CimtPlanAllocationService(IUnitOfWork unitOfWork) : ICimtPlanAlloca
 
         return Result<object>.Success(result);
     }
-    public async Task<object> InsertMapPointers(ShowMapPointerCommand command)
+    public async Task<object> InsertMapPointers(List<ShowMapPointerCommand> command)
     {
 
         var result = await _unitOfWork.CimtPlanAllocationRepository.InsertMapPointers(command);

@@ -69,7 +69,7 @@ public class CimtPlanAllocationController(IServiceManager serviceManager,
         }
     }
     [HttpPost("InsertMapPointers")]
-    public async Task<object> InsertMapPointers([FromBody] ShowMapPointerCommand command)
+    public async Task<object> InsertMapPointers([FromBody] List<ShowMapPointerCommand> command)
     {
         try
         {
